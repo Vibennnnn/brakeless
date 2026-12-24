@@ -15,6 +15,10 @@ function build(ac) {
   const chain = gain(0), chainF = filter('highpass', 2400, .7, chain), links = osc('sawtooth', 60, chainF)
   const tire = gain(0), skip = gain(.6, tire), tireF = filter('bandpass', 1500, 5, skip), wobble = gain(.4, skip.gain); noise(tireF); osc('square', 27, wobble)
   const crowd = gain(0), swell = gain(.75, crowd), sway = gain(.25, swell.gain); noise(filter('bandpass', 750, .9, swell)); noise(filter('bandpass', 1500, 2.5, gain(.5, swell))); osc('sine', .43, sway)
+  // weather, made when it is first needed. Rain is a soft hiss full of single drops, snow comes with a wind that swells and drops
+  let sky; const weather = snow => { const g = gain(0), f = filter('lowpass', 7000, .3, g); if (snow) { const b = filter('bandpass', 420, 1.6, f); noise(b); osc('sine', .13, gain(170, b.frequency)); return [g, f, .22] }
+    const b = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = b.getChannelData(0), s = ac.createBufferSource(); for (let k = 0; k < 1500; k++) { const at = Math.random() * d.length | 0, w = .2 + Math.random() * .5, v = Math.random() ** 4; for (let i = 0; i < 500; i++) d[(at + i) % d.length] += Math.sin(i * w) * v * Math.exp(-i / 70) }
+    s.buffer = b; s.loop = true; s.connect(f); s.start(); noise(filter('highpass', 700, .3, gain(.12, f))); return [g, f, .13] }
   const music = gain(0), soft = filter('lowpass', 2600, .4, music)
   const glide = (p, v, t = .08) => p.setTargetAtTime(v, ac.currentTime, t)
 
@@ -36,17 +40,18 @@ function build(ac) {
   }
   return {
     out,
-    // on: a race is running. v: speed, 1 is steady pedaling. skid: seconds the wheel has been locked. crowd: 0 to 1
-    hear({ on, v = 0, air, skid = 0, crowd: fans = 0, tune, last }) {
+    // on: a race is running. v: speed, 1 is steady pedaling. skid: seconds the wheel has been locked. crowd: 0 to 1. storm: 'rain' or 'snow', roof: everybody is in a tunnel
+    hear({ on, v = 0, air, skid = 0, crowd: fans = 0, tune, last, storm, roof }) {
       const go = on && v > .05 && !air
       glide(wind.gain, on ? clamp(v, 0, 2) ** 2 * .11 : 0); glide(windF.frequency, 260 + v * 620)
       glide(chain.gain, go && !skid ? .025 + v * .02 : 0, .03); glide(links.frequency, 12 + v * 58)
       glide(tire.gain, go && skid ? clamp(.22 + skid * .3, 0, .75) : 0, .04); glide(tireF.frequency, 1250 + clamp(skid, 0, 2.5) * 520)
       glide(crowd.gain, on ? clamp(fans, 0, 1) * .5 : 0, .25)
+      if (storm) sky ??= weather(storm === 'snow'); if (sky) { glide(sky[0].gain, storm ? sky[2] : 0, .3); glide(sky[1].frequency, roof ? 700 : 7000, .2) }
       glide(music.gain, tune ? .3 : 0, .3); if (tune) play(last); else beat = 0
     },
     beep(f, t, type, vol, to = f) { const o = ac.createOscillator(), v = ac.createGain(), n = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(to, n + t); v.gain.setValueAtTime(vol * 3, n); v.gain.exponentialRampToValueAtTime(.001, n + t); o.connect(v).connect(out); o.start(); o.stop(n + t) },
-    whoosh(vol) { const n = ac.currentTime, v = ac.createGain(), f = filter('bandpass', 500, 1.2, v), s = ac.createBufferSource(); s.buffer = hiss; v.connect(out); v.gain.setValueAtTime(.001, n); v.gain.exponentialRampToValueAtTime(vol, n + .12); v.gain.exponentialRampToValueAtTime(.001, n + .5); f.frequency.setValueAtTime(500, n); f.frequency.exponentialRampToValueAtTime(3200, n + .4); s.connect(f); s.start(n, Math.random()); s.stop(n + .5) }
+    whoosh(vol, t = .5, from = 500, to = 3200) { const n = ac.currentTime, v = ac.createGain(), f = filter('bandpass', from, 1.2, v), s = ac.createBufferSource(); s.buffer = hiss; v.connect(out); v.gain.setValueAtTime(.001, n); v.gain.exponentialRampToValueAtTime(vol, n + t * .24); v.gain.exponentialRampToValueAtTime(.001, n + t); f.frequency.setValueAtTime(from, n); f.frequency.exponentialRampToValueAtTime(to, n + t * .8); s.connect(f); s.start(n, Math.random()); s.stop(n + t) }
   }
 }
 
@@ -55,5 +60,5 @@ let ac, set, off = false; try { off = localStorage.blMute === '1' } catch {}
 const ready = () => ac?.state === 'running' && !off
 const wake = () => { ac ??= new AudioContext(); set ??= build(ac); ac.resume(); return ac }
 const flip = () => { const was = ready(); wake(); off = was; try { localStorage.blMute = off ? '1' : '' } catch {} if (off) set.hear({}) }
-const beep = (...a) => { if (ready()) set.beep(...a) }, whoosh = v => { if (ready()) set.whoosh(v) }, hear = s => { if (ready()) set.hear(s) }
+const beep = (...a) => { if (ready()) set.beep(...a) }, whoosh = (...a) => { if (ready()) set.whoosh(...a) }, hear = s => { if (ready()) set.hear(s) }
 export { build, ready, wake, flip, beep, whoosh, hear }

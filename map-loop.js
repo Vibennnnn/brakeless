@@ -5,6 +5,7 @@ import { plan, raise, dress } from './buildings.js'
 import { sides, bed, structure, station, coach } from './elevated.js'
 import { landmarks, mirror } from './downtown.js'
 import { bash, plain, scatter, ball, clock, folk, tint, CARS, TAXI, BUSES, VANS, PAINT, tree, PROPS } from './things.js'
+import { alleys } from './alley.js'
 const city = await (await fetch('./loop.json')).json()
 let seed = 11; const dice = (a = 0, b = 1) => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return a + ((t ^ t >>> 14) >>> 0) / 4294967296 * (b - a) }, one = a => a[dice(0, a.length) | 0] // same city every time
 const pairs = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o }, tau = Math.PI * 2
@@ -34,6 +35,7 @@ for (let i = t0; i <= t1; i++) P[i].y = -DEEP * smooth(Math.min(i - t0, t1 - i) 
 const inTunnel = i => i >= tunnel0 && i <= tunnel1, sunk = i => i > t0 + 6 && i < t1 - 6, bank = P.map(() => 0), gap = P.map((_, i) => i >= GAPS[0][0] && i <= GAPS[0][1])
 const KICKS = [idx(275, -392), idx(20, -809), idx(-420, -542), idx(-374, 190)], lips = [GAPS[0][0] - 1, ...KICKS]
 lips.forEach((e, n) => { for (let k = 0; k < 14; k++) P[at(e - k)].y += (n ? 1.4 : 1.7) * (1 - k / 14) ** 2 })
+const alley = alleys(city.b, { P, DS, bank, gap, lips, round, even }) // before the road itself: ribbon() follows the last track()
 const { Tn, slope, Rt, head, hy, bend } = track(P, DS, bank, gap, lips), open = P.map((_, i) => i > GAPS[0][0] - 3 && i < GAPS[0][1] + 3), splash = -7.1
 const few = P.filter((_, i) => i % 5 === 0), near = (x, z) => { let d = 1e9; for (const p of few) { const q = (p.x - x) ** 2 + (p.z - z) ** 2; if (q < d) d = q } return Math.sqrt(d) }
 
@@ -134,8 +136,8 @@ const lane = mat('#4fa07c'), zebra = paint(512, 8, g => { g.clearRect(0, 0, 512,
 const zeb = new Set(crossings.flatMap(c => [-1, 1].flatMap(s => [0, 1, 2].map(k => at(c.i + s * 11 + k))))); ribbon(P, Rt, -HALF, HALF, .025, .025, mat('#fff', { map: zebra, alphaTest: .5 }), i => zeb.has(i) && solid(i) && !kick(i))
 const crossed = [0, 1].map(s => P.map((_, i) => { const [x, , z] = at3(i, (s ? 1 : -1) * lim[i]); return !sunk(i) && routes.some(r => r.some(p => p.on < 0 && Math.abs(p.x - x) < 6 && Math.abs(p.z - z) < 6)) })), cones = []
 for (const [k, s] of [[0, -1], [1, 1]]) {
-  const rail = i => solid(i) && !open[i] && !inTunnel(i) && !crossed[k][i]
-  ribbon(P, Rt, s * HALF, i => s * lim[i], .02, .02, lane, i => solid(i) && !inTunnel(i)); ribbon(P, Rt, i => s * lim[i], i => s * lim[i], .02, i => -P[i].y - .1, mat('#b9a79f'), i => solid(i) && P[i].y > .05 && !(i > b0 && i < b1), true, true)
+  const rail = i => solid(i) && !open[i] && !inTunnel(i) && !crossed[k][i] && !(s < 0 && alley.gate[i])
+  ribbon(P, Rt, s * HALF, i => s * lim[i], .02, .02, lane, i => solid(i) && !inTunnel(i) && !(s < 0 && alley.gate[i])); ribbon(P, Rt, i => s * lim[i], i => s * lim[i], .02, i => -P[i].y - .1, mat('#b9a79f'), i => solid(i) && P[i].y > .05 && !(i > b0 && i < b1), true, true)
   ribbon(P, Rt, i => s * lim[i], i => s * lim[i], .05, .95, mat('#ffffff'), rail, true, true); ribbon(P, Rt, i => s * (lim[i] - .02), i => s * (lim[i] - .02), .45, .72, mat('#ff5c93'), rail)
   ribbon(P, Rt, i => s * lim[i], i => s * lim[i], 0, .38, mat('#ffc928'), i => solid(i) && !inTunnel(i) && crossed[k][i] && i % 4 < 2, true, true); ribbon(P, Rt, i => s * lim[i], i => s * lim[i], 0, .38, mat(INK), i => solid(i) && !inTunnel(i) && crossed[k][i] && i % 4 > 1, true, true) // a low curb cars roll over
   for (let i = 0; i < N; i += 2) if (crossed[k][i] && !open[i] && !inTunnel(i)) cones.push(at3(i, s * lim[i]))
@@ -153,7 +155,7 @@ const steel = '#7b6557', legal = (x, z) => { const j = few.reduce((b, p, i) => (
 const within2 = (o, x, z) => { let c = false; for (let a = 0, b = o.length - 1; a < o.length; b = a++) if (o[a][1] > z !== o[b][1] > z && x < (o[b][0] - o[a][0]) * (z - o[a][1]) / (o[b][1] - o[a][1]) + o[a][0]) c = !c; return c }, wet = (x, z) => rivers.some(o => within2(o, x, z)), built = (x, z) => all.some(b => !b.gone && Math.abs(b.x - x) < 90 && Math.abs(b.z - z) < 90 && within2(b.q, x, z))
 const onPlatform = [], ALL5 = ['Brown', 'Green', 'Orange', 'Pink', 'Purple'], WELLS = ['Brown', 'Orange', 'Pink', 'Purple'], nearest = (q, x, z) => q.reduce((b, p, i) => (p.x - x) ** 2 + (p.z - z) ** 2 < (q[b].x - x) ** 2 + (q[b].z - z) ** 2 ? i : b, 0)
 for (const q of lines) { bed(q); structure(W, q, (i, s) => { const p = q[i], r = q.R[i]; if (wet(p.x, p.z)) return 0; for (let l = 5.2; l < 13; l += .4) if (legal(p.x + r.x * l * s, p.z + r.z * l * s)) return l; return 0 }) }
-for (const [q, x, z, name, on, look] of [[loopL, 141, 262, 'Adams/Wabash', ALL5], [loopL, 134, -136, 'Washington/Wabash', ALL5, 'wave'], [loopL, -3, -415, 'State/Lake', ALL5], [loopL, -256, -415, 'Clark/Lake', [...ALL5, 'Blue'], 'modern'], [loopL, -501, -77, 'Washington/Wells', WELLS, 'modern'], [loopL, -492, 342, 'Quincy/Wells', WELLS], [loopL, -326, 571, 'LaSalle/Van Buren', WELLS], [loopL, -34, 566, 'Harold Washington Library', WELLS, 'modern'], [lines[1], -511, -774, 'Merchandise Mart', ['Brown', 'Purple'], 'modern'], [lines[2], -1158, -411, 'Clinton', ['Green', 'Pink']]]) onPlatform.push(...station(W, q, nearest(q, x, z), name, on, { look, free: (x, z) => legal(x, z) && !built(x, z) }))
+for (const [q, x, z, name, on, look] of [[loopL, 141, 262, 'Adams/Wabash', ALL5], [loopL, 134, -136, 'Washington/Wabash', ALL5, 'wave'], [loopL, -3, -415, 'State/Lake', ALL5], [loopL, -256, -415, 'Clark/Lake', [...ALL5, 'Blue'], 'modern'], [loopL, -501, -77, 'Washington/Wells', WELLS, 'modern'], [loopL, -492, 342, 'Quincy/Wells', WELLS], [loopL, -326, 571, 'LaSalle/Van Buren', WELLS], [loopL, -34, 566, 'Harold Washington Library', WELLS, 'modern'], [lines[1], -511, -774, 'Merchandise Mart', ['Brown', 'Purple'], 'modern'], [lines[2], -1158, -411, 'Clinton', ['Green', 'Pink']]]) onPlatform.push(...station(W, q, nearest(q, x, z), name, on, { look, free: (x, z) => legal(x, z) && !built(x, z) && !alley.clear(x, z) }))
 const trains = inst(coach(bash), plain(), Array(24).fill([0, 0, 0])), dummy = new THREE.Object3D(); dummy.rotation.order = 'YXZ'
 
 // ---------- bridges over the river
@@ -182,7 +184,7 @@ const bean = landmarks({ bar, water, dice })
 
 // ---------- everything on the sidewalks
 const people = [[], [], []], lamps = [], trees = [], bits = { box: [], bin: [], hyd: [], bench: [], stop: [], rack: [] }, dry = (x, z) => !rivers.some(o => { let c = false; for (let a = 0, b = o.length - 1; a < o.length; b = a++) if (o[a][1] > z !== o[b][1] > z && x < (o[b][0] - o[a][0]) * (z - o[a][1]) / (o[b][1] - o[a][1]) + o[a][0]) c = !c; return c }), busy = (x, z) => routes.some(r => r.some(p => Math.abs(p.x - x) < 6.3 && Math.abs(p.z - z) < 6.3))
-const free = (i, s, l) => { i = at(i); const [x, , z] = at3(i, s * l); return !sunk(i) && !(i > b0 - 12 && i < b1 + 12) && room[i][s > 0 ? 1 : 0] > l + .5 && near(x, z) > l - .8 && !(l > lim[i] + 1.5 && (i % 24 < 5 || i % 24 > 19 || Math.abs(i % 24 - 12) < 5)) && !crossed[s > 0 ? 1 : 0][i] && !crossings.some(c => Math.min(at(c.i - i), at(i - c.i)) < 10) && dry(x, z) && !(x > 299 && x < 334 && z > 20 && z < 330) && Math.hypot(x - 364, z + 78) > 15 && Math.hypot(x + 196, z + 151) > 9 }
+const free = (i, s, l) => { i = at(i); const [x, , z] = at3(i, s * l); return !sunk(i) && !alley.clear(x, z) && !(i > b0 - 12 && i < b1 + 12) && room[i][s > 0 ? 1 : 0] > l + .5 && near(x, z) > l - .8 && !(l > lim[i] + 1.5 && (i % 24 < 5 || i % 24 > 19 || Math.abs(i % 24 - 12) < 5)) && !crossed[s > 0 ? 1 : 0][i] && !crossings.some(c => Math.min(at(c.i - i), at(i - c.i)) < 10) && dry(x, z) && !(x > 299 && x < 334 && z > 20 && z < 330) && Math.hypot(x - 364, z + 78) > 15 && Math.hypot(x + 196, z + 151) > 9 }
 const put = (list, i, s, l, extra = []) => { if (!free(i, s, l)) return; const [x, , z] = at3(i, s * l); list.push([x, 0, z, 1, 1, 1, head[at(i)] + (s > 0 ? -1.5708 : 1.5708), ...extra]) }
 for (let i = 0; i < N; i++) for (const s of [-1, 1]) { const e = lim[i], party = within(i, N - 50, 60) || within(i, b0 - 60, b0) || within(i, KICKS[3] - 30, KICKS[3] + 40) || within(i, KICKS[2] - 20, KICKS[2] + 40)
   if (dice() < (party ? .8 : .24)) put(people[dice(0, 3) | 0], i, s, e + dice(.9, party ? 2 : Math.max(1.2, Math.min(4, room[i][s > 0 ? 1 : 0] - e - .6))))
@@ -216,7 +218,7 @@ const boats = [0, 1, 2, 3].map(k => { const g = new THREE.Group(); scene.add(g);
 { const o = new THREE.InstancedMesh(box(1, 1, 1), mat('#fff'), bars.length), c = new THREE.Color(), a = V(0, 0, 0), b = V(0, 0, 0); bars.forEach(([x0, y0, z0, x1, y1, z1, w, h, col], i) => { a.set(x0, y0, z0); b.set(x1, y1, z1); dummy.position.copy(a).lerp(b, .5); dummy.lookAt(b); dummy.scale.set(w, h, Math.max(.01, a.distanceTo(b))); dummy.updateMatrix(); o.setMatrixAt(i, dummy.matrix); o.setColorAt(i, c.set(col)) }); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; scene.add(o); dummy.scale.set(1, 1, 1); dummy.rotation.set(0, 0, 0) }
 
 // ---------- light, motion, and what the race needs
-scene.fog.near = 330; scene.fog.far = 1600; const CX = -175, CZ = -210; sun.position.set(CX + LIGHT.from[0], LIGHT.from[1], CZ + LIGHT.from[2]); sun.target.position.set(CX, 0, CZ); scene.add(sun.target); Object.assign(sun.shadow.camera, { left: -740, right: 740, top: 740, bottom: -740, near: -300, far: 2300 }); sun.shadow.normalBias = .5; W.done(scene); for (const w of blocks.values()) w.done(scene); sunAt()
+scene.fog.near = 330; scene.fog.far = 1600; const CX = -175, CZ = -210; sun.position.set(CX + LIGHT.from[0], LIGHT.from[1], CZ + LIGHT.from[2]); sun.target.position.set(CX, 0, CZ); scene.add(sun.target); Object.assign(sun.shadow.camera, { left: -740, right: 740, top: 740, bottom: -740, near: -300, far: 2300 }); sun.shadow.normalBias = .5; W.done(scene); for (const w of blocks.values()) w.done(scene); alley.build(); sunAt()
 animate(0); mirror(bean) // the Bean mirrors the skyline as built
 function animate(t) {
   for (const c of traffic) { dummy.position.set(c.x, c.y, c.z); dummy.rotation.set(c.p, c.a, 0); dummy.updateMatrix(); fleet[c.k].setMatrixAt(c.n, dummy.matrix) } fleet.forEach(f => f.instanceMatrix.needsUpdate = true)
@@ -230,4 +232,4 @@ const pads = [[GAPS[0][0] - 36, 0], [idx(200, -840), 0], [idx(-145, -700), 0], [
 const boxes = Array.from({ length: 15 }, (_, k) => { let i = at((k + .6) * N / 15), n = 0; while (n++ < 200 && (!calm(i) || pads.some(p => within(i, p.i - 14, p.i + 14)))) i = at(i + 5); return i }).flatMap(i => [-5, -1.7, 1.7, 5].map(l => ({ i, l, off: 0 })))
 const solids = all.filter(b => !b.gone)
 const stage = { x: 351, y: .06, z: -63, a: -.75 } // where the lobby parks everyone's bikes: by the Bean
-export { N, P, DS, at, bank, lim, GAPS, gap, open, bend, Tn, Rt, head, slope, hy, pads, boxes, animate, KICKS, tunnel0, tunnel1, splash, traffic, drive, clearRoad, crossings, solids, stage, fans as crowd }
+export { N, P, DS, at, bank, lim, GAPS, gap, open, bend, Tn, Rt, head, slope, hy, pads, boxes, animate, KICKS, tunnel0, tunnel1, splash, traffic, drive, clearRoad, crossings, solids, stage, fans as crowd, alley }

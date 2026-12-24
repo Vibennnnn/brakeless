@@ -28,25 +28,27 @@ self.Line = class {
 // ---------- a phone or an extra screen
 let mine = null // one way out per page
 const waiting = new Map() // line -> the code it is looking for
+const recent = to => { try { return Date.now() - (+sessionStorage['blSeen' + to] || 0) < 30000 } catch { return false } } // the race's tab reloads on a new map, so a race seen just now is still on
 async function online() {
-  if (!mine || mine.destroyed) { mine = newPeer(); mine.on('error', e => { if (e.type === 'peer-unavailable') for (const [l, to] of waiting) if (e.message.endsWith(PRE + to)) l.shut(Date.now() - (+sessionStorage['blSeen' + to] || 0) < 30000 ? 1006 : 4004) }) } // the race's tab reloads on a new map, so a race seen just now is still on
+  if (!mine || mine.destroyed) { mine = newPeer(); mine.on('error', e => { if (e.type === 'peer-unavailable') for (const [l, to] of waiting) if (e.message.endsWith(PRE + to)) l.shut(recent(to) ? 1006 : 4004) }) }
   if (mine.disconnected) mine.reconnect()
   const p = mine; while (!p.open && !p.destroyed) await sleep(50); return p
 }
 async function dial(line, q) {
   const to = (q.get('screen') || q.get('room') || '').toUpperCase(); if (!/^[A-Z]{4}$/.test(to)) return line.shut(4004)
-  let found = false; const giveUp = setTimeout(() => { line.shut(found ? 4010 : 1006); w?.end() }, 15000), tell = line.shut; let w
-  line.shut = code => { clearTimeout(giveUp); waiting.delete(line); tell.call(line, code) }
+  let found = false, w, again; const end = () => { line.shut(found ? 4010 : 1006); w?.end() }, giveUp = setTimeout(end, 15000), tell = line.shut
+  line.shut = code => { clearTimeout(giveUp); clearTimeout(again); waiting.delete(line); tell.call(line, code) }
   const p = await online(); if (line.readyState === 3) return; if (p.destroyed) return line.shut(1006)
-  waiting.set(line, to); const c = p.connect(PRE + to, FAR); if (!c) return line.shut(1006)
+  waiting.set(line, to); if (recent(to)) again = setTimeout(() => found || end(), 4000) // the call can go to the page that just closed, and nobody answers there
+  const c = p.connect(PRE + to, FAR); if (!c) return line.shut(1006)
   const see = () => { try { sessionStorage['blSeen' + to] = Date.now() } catch {} }
   w = wire(c, s => { const m = s.startsWith('{"bye"') && parse(s); if (m) return w.end(+m.bye); line.onmessage?.({ data: s }) }, code => { if (line.readyState === 1 && code === 1006) see(); line.shut(code === 1006 && found && line.readyState === 0 ? 4010 : code) })
   w.at = Infinity; c.on('iceStateChanged', () => found = true) // the race answered, so from here on a failure is the network's
-  c.on('open', () => { clearTimeout(giveUp); waiting.delete(line); w.at = Date.now(); see(); w.send(J({ hello: Object.fromEntries(q) })); line.out = w.send; line.up() })
+  c.on('open', () => { clearTimeout(giveUp); clearTimeout(again); waiting.delete(line); w.at = Date.now(); see(); w.send(J({ hello: Object.fromEntries(q) })); line.out = w.send; line.up() })
 }
 
 // ---------- the race's own tab, same rules as server.js
-const MAX = 8, SCREENS = 3, word = s => typeof s === 'string' ? s.slice(0, 12) : undefined
+const MAX = 8, SCREENS = 3, word = s => typeof s === 'string' ? s.slice(0, 12) : undefined, text = s => typeof s === 'string' ? s.trim() : '', num = v => Number.isFinite(v) ? v : 0
 function host(line, was) {
   const phones = new Map(), screens = new Map(), give = m => line.onmessage?.({ data: J(m) }), tally = () => give({ t: 'screens', n: [...screens.values()].filter(s => s.w).length })
   const room = code => { const url = new URL('play?' + code, location.href).href, qr = qrcode(0, 'M'); qr.addData(url); qr.make(); return { t: 'room', code, tunnel: 'on', links: [{ url, qr: qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) }] } }
@@ -68,13 +70,13 @@ function host(line, was) {
     const w = wire(c, s => { if (s.length > 8192 || ++w.n > 600) return w.end(); got(s) }, code => { clearTimeout(late); w.gone?.(code) }), late = setTimeout(() => w.end(), 20000); w.at = Date.now() + 10000
   }
   function phone(w, h, via) {
-    const id = String(h.id || '').slice(0, 40), old = phones.get(id); if (!id) return w.bye(4004); if (!old && phones.size >= MAX) return w.bye(4003)
-    phones.set(id, w); w.via = via; old?.bye(4001); give({ t: 'join', id, name: String(h.name || '').trim().slice(0, 12) || 'Rider', via })
+    const id = text(h.id).slice(0, 40), old = phones.get(id); if (!id) return w.bye(4004); if (!old && phones.size >= MAX) return w.bye(4003)
+    phones.set(id, w); w.via = via; old?.bye(4001); give({ t: 'join', id, name: text(h.name).slice(0, 12) || 'Rider', via })
     w.gone = () => { if (phones.get(id) === w) { phones.delete(id); give({ t: 'leave', id }) } }
-    return s => { const m = parse(s); if (m) give({ t: 'in', id, p: +m.p || 0, mo: !!m.mo, x: +m.x || 0, y: +m.y || 0, s: !!m.s, b: !!m.b, go: !!m.go, end: !!m.end, mode: word(m.mode), level: word(m.level), map: word(m.map), part: word(m.part), pick: word(m.pick) }) }
+    return s => { const m = parse(s); if (m) give({ t: 'in', id, p: num(m.p), mo: !!m.mo, x: num(m.x), y: num(m.y), s: !!m.s, b: !!m.b, go: !!m.go, end: !!m.end, mode: word(m.mode), level: word(m.level), map: word(m.map), part: word(m.part), pick: word(m.pick) }) }
   }
   function screen(w, h) {
-    let code = /^[A-Z]{4}$/.test(h.was) && h.was !== main.code ? h.was : newCode(), s = screens.get(code)
+    const was = text(h.was); let code = /^[A-Z]{4}$/.test(was) && was !== main.code ? was : newCode(), s = screens.get(code)
     if (!s) { if (screens.size >= SCREENS) return w.bye(4003); screens.set(code, s = {}); s.spot = listen(code, code, () => { s.up = true; s.w?.send(J(room(code))) }) }
     clearTimeout(s.timer); const old = s.w; s.w = w; old?.bye(4001); if (s.up) w.send(J(room(code))); tally()
     w.gone = () => { if (s.w !== w) return; s.w = null; tally(); s.timer = setTimeout(() => { screens.delete(code); s.spot.close(); for (const p of phones.values()) if (p.via === code) p.bye(4004) }, 30000) }

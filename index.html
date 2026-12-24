@@ -30,12 +30,13 @@ aside{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) au
 #about{font-weight:700;font-size:clamp(12px,1.15vw,30px);min-height:1.4em}
 #start{font-size:clamp(28px,4vw,72px);padding:.24em .75em .3em;border-radius:.3em;background:#ffc928;box-shadow:0 .13em 0 #1a2145;transform:skewX(-7deg);transition:transform .1s,box-shadow .1s}#start:hover{background:#ffd95e}#start:active{transform:skewX(-7deg) translateY(.09em);box-shadow:0 .04em 0 #1a2145}
 #more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-size:clamp(12px,.95vw,22px)}#more button{font:700 1em Rubik,system-ui,sans-serif;background:none;padding:0;text-decoration:underline}
-#load{position:fixed;inset:0;z-index:9;background:#ff5c93;display:grid;place-content:center;justify-items:center;gap:22px;font-weight:700;font-size:20px;transition:opacity .45s;pointer-events:none}#load.gone{opacity:0}#load svg{width:clamp(90px,16vh,170px);animation:roll 1.1s linear infinite}@keyframes roll{to{transform:rotate(1turn)}}
+#load{position:fixed;inset:0;z-index:9;background:#ff5c93;display:grid;place-content:center;justify-items:center;gap:22px;font-weight:700;font-size:20px;transition:opacity .45s}#load.gone{opacity:0;pointer-events:none}#load svg{width:clamp(90px,16vh,170px);animation:roll 1.1s linear infinite}@keyframes roll{to{transform:rotate(1turn)}}
 #load{gap:clamp(12px,2.6vh,26px);text-align:center}#load .logo{font-size:clamp(34px,5vw,84px)}#trip{position:relative;width:min(78vw,86vh,900px);aspect-ratio:16/9;border-radius:22px;border:6px solid #fff;background:#1a2145 center/cover;box-shadow:0 0 0 5px #1a2145,0 14px 0 5px #1a2145;transform:rotate(-1.6deg);margin-bottom:8px}#trip b{position:absolute;left:.4em;bottom:.22em;font:400 clamp(38px,6.4vw,104px)/1 'Lilita One',Rubik,sans-serif;color:#fff;-webkit-text-stroke:.14em #1a2145;paint-order:stroke fill}#trip+svg{display:none}#trip svg{position:absolute;right:-5%;bottom:-12%}#trip:not([hidden])~svg{display:none}
 #tip{background:#1a2145;color:#fff;border-radius:10px;padding:8px 18px 9px;transform:skewX(-7deg);font-size:clamp(14px,1.3vw,20px)}#tip:empty{display:none}#wait,#tip{max-width:88vw}
 kbd{font:700 .95em/1 Rubik,system-ui,sans-serif;display:inline-block;background:#fff;color:#1a2145;border-radius:.35em;padding:.22em .5em .26em;box-shadow:0 .16em 0 #1a2145;margin:0 .12em 0 0}
 #go{display:grid;gap:clamp(8px,1.6vh,18px);justify-items:center}#mine{font-size:clamp(17px,1.9vw,36px);padding:.4em 1em .5em;border-radius:.4em;background:#fff;box-shadow:0 .16em 0 #1a2145;transform:skewX(-7deg)}#mine:hover{background:#ffe3ec}#mine:active{transform:skewX(-7deg) translateY(.1em);box-shadow:0 .04em 0 #1a2145}
 #shop#shop{--ink:#1a2145;inset:0 0 0 auto;width:clamp(330px,31vw,560px);z-index:3;color:#fff;box-shadow:-5px 0 0 #1a2145;padding-top:18px}#shop #bike{display:none}#shop button{border-radius:12px}#shop button:hover{filter:brightness(1.12)}#shop #sit{align-self:center;background:none;text-decoration:underline;margin-top:-4px}
+#who{flex:none;display:grid;gap:8px;font-weight:700}#who label{display:grid;gap:4px}#who p{color:#c9d0f0;font:500 15px/1.35 Rubik,system-ui,sans-serif;margin:0}#nick{font:400 24px/1.1 'Lilita One',Rubik,sans-serif;color:#1a2145;background:#fff;border:0;border-radius:12px;padding:9px 14px 10px;width:100%;min-width:0}#nick:focus-visible{outline:4px solid var(--c);outline-offset:2px}
 /* riding */
 .view{position:absolute;overflow:hidden;color:#fff;container-type:size}.many .view{box-shadow:0 0 0 2px #1a2145}.view>*{position:absolute}
 .rush{inset:-12%;background:repeating-conic-gradient(transparent 0 3deg,#ffffffb0 3.5deg 3.9deg,transparent 4.4deg 7deg,#ffffff70 7.3deg 7.5deg,transparent 7.9deg 11deg);mask:radial-gradient(closest-side,transparent 62%,#000);-webkit-mask:radial-gradient(closest-side,transparent 62%,#000);opacity:0;transition:opacity .22s}.fast .rush{opacity:.7;animation:rush .28s steps(3) infinite}@keyframes rush{to{transform:rotate(11deg)}}
@@ -60,52 +61,62 @@ kbd{font:700 .95em/1 Rubik,system-ui,sans-serif;display:inline-block;background:
 #over>b{margin-bottom:9px}
 #over div{display:grid;grid-template-columns:2.2em .5em minmax(0,1fr) auto;gap:.6em;align-items:center;font-weight:700;font-size:clamp(15px,2.5vh,21px);line-height:1.75;font-variant-numeric:tabular-nums;border-radius:9px;padding-right:.8em;background:#303a6b;transform:skewX(-7deg);overflow:hidden;animation:slot .36s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--n)*55ms)}@keyframes slot{from{transform:skewX(-7deg) translateX(70px);opacity:0}}
 #over div>*{overflow:hidden;white-space:nowrap}#over div>:first-child{background:var(--m,#fff);color:#1a2145;text-align:center}#over div>i{align-self:stretch}#over div.me{background:#fff;color:#1a2145}#over p{text-align:center;background:#ffc928;color:#1a2145;font-weight:700;border-radius:9px;padding:6px 12px;margin-top:7px;transform:skewX(-7deg)}
-#rest{position:absolute;inset:0;z-index:2;display:grid;place-content:center;background:#1a214599}#rest>div{width:min(88vw,430px);display:grid;gap:12px;background:#1a2145;border-radius:20px;overflow:hidden;padding-bottom:20px;box-shadow:0 9px 0 #1a214580;animation:board .3s cubic-bezier(.2,1.2,.4,1)}#rest button{margin:0 20px;font-size:26px;padding:12px 18px 14px;border-radius:12px;background:#fff}#rest button:first-of-type{background:#ffc928}#rest p{color:#fff;text-align:center;font-weight:700;font-size:15px;padding:4px 16px 0}
+#rest{position:absolute;inset:0;z-index:2;display:grid;place-content:center;background:#1a214599}#rest>div{width:min(88vw,430px);display:grid;gap:12px;background:#1a2145;border-radius:20px;overflow:hidden;padding-bottom:20px;box-shadow:0 9px 0 #1a214580;animation:board .3s cubic-bezier(.2,1.2,.4,1)}#rest button{margin:0 20px;font-size:26px;padding:12px 18px 14px;border-radius:12px;background:#fff}#rest button:first-of-type{background:#ffc928}#rest p{color:#fff;font-weight:700;font-size:15px;padding:4px 20px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px 16px}
 #over>b,#rest b{font:400 clamp(26px,3vw,54px)/1 'Lilita One',Rubik,sans-serif;text-align:center;text-wrap:balance;color:#fff;padding:.42em .5em .5em;background:#ff5c93;-webkit-text-stroke:.13em #1a2145;paint-order:stroke fill}
 #over nav{display:flex;gap:10px;margin-top:8px}#over nav button{flex:1;font-size:clamp(18px,2.6vh,26px);padding:9px 12px 11px;border-radius:11px;background:#c5cdee}#over nav button:first-child{background:#ffc928}#over nav button:hover,#rest button:hover{filter:brightness(1.08)}
 .card small{position:absolute;top:100%;margin-top:.7em;font-size:max(12px,2.3cqmin);transform:rotate(-5deg);opacity:0}.card.full.kb small{opacity:1}
 #late{position:absolute;left:50%;top:38%;translate:-50%;background:#1a2145;color:#fff;font-weight:700;font-size:22px;padding:12px 24px;border-radius:12px}
+.wins{left:50%;top:3cqh;translate:-50%;font-size:max(13px,2.5cqmin)}.many .wins{left:auto;right:3cqw;translate:none;font-size:max(13px,3.4cqmin)}.many .view:has(.won){z-index:1;pointer-events:none}#free{position:absolute;inset:0 42% 0 0;container-type:size;pointer-events:none;color:#fff}#free .wins{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;gap:.6em;width:max-content;max-width:96cqw}body:not(.racing) #free{inset:0 0 0 16%}
+.won{display:flex;align-items:center;gap:.75em;background:#1a2145;border-radius:.6em;padding:.4em 1.3em .4em .4em;transform:skewX(-7deg);box-shadow:0 .28em 0 #1a214573;white-space:nowrap;font-weight:700;line-height:1.2}.won i{width:3.7em;height:3.7em;padding:.25em;border-radius:.42em;background:#ffc928}.won svg{display:block;width:100%}.won small{display:block;font-size:1em}.won b{display:block;font:400 2.1em/1.05 'Lilita One',Rubik,sans-serif}@container (max-aspect-ratio:4/3){.many .won{font-size:.85em}.many .won small{display:none}}@container (max-aspect-ratio:1/1){.many .wins{top:calc(4cqh + max(62px,23cqw))}}
+/* the cup: round numbers on the map cards, points on the board, a narrow board beside the podium */
+#maps button[data-n]{position:relative}#maps button[data-n]::after{content:attr(data-n);position:absolute;top:.28em;right:.3em;width:1.45em;height:1.45em;border-radius:50%;display:grid;place-content:center;background:#ffc928;color:#1a2145;-webkit-text-stroke:0;line-height:1;box-shadow:0 0 0 .13em #1a2145}#maps.cup button:not([data-n]),#maps button.done{filter:saturate(.4) brightness(.5)}#maps button:disabled{cursor:default}#start.long{font-size:clamp(20px,2.5vw,46px)}
+#over.cup{width:clamp(300px,39vw,700px)}#over.cup div{grid-template-columns:2.2em .5em minmax(0,1fr) auto 2.2em;font-size:clamp(14px,min(2.5vh,1.7vw),21px)}#over.cup div>:last-child{text-align:right;font:400 1.15em/1 'Lilita One',Rubik,sans-serif;color:#ffc928}#over.cup div.me>:last-child{color:inherit}#over.cup p{text-wrap:balance}
+#over.fame{width:clamp(236px,25vw,440px);right:2.4vw}#over.fame div{grid-template-columns:2em .4em minmax(0,1fr) auto}#over.fame div>:nth-child(4){display:none}#over.fame div{font-size:clamp(13px,min(2.5vh,1.45vw),21px)}#over.fame nav button{font-size:clamp(14px,min(2.6vh,1.55vw),26px);padding-inline:4px;white-space:nowrap}
 #pal b{user-select:all;-webkit-user-select:all}.guest :is(#maps,.seg,#start,#pal,#end,#more a){display:none!important}
 @media (prefers-reduced-motion:reduce){.fast .rush,#over,#over div{animation:none}}
 </style></head><body>
 <div id="load"><div class="logo">Brakeless</div><div id="trip" hidden><b></b></div><svg viewBox="0 0 100 100" fill="none" stroke="#1a2145" stroke-width="2"><circle cx="50" cy="50" r="44" stroke-width="9"/><circle cx="50" cy="50" r="38" stroke="#fff" stroke-width="3"/><path d="M50 50L88.0 50.0"/><path d="M50 50L82.9 69.0"/><path d="M50 50L69.0 82.9"/><path d="M50 50L50.0 88.0"/><path d="M50 50L31.0 82.9"/><path d="M50 50L17.1 69.0"/><path d="M50 50L12.0 50.0"/><path d="M50 50L17.1 31.0"/><path d="M50 50L31.0 17.1"/><path d="M50 50L50.0 12.0"/><path d="M50 50L69.0 17.1"/><path d="M50 50L82.9 31.0"/><circle cx="50" cy="50" r="7" fill="#ffc928" stroke-width="4"/></svg><div id="wait">Pumping up the tires</div><div id="tip"></div></div>
 <script data-early>{ // the map you picked shows up at once, long before the rest has loaded
   window.MAPS = { loop: 'Downtown', lake: 'Lakefront', climb: 'Mountain', city: 'Open city', shore: 'Lake Shore', west: 'Pilsen' }
-  const TIPS = ['The longer you skid, the bigger the boost when you let go.', 'Tuck in right behind a rider, then swing out for a slingshot.', 'Nothing can hit you while a tailwind blows.', 'Drop a pothole when someone is right behind you.', 'Your best lap comes back as a ghost to race against.', 'Grass is slow. Stay on the road.', 'No bike build is just better. Pick one that fits how you ride.']
+  const TIPS = ['The longer you skid, the bigger the boost when you let go.', 'Tuck in right behind a rider, then swing out for a slingshot.', 'Nothing can hit you while a tailwind blows.', 'Drop a pothole when someone is right behind you.', 'Your best lap comes back as a ghost to race against.', 'Grass is slow. Stay on the road.', 'Use your item button on a ramp to do a trick. Land it for a boost.', 'Steer while you start a trick for a 360 instead of a backflip.', 'Pigeons hate bells. Ring yours to scare them off.', 'No bike build is just better. Pick one that fits how you ride.', 'Some skins have to be earned. The Garage says how.', 'Downtown has a shortcut: the alley off Wabash. Touch a wall in there and you get a flat tire.', 'Skids run longer in the rain. Grippy tires hold best.']
   document.getElementById('tip').textContent = TIPS[Math.random() * TIPS.length | 0]
-  if (!/\/screen(\.html)?$/.test(location.pathname)) { let k = 'loop'; try { k = Object.hasOwn(MAPS, localStorage.blMap) ? localStorage.blMap : k } catch {}
+  try { const c = JSON.parse(sessionStorage.blCup); if (c.go && Object.hasOwn(MAPS, c.maps[c.n])) { window.GO = c; document.querySelector('#load .logo').textContent = `Race ${c.n + 1} of 4` } } catch {} // a cup on its way to the next map
+  if (window.GO || !/\/screen(\.html)?$/.test(location.pathname)) { let k = 'loop'; try { k = window.GO ? GO.maps[GO.n] : Object.hasOwn(MAPS, localStorage.blMap) ? localStorage.blMap : k } catch {}
     const t = document.getElementById('trip'), w = document.querySelector('#load>svg'); t.style.backgroundImage = `url(./card-${k}.jpg)`; t.firstChild.textContent = MAPS[k]; t.append(w); t.hidden = false }
 }</script>
-<main><canvas id="cv"></canvas><div id="views"></div><canvas id="map" width="460" height="380"></canvas><div id="over" hidden></div><button id="end" hidden>End ride</button><div id="rest" role="dialog" aria-label="Paused" hidden><div><b>Paused</b><button id="on">Keep riding</button><button id="redo">Start over</button><button id="quit">Back to the lobby</button><p><kbd>Esc</kbd> keeps riding too</p></div></div><div id="late" role="status" hidden>Waiting for the other computer</div></main>
+<main><canvas id="cv"></canvas><div id="views"></div><canvas id="map" width="460" height="380"></canvas><div id="over" hidden></div><div id="free"><div class="wins" role="status"></div></div><button id="end" hidden>End ride</button><div id="rest" role="dialog" aria-label="Paused" hidden><div><b>Paused</b><button id="on">Keep riding</button><button id="redo">Start over</button><button id="quit">Back to the lobby</button><p id="keys"></p></div></div><div id="late" role="status" hidden>Waiting for the other computer</div></main>
 <aside><div id="intro"><h1 class="logo">Brakeless</h1><ul id="how2"></ul></div>
 <div id="scan"><b>Scan to ride</b><div id="qr"></div><p><span id="how"></span><span id="open"><br><span id="url"></span></span></p><button id="net" hidden>Try another link</button></div>
 <div id="deck"><div id="maps" role="group" aria-label="Map"></div><div id="setup"><div class="seg" id="modes" data-l="Mode" role="group" aria-label="Mode"></div><div class="seg" id="levels" data-l="Bots" role="group" aria-label="Bots"></div><div class="seg" id="times" data-l="Light" role="group" aria-label="Time of day"></div><p id="about"></p></div><div id="go"><button id="mine">Your bike</button><button id="start">Start</button></div>
-<div id="more"><span id="hint">No phone? <kbd>A</kbd><kbd>D</kbd> steer, <kbd>S</kbd> skid, <kbd>Enter</kbd> item, <kbd>Esc</kbd> pause</span><span id="pal" hidden>Friend on another computer? They open <b></b> <button></button> <span></span></span><button id="loud"></button></div></div></aside><div id="shop" role="dialog" aria-label="Garage" hidden></div>
+<div id="more"><span id="hint">No phone? <kbd>A</kbd><kbd>D</kbd> steer, <kbd>S</kbd> skid, <kbd>E</kbd> item or trick, <kbd>1</kbd> bell, <kbd>Esc</kbd> pause</span><span id="pal" hidden>Friend on another computer? They open <b></b> <button></button> <span></span></span><button id="loud"></button></div></div></aside><div id="shop" role="dialog" aria-label="Garage" hidden></div>
 <script src="./peerjs.min.js"></script><script src="./qrcode.js"></script><script src="./net.js"></script><script type="module">
-import { THREE, $, V, clamp, rnd, wrap, smooth, INK, HALF, cv, renderer, scene, sun, sky, TIMES, TIME, NIGHT, DARK, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track } from './kit.js'
+import { THREE, $, V, clamp, rnd, wrap, smooth, INK, HALF, cv, renderer, scene, sun, sky, TIMES, TIME, NIGHT, RAIN, DARK, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track } from './kit.js'
 // ---------- maps: each one is a file that builds its world and hands over the road
 import { look as lens } from './look.js'
 import { ICON } from './icons.js'
 import { ready, wake, flip, beep, whoosh, hear } from './sound.js'
 import { garageUI } from './garage.js'
-import { near as fade, PAINT, PLAIN, catalog, fix, surprise, change, tune, makeBike, pedal, cast } from './bikes.js'
+import { POINTS, RACES, route, table, seat, stand } from './cup.js'
+import { replay } from './replay.js'
+import { near as fade, PAINT, PLAIN, LOCK, TALL, catalog, fix, surprise, change, tune, makeBike, pedal, flap, cast } from './bikes.js'
 // A second computer opens /screen?CODE. It runs no race of its own: it draws the one it hears about, for the riders who scanned its code.
 const GUEST = /\/screen$/.test(location.pathname), LINE = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/?`
 let ws, MINE = '', mail = [], onmail = m => m.t !== 'snap' && mail.push(m), screens = 0, news = []
 const shout = (...e) => screens && news.length < 40 && news.push(e), here = r => r.id && (r.via || '') === MINE // here: rides on this screen
 const retime = m => { if (!Object.hasOwn(TIMES, m.time) || m.time === TIME) return false; try { sessionStorage.blTime = m.time; if (sessionStorage.blTime !== m.time) return false } catch { return false } location.reload(); return true } // the light is built in, so another time of day means loading again
-let map = 'loop'; try { map = Object.hasOwn(MAPS, localStorage.blMap) ? localStorage.blMap : map } catch {}
+let map = 'loop', hello = () => {}; try { map = Object.hasOwn(MAPS, localStorage.blMap) ? localStorage.blMap : map } catch {} if (window.GO) map = GO.maps[GO.n]
 if (GUEST) {
   document.body.classList.add('guest'); let was = ''; try { was = sessionStorage.blScreen || '' } catch {}
   const over = t => { $('late').textContent = $('wait').textContent = t; $('late').hidden = false; onmail = () => {} }
   const dial = () => { ws = new Line(LINE + new URLSearchParams({ screen: location.search.slice(1, 5), was })); ws.onmessage = e => { const m = JSON.parse(e.data); if (m.t === 'room') { was = m.code; try { sessionStorage.blScreen = was } catch {} } onmail(m) }
     ws.onclose = e => ({ 4001: () => over('This race is open in another tab.'), 4003: () => over('This race already has three extra screens.'), 4004: () => over('That race is over. Ask for a new link.'), 4010: () => over('This network blocks the connection. Try the same Wi-Fi as the main computer.') }[e.code] || (() => setTimeout(dial, 1000)))() }
-  $('wait').textContent = 'Finding the race'; dial(); const keep = onmail
-  const m = await new Promise(ok => onmail = m => { keep(m); if (m.t === 'state') { onmail = keep; ok(m) } }); map = Object.hasOwn(MAPS, m.map) ? m.map : 'loop'; if (retime(m)) await new Promise(() => {})
+  $('wait').textContent = 'Finding the race'; if (window.GO) { hello = () => ws || dial(); setTimeout(hello, 15000); try { delete sessionStorage.blCup } catch {} } else dial(); const keep = onmail // in a cup the next map is known, and calling in only once it is built tells the other computer that this one is ready
+  const m = window.GO ? { map, time: TIME } : await new Promise(ok => onmail = m => { keep(m); if (m.t === 'state') { onmail = keep; ok(m) } }); map = Object.hasOwn(MAPS, m.map) ? m.map : 'loop'; if (retime(m)) await new Promise(() => {})
 }
 $('wait').textContent = { loop: 'Building downtown Chicago', lake: 'Opening the lakefront', climb: 'Shoveling the mountain', city: 'Building all of Chicago, this one takes a bit', shore: 'Sweeping Lake Shore Drive', west: 'Opening up Pilsen' }[map]
 $('how2').innerHTML = [['shake', 'Shake to pedal, harder is faster'], ['tilt', 'Tilt to steer'], ['skid', 'Stop shaking to skid, pedal out for a boost']].map(([k, t]) => `<li>${ICON[k]}${t}</li>`).join('')
-const { N, P, DS, at, bank, lim, GAPS, gap, open, bend, Tn, Rt, head, slope, hy, pads, boxes, animate, splash = .1, grade, traffic = [], drive = () => {}, clearRoad = drive, fell = 'Splash', stage, ...extra } = await import(/^(shore|west)$/.test(map) ? './map-city.js?ride=' + map : `./map-${map}.js`), [G0, G1] = GAPS[0] || [], deep = typeof splash === 'function' ? splash : () => splash, roam = extra.world // deep: below this height you fell in. roam: only the open map has it, there you ride anywhere and P is every street
+const { N, P, DS, at, bank, lim, GAPS, gap, open, bend, Tn, Rt, head, slope, hy, pads, boxes, animate, splash = .1, grade, traffic = [], drive = () => {}, clearRoad = drive, fell = 'Splash', stage, ...extra } = await import(/^(shore|west)$/.test(map) ? './map-city.js?ride=' + map : `./map-${map}.js`), [G0, G1] = GAPS[0] || [], { alley } = extra, ways = [{ P, Rt, Tn, head, lim, slope, hy, open, gap, bend }, alley && { ...alley.way, lim }], gate = alley?.gate || [], deep = typeof splash === 'function' ? splash : () => splash, roam = extra.world // deep: below this height you fell in. roam: only the open map has it, there you ride anywhere and P is every street
+const storm = RAIN && (await import('./rain.js')).pour(map, P); if (map === 'climb') TIMES.rain = 'Snow' // by day none of it is even loaded
 
 // ---------- numbers to tune
 const RATE = 1.5 // how fast the whole ride runs: speed, steering, jumps and bots together; clocks stay in real seconds
@@ -113,15 +124,16 @@ const LAPS = roam ? 1 : 2, GOAL = roam ? roam.goal : LAPS * N, FIELD = 8, SPEED 
 const BOTS = ['Freewheel', 'Coaster', 'Kickstand', 'Slow Leak', 'Chain Drop', 'Loose Bolt', 'Skidmark', 'Tailgate']
 const SHAKE_MAX = 1.1, LAZY_CUT = .8, LAZY = LAZY_CUT * SHAKE_MAX // lazy mode pedals for you, at 80% of the fastest shaking
 const SKID = .7, SKID_TURN = .32 // how fast a motion skid eats speed, straight and in a corner
-const MODES = { cruise: ['Cruise', roam ? `Ride anywhere in the city. Find all ${roam.SIGHTS.length} landmarks.` : 'An easy group ride. No laps, no places, ride until you end it.'], race: ['Race', roam ? `From ${roam.ride.a} to ${roam.ride.b}, any streets you like.` : `${LAPS} laps, first one home wins.`], knockout: ['Knockout', 'Every 25 seconds, last place is out.'] }
+const MODES = { cruise: ['Cruise', roam ? `Ride anywhere in the city. Find all ${roam.SIGHTS.length} landmarks.` : 'An easy group ride. No laps, no places, ride until you end it.'], race: ['Race', roam ? `From ${roam.ride.a} to ${roam.ride.b}, any streets you like.` : `${LAPS} laps, first one home wins.`], knockout: ['Knockout', 'Every 25 seconds, last place is out.'], cup: ['Cup', `${RACES} maps in a row. Points for every race, a podium at the end.`] }
 const LEVELS = { // bot speed (1 = steady pedaling, 1.1 = the fastest shaking), how much they wait for you or chase you, how often they boost out of a corner
-  easy: { name: 'Easy', skill: [.93, 1], band: [.93, 1.07], drift: 0 }, medium: { name: 'Medium', skill: [.98, 1.05], band: [.95, 1.06], drift: .4 }, hard: { name: 'Hard', skill: [1.22, 1.3], band: [.985, 1.06], drift: .9 } }
+  easy: { name: 'Easy', skill: [.93, 1], band: [.93, 1.07], drift: 0, trick: .2 }, medium: { name: 'Medium', skill: [.98, 1.05], band: [.95, 1.06], drift: .4, trick: .45 }, hard: { name: 'Hard', skill: [1.22, 1.3], band: [.985, 1.06], drift: .9, trick: .8 } }
+const TRICK = .5, TRICKS = [, 'Backflip', '360', '360'], LIPS = roam ? [] : [...GAPS.map(g => at(g[0] - 1)), ...extra.KICKS] // how long one trick takes, what they are called (the 360 goes left or right), and where the road throws you up
 const WAKE = 1.5, TOW = .07 // seconds behind somebody until the slingshot is ready, and how much faster it is back there
-const CHILL = { skill: [.8, .9], band: [.6, 1.45], drift: 0 }, CUT = 25
+const CHILL = { skill: [.8, .9], band: [.6, 1.45], drift: 0, trick: .5 }, CUT = 25
 
 // ---------- boost pads, item boxes, drops
 const padTex = paint(128, 128, g => { g.fillStyle = '#ffc928'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#ff5c93'; g.lineWidth = 16; for (const y of [30, 70, 110]) { g.beginPath(); g.moveTo(18, y + 14); g.lineTo(64, y - 22); g.lineTo(110, y + 14); g.stroke() } })
-const place = (o, i, l, y = 0) => { i = at(i); o.position.set(P[i].x + Rt[i].x * l, hy(i, l) + y, P[i].z + Rt[i].z * l); o.rotation.y = head[i]; return o }
+const place = (o, i, l, y = 0, alt = 0) => { const { P, Rt, hy, head } = ways[alt]; i = at(i); o.position.set(P[i].x + Rt[i].x * l, hy(i, l) + y, P[i].z + Rt[i].z * l); o.rotation.y = head[i]; return o }
 for (const p of pads) { const g = p.m = new THREE.Group(); scene.add(place(g, p.i, p.l, .07)); const m = mesh(new THREE.PlaneGeometry(5, 5).rotateX(-Math.PI / 2).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: padTex }), 0, 0, 0, g, false); m.rotation.x = -Math.atan(slope[p.i]); m.rotation.z = -Math.atan(bank[p.i]) }
 const qTex = paint(128, 128, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#2fd0c0'; g.fillRect(9, 9, 110, 110); g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.arc(64, 64, 34, 0, 7); g.stroke(); for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(64 + 34 * Math.cos(k * .785), 64 + 34 * Math.sin(k * .785)); g.lineTo(64 - 34 * Math.cos(k * .785), 64 - 34 * Math.sin(k * .785)); g.lineWidth = 4; g.stroke() } })
 for (const b of boxes) b.m = place(mesh(box(1.7, 1.7, 1.7), new THREE.MeshBasicMaterial({ map: qTex }), 0, 0, 0, scene, false), b.i, b.l, 1.5)
@@ -139,7 +151,7 @@ const dots = new THREE.Points(pg, new THREE.ShaderMaterial({ transparent: true, 
     else { a = smoothstep(1., .6, r) * .85 * (1. - k.x * k.x); o *= mix(1.25, .8, smoothstep(-.6, .6, p.y)); }
     gl_FragColor = vec4(o * a, a); }` })); dots.frustumCulled = false; dots.renderOrder = 5; scene.add(dots); let pi = 0; const tmpC = new THREE.Color()
 const ro = x => Math.round(x * 100) / 100 || 0
-function puff(p, color, n, sp, upv = 3, kind = 'smoke', size) { if (screens) shout('p', ro(p.x), ro(p.y), ro(p.z), color, n, sp, upv, kind, size); tmpC.set(color); while (n--) { const k = pi++ % PN, q = pv[k]; pp.set([p.x, p.y + .2, p.z], k * 3); pc.set([tmpC.r, tmpC.g, tmpC.b], k * 3); q.v.set(rnd(-sp, sp), rnd(0, upv), rnd(-sp, sp)); q.kind = KIND[kind]; q.life = q.t = [rnd(.5, .95), rnd(.25, .5), rnd(1.1, 2), rnd(.5, .9), rnd(.2, .35)][q.kind]; pk.set([0, (size || [.95, .5, .3, .24, 1.5][q.kind]) * rnd(.7, 1.3), q.kind, rnd(.05, 1)], k * 4) } }
+function puff(p, color, n, sp, upv = 3, kind = 'smoke', size) { if (!reel.own) { if (screens) shout('p', ro(p.x), ro(p.y), ro(p.z), color, n, sp, upv, kind, size); if (reel.on) return } tmpC.set(color); while (n--) { const k = pi++ % PN, q = pv[k]; pp.set([p.x, p.y + .2, p.z], k * 3); pc.set([tmpC.r, tmpC.g, tmpC.b], k * 3); q.v.set(rnd(-sp, sp), rnd(0, upv), rnd(-sp, sp)); q.kind = KIND[kind]; q.life = q.t = [rnd(.5, .95), rnd(.25, .5), rnd(1.1, 2), rnd(.5, .9), rnd(.2, .35)][q.kind]; pk.set([0, (size || [.95, .5, .3, .24, 1.5][q.kind]) * rnd(.7, 1.3), q.kind, rnd(.05, 1)], k * 4) } }
 function float(dt) {
   for (let k = 0; k < PN; k++) { const p = pv[k]; if (p.t <= 0) continue; if ((p.t -= dt) <= 0) { pk[k * 4 + 3] = 0; pp[k * 3 + 1] = -99; continue }
     const drag = [3.2, 1.5, 2.4, .3, 0][p.kind]; p.v.multiplyScalar(Math.exp(-dt * drag)); p.v.y += [.9, -7, -3.2, -13, 0][p.kind] * dt; if (p.kind === 2) p.v.x += Math.sin(p.t * 9 + k) * 5 * dt
@@ -154,37 +166,42 @@ function skidMark(r) { if (r.mx !== undefined && Math.hypot(r.pos.x - r.mx, r.po
 // ---------- racing
 let phase = 'lobby', clock = 0, time = 0, racers = [], drops = [], shots = [], finishers = 0, pace = 1, cut = 0, flatAt = 0
 let mode = 'race', level = 'medium'; try { mode = Object.hasOwn(MODES, localStorage.blMode) ? localStorage.blMode : mode; level = Object.hasOwn(LEVELS, localStorage.blLevel) ? localStorage.blLevel : level } catch {}
+// The cup is kept beside the mode, because every race in it is a plain race: { n: races done, maps, riders: [{ id, name, look, pts, place }], go: on its way to the next map }. Every map is a new page, so it waits in sessionStorage.
+const freshCup = first => ({ n: 0, maps: route(Object.keys(MAPS), first), riders: [] }), running = () => cup?.n > 0 && cup.n < RACES, ended = () => phase === 'results' || phase === 'podium'
+let cup = mode === 'cup' ? freshCup(map) : null, turn = null, fame = null; try { cup = JSON.parse(sessionStorage.blCup) } catch {} if (GUEST) cup = null; if (cup || mode === 'cup') mode = 'race'
+const keepCup = () => { try { if (cup?.n || cup?.go) sessionStorage.blCup = JSON.stringify(cup); else delete sessionStorage.blCup } catch {} }
 const bots = () => mode === 'cruise' ? CHILL : LEVELS[level], alive = () => racers.filter(r => !r.gone)
 const players = new Map() // id -> { id, name, look, color, in }
-const TEXT = { coffee: 'Coffee', pothole: 'Pothole', bottle: 'Bottle', tailwind: 'Tailwind', flat: 'Flat tire', birds: 'Pigeons', magnet: 'Magnet' }
+const TEXT = { coffee: 'Coffee', pothole: 'Pothole', bottle: 'Bottle', tailwind: 'Tailwind', flat: 'Flat tire', birds: 'Pigeons', magnet: 'Magnet', trick: 'Trick' }
 function clearField() { racers.forEach(r => r.m.free()); [...drops, ...shots].forEach(d => scene.remove(d.m)); racers = []; drops = []; shots = []; finishers = 0; time = flatAt = 0; boxes.forEach(b => b.off = 0) }
 const freePaint = ps => { const all = Object.keys(PAINT).slice(0, 8), l = all.filter(k => !ps.some(p => p.look.paint === k)); return [...l, ...all] } // plain colors nobody has yet
 let fieldN = Math.random() * 1e9 | 0 // which field of riders this is, so nobody draws an old one
+const rare = () => level === 'hard' && mode !== 'cruise' && Math.random() < .2 ? Object.fromEntries([pick(Object.keys(LOCK)).split(':')]) : {} // now and then a bot shows what there is to earn
 function field(ps) {
   fieldN++; const free = freePaint(ps), names = [...BOTS].sort(() => Math.random() - .5)
-  const all = [...Array.from({ length: FIELD - ps.length }, (_, k) => ({ bot: true, name: names[k], look: { ...surprise(), paint: free[k], lid: Math.random() < .6 ? 'helmet' : surprise().lid, extra: Math.random() < .7 ? 'none' : surprise().extra } })), ...ps.map(p => ({ id: p.id, key: p.key, via: p.via, name: p.name, look: p.look, last: p.in }))]
+  const all = [...Array.from({ length: FIELD - ps.length }, (_, k) => ({ bot: true, name: names[k], look: { ...surprise(), paint: free[k], lid: Math.random() < .6 ? 'helmet' : surprise().lid, extra: Math.random() < .7 ? 'none' : surprise().extra, ...rare() } })), ...ps.map(p => ({ id: p.id, key: p.key, via: p.via, name: p.name, look: p.look, last: p.in }))]
   if (mode === 'knockout') all.reverse() // people start in front, so nobody is out before they get going
   line(all)
 }
 function line(all) { // put them on the grid
   clearField(); racers = all.map((o, k) => { const g = roam?.grid(k), i = g ? g.i : at(-5 - k * 4), l = k % 2 ? 3 : -3, a = g ? g.yaw : head[i]
-    return { ...o, in: o.last || { x: 0, s: false, b: false }, m: makeBike(o.name, o.look), color: PAINT[o.look.paint].c, tune: tune(o.bot ? PLAIN : o.look), pos: g ? V(g.x, 0, g.z) : V(P[i].x + Rt[i].x * l, P[i].y, P[i].z + Rt[i].z * l), i, sl: 0, sh: 0, gy: 0, km: 0, still: 0, slow: 1, found: new Set(), prog: -5 - k * 4, lat: l, yaw: a, mv: a, v: 0, vy: 0, air: false, boost: 0, spin: 0, safe: 0, dead: 0, drift: 0, charge: 0, item: null, held: false, lane: rnd(-4, 4), skill: rnd(...bots().skill), corner: 0, think: 0, cam: null, done: 0, lean: 0, st: 0, flat: 0, birds: 0, pull: 0, draft: 0, tow: null, lap: -1, laps: [] } })
+    return { ...o, in: o.last || { x: 0, s: false, b: false }, m: makeBike(o.name, o.look), color: PAINT[o.look.paint].c, tune: tune(o.bot ? PLAIN : o.look), pos: g ? V(g.x, 0, g.z) : V(P[i].x + Rt[i].x * l, P[i].y, P[i].z + Rt[i].z * l), i, sl: 0, sh: 0, gy: 0, km: 0, still: 0, slow: 1, found: new Set(), prog: -5 - k * 4, lat: l, yaw: a, mv: a, v: 0, vy: 0, air: false, boost: 0, spin: 0, safe: 0, dead: 0, drift: 0, charge: 0, item: null, held: false, lane: rnd(-4, 4), skill: rnd(...bots().skill), alt: 0, cuts: 0, corner: 0, think: 0, cam: null, done: 0, lean: 0, st: 0, flat: 0, birds: 0, pull: 0, draft: 0, tow: null, lap: -1, laps: [], trick: 0, want: 0, did: [], tricks: 0, say: 0, sayT: -1e4 } })
 }
 const order = () => [...racers].sort((a, b) => a.gone || b.gone ? (a.gone ? a.place : 0) - (b.gone ? b.place : 0) : a.done && b.done ? a.done - b.done : a.done ? -1 : b.done ? 1 : b.prog - a.prog)
-const setItem = (r, it) => { r.item = it; r.use = rnd(1.5, 6); tell(r, { item: it ? TEXT[it] : '', it }) }
-function spin(r) { if (r.safe > 0 || r.dead || r.spin > 0 || r.done) return; r.spin = 1.1; r.safe = 2.6; r.boost = r.drift = r.charge = 0; sound(r, 300, .4, 'sawtooth', .07, 80); tell(r, { buzz: 250 }) }
+const holds = r => ({ item: r.item ? TEXT[r.item] : '', it: r.item }), setItem = (r, it) => { r.item = it; r.use = rnd(1.5, 6); r.hop || tell(r, holds(r)) }
+function spin(r) { if (r.safe > 0 || r.dead || r.spin > 0 || r.done) return; r.spin = 1.1; r.safe = 2.6; r.boost = r.drift = r.charge = 0; r.did = []; if (r.bot) speak(r, 'grr'); sound(r, 300, .4, 'sawtooth', .07, 80); tell(r, { buzz: 250 }) }
 function useItem(r) {
   const it = r.item; if (!it || r.spin > 0 || r.dead) return; setItem(r, null)
   if (it === 'coffee') { r.boost = 1.3; sound(r, 300, .3, 'sawtooth', .06, 900) }
   if (it === 'tailwind') { r.boost = 3.4; r.safe = 3.6; sound(r, 220, .7, 'sawtooth', .06, 1100) }
-  if (it === 'pothole') { const i = at(r.i - 5), m = pothole(); if (roam) m.position.set(r.pos.x - Math.sin(r.mv) * 9, r.gy + .06, r.pos.z - Math.cos(r.mv) * 9); else place(m, i, r.lat, .06); drops.push({ i, l: r.lat, t: 45, m }) }
+  if (it === 'pothole') { const i = at(r.i - (r.alt ? 9 : 5)), m = pothole(); if (roam) m.position.set(r.pos.x - Math.sin(r.mv) * 9, r.gy + .06, r.pos.z - Math.cos(r.mv) * 9); else place(m, i, r.lat, .06, r.alt); drops.push({ i, l: r.lat, t: 45, m, alt: r.alt }) }
   const o = order().filter(q => !q.gone), k = o.indexOf(r), prey = o.slice(0, k).reverse().find(q => !q.done) || (it === 'birds' && o[k + 1]) // whoever is just ahead
   if (it === 'magnet') { sound(r, 180, .5, 'square', .05, 720); if (prey) { r.pull = 4.5; r.hook = prey } else r.boost = 1.3 }
   if (it === 'birds' && prey && !prey.safe) { prey.birds = 6; sound(r, 900, .3, 'triangle', .08, 1500); sound(prey, 1400, .5, 'triangle', .1, 700); tell(prey, { buzz: 250 }) }
-  if (it === 'flat') { const to = o.find(q => q !== r && !q.done); if (to) shots.push({ flat: true, to, prog: r.prog + 3, l: r.lat, t: 14, m: launch(r, tack()) }); sound(r, 500, .4, 'square', .05, 1200) }
-  if (it === 'bottle') { const m = can(r.color); shots.push({ from: r, to: order()[order().indexOf(r) - 1], prog: r.prog + 3, l: r.lat, t: 4, m: launch(r, m) }); sound(r, 700, .2, 'square', .05, 200) }
+  if (it === 'flat') { const to = o.find(q => q !== r && !q.done); if (to) shots.push({ flat: true, from: r, to, prog: r.prog + 3, l: r.lat, t: 14, m: launch(r, tack()), alt: r.alt }); sound(r, 500, .4, 'square', .05, 1200) }
+  if (it === 'bottle') { const m = can(r.color); shots.push({ from: r, to: order()[order().indexOf(r) - 1], prog: r.prog + 3, l: r.lat, t: 4, m: launch(r, m), alt: r.alt }); sound(r, 700, .2, 'square', .05, 200) }
 }
-function puncture(r) { if (r.safe || r.dead || r.done) return; r.flat = 6; r.boost = r.pull = 0; puff(r.pos, '#ffffff', 30, 4, 5); sound(r, 1200, .8, 'sawtooth', .08, 90); tell(r, { buzz: 300 }) }
+function puncture(r, t = 6) { if (r.safe || r.dead || r.done) return; r.flat = t; r.boost = r.pull = 0; puff(r.pos, '#ffffff', 30, 4, 5); sound(r, 1200, .8, 'sawtooth', .08, 90); tell(r, { buzz: 300 }) }
 const launch = (r, m) => { m.position.set(r.pos.x, r.pos.y + 1, r.pos.z); m.userData.a = r.mv; return m }
 const TACK = [[cyl(.75, .75, .16, 16), mat('#ffc928'), .5], [cyl(.09, .02, 1.3, 6), mat('#c9d2da'), -.2]], HOLE = [[new THREE.CircleGeometry(1.5, 9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#201c30' }), .01], [new THREE.RingGeometry(1.4, 1.9, 9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffc928' }), 0]], CAN = cyl(.25, .3, 1), cans = {} // shared, so items leave nothing behind
 const can = c => { const m = mesh(CAN, cans[c] ??= mat(c), 0, 0, 0, scene, false); m.rotation.z = 1.57; return m }
@@ -195,6 +212,7 @@ function gift(r) {
   const back = r.rank / FIELD, flat = back > .4 && time > flatAt && time > 12, it = roll({ coffee: 2, bottle: 2.4, pothole: 1, birds: 1.4, magnet: 1.5, tailwind: 2.6 * back, flat: flat ? 1.6 * back : 0 }); if (it === 'flat') flatAt = time + 25; return it // one flat tire at a time
 }
 function botThink(r, dt, lead) {
+  const { P, Rt, open, bend } = ways[alley ? alley.bot(r, bots().drift / 2, SPEED * r.skill * (r.band || 1) * pace) : 0]
   const look = r.i + 13, danger = drops.find(d => { const a = at(d.i - r.i); return a > 1 && a < 24 && Math.abs(d.l - r.lane) < 2.6 }); if (danger) r.lane = danger.l > 0 ? danger.l - 4 : danger.l + 4
   const jam = traffic.find(c => { const a = c.on < 0 ? 0 : at(c.on - r.i); return a > 1 && a < 32 && Math.abs(c.lat - r.lane) < 2.9 }); if (jam) { r.lane = jam.lat > 0 ? jam.lat - 4 : jam.lat + 4; r.think = 1 }
   else if ((r.think -= dt) < 0) { r.think = rnd(2, 5); const q = Math.random() < bots().drift * .6 && racers.find(q => { const a = at(q.i - r.i) * DS; return !q.gone && a > 3 && a < 30 }); r.lane = q ? clamp(q.lat, -6, 6) : rnd(-5, 5) }
@@ -213,7 +231,7 @@ function crash(r, c, dt) { // c is a moving car: scrape along its side, or bounc
   if (!(r.bump > time) || r.bump > time + 1) { r.bump = time + .4; puff(r.pos, '#fff', rear ? 16 : 6, 4); sound(r, rear ? 110 : 190, rear ? .25 : .1, 'square', rear ? .09 : .05, 50); tell(r, { buzz: rear ? 200 : 40 }) }
 }
 // how far ahead of a rider somebody is, and how far to the side
-const from = (r, q) => { if (!roam) return [at(q.i - r.i) * DS, Math.abs(q.lat - r.lat)]; const x = q.pos.x - r.pos.x, z = q.pos.z - r.pos.z, s = Math.sin(r.mv), c = Math.cos(r.mv); return [x * s + z * c, Math.abs(x * c - z * s)] }
+const from = (r, q) => { if (!roam && !r.alt && !q.alt) return [at(q.i - r.i) * DS, Math.abs(q.lat - r.lat)]; const x = q.pos.x - r.pos.x, z = q.pos.z - r.pos.z, s = Math.sin(r.mv), c = Math.cos(r.mv); return [x * s + z * c, Math.abs(x * c - z * s)] }
 // sit behind somebody to go faster, then swing out for a slingshot
 function draft(r, dt, live) {
   r.tow = null; let near = false, gap = 13
@@ -230,7 +248,7 @@ const board = mo => bests[map + (mo ? ':shake' : ':lazy')] ||= {}, top = mo => O
 function lapWatch(r) {
   const lap = Math.floor(r.prog / (GOAL / LAPS)), mo = !!r.in.mo
   if (lap > r.lap) {
-    if (r.lap >= 0 && r.tape) { const t = time - r.t0, l = { n: r.name, t: +t.toFixed(2), tape: r.tape }, all = board(mo || r.mo0), k = 'n:' + r.name.toLowerCase(), old = Object.hasOwn(all, k) && all[k]; r.laps.push(t)
+    if (r.lap >= 0 && r.tape) { const t = time - r.t0, l = { n: r.name, t: +t.toFixed(2), tape: r.tape }, all = board(mo || r.mo0), k = 'n:' + r.name.toLowerCase(), old = Object.hasOwn(all, k) && all[k]; r.laps.push(t); if (r.ghost && r.ghost !== r.best && t < r.ghost.t) earn(r, 'paint:ghost') // not the lap just ridden
       if (!old || t < old.t) { r.best = l; delete all[k]; all[k] = l; const slow = top(mo || r.mo0).slice(12); for (const j in all) if (slow.includes(all[j])) delete all[j]; try { localStorage.blBest = JSON.stringify(bests) } catch {} r.flash = { t: time, text: `Best ${roam ? 'time' : 'lap'} ${fmt(t)}` }; sound(r, 660, .5, 'triangle', .12, 1320) }
       if (lap === LAPS - 1) { r.flash = { t: time, text: 'Final lap', sub: r.flash?.t === time ? `${fmt(t)}, your best lap yet` : `Last lap took ${fmt(t)}` }; for (const f of [523, 784]) sound(r, f, .45, 'square', .05) } }
     r.lap = lap; r.t0 = time; r.tape = []; r.mo0 = mo; const all = board(mo), k = 'n:' + r.name.toLowerCase(); r.ghost = lap < LAPS && (Object.hasOwn(all, k) && all[k] || top(mo)[0]) || null
@@ -250,12 +268,14 @@ function haunt(r) {
 }
 
 function ride(r, dt, lead) {
-  if (r.dead) { r.vy -= GRAV * dt; r.pos.y = Math.max(deep(r.i) - 3.1, r.pos.y + r.vy * dt); if ((r.dead -= dt) <= 0) { if (roam) return rescue(r)
+  if (alley?.pick(r)) { r.flash = { t: time, text: 'Clean alley' }; sound(r, 660, .3, 'triangle', .1, 1320); earn(r, 'lid:rat') } const { P, Rt, Tn, head, lim, slope, hy, open, gap } = ways[r.alt]
+  if (r.dead) { r.trick = 0; r.did = []; r.vy -= GRAV * dt; r.pos.y = Math.max(deep(r.i) - 3.1, r.pos.y + r.vy * dt); if ((r.dead -= dt) <= 0) { if (roam) return rescue(r)
     const g = GAPS.find(([a, b]) => r.i > a - 6 && r.i < b + 8), i = g ? g[1] + 8 : r.i, d = i - r.i; r.dead = 0; r.i = i; r.prog += d; r.pos.copy(P[i]); r.yaw = r.mv = head[i]; r.v = 9; r.vy = 0; r.lat = 0; r.air = false; r.safe = 2; r.boost = r.drift = r.charge = 0; r.cam = null } return }
   const auto = r.bot || r.done || r.auto; if (auto) (roam ? roamThink : botThink)(r, dt, lead)
   for (const k of ['boost', 'spin', 'safe', 'flat', 'birds', 'pull', 'wall']) r[k] = Math.max(0, r[k] - dt / (k === 'boost' ? r.tune.start : 1))
-  if (!auto && r.in.b && !r.held) useItem(r); r.held = r.in.b
-  r.st += (clamp(r.in.x, -1, 1) - r.st) * (1 - Math.exp(-dt * 16)); const steer = r.st, off = roam ? r.gy < .5 && roam.soft(r.pos.x, r.pos.z) : Math.abs(r.lat) > HALF
+  const hop = !auto && jump(r); if (hop !== !!r.hop) { r.hop = hop; tell(r, hop ? { item: TEXT.trick, it: 'trick' } : holds(r)) }
+  if (!auto && r.in.b && !r.held) { if (hop) r.want = r.air ? .25 : 2; else useItem(r) } r.held = r.in.b; stunt(r, dt)
+  r.st += (clamp(r.in.x, -1, 1) - r.st) * (1 - Math.exp(-dt * 16)); const steer = r.trick < 0 ? clamp(r.st + Math.sin(r.trick * 24) * .5, -1, 1) : r.st, off = roam ? r.gy < .5 && roam.soft(r.pos.x, r.pos.z) : Math.abs(r.lat) > HALF && !(r.lat < 0 && gate[r.i])
   // drifting: hold through a corner, let go for a boost
   // by motion: no shaking locks the back wheel, but a boost lets you rest your arms
   const mo = r.in.mo && !auto; const hold = !auto && (mo ? !r.in.p : r.in.s), lazy = !r.bot && !r.in.mo; r.skid = hold && !r.boost && !r.air && !r.spin && r.v > 5
@@ -264,18 +284,18 @@ function ride(r, dt, lead) {
   if (!r.drift && r.skid && Math.abs(steer) > .25 && !r.air) r.drift = Math.sign(steer)
   if (r.drift) { r.charge += dt * r.tune.skid * (.6 + .5 * Math.max(0, steer * r.drift)); if (Math.random() < dt * 60) r.charge > .7 ? puff(r.pos, r.charge > 1.7 ? '#ff3f86' : '#ffb01f', 1, 2.5, 3, 'spark') : puff(r.pos, '#ffffff', 1, 1, .8) }
   if (r.pull) { const q = r.hook, a = (q.prog - r.prog) * DS; if (a < 4 || q.gone || q.dead) { r.pull = 0; if (a > 1) r.draft = WAKE } else { r.boost = Math.max(r.boost, .3); const k = Math.random() * Math.min(1, 40 / a); puff({ x: r.pos.x + (q.pos.x - r.pos.x) * k, y: r.pos.y + 1 + (q.pos.y - r.pos.y) * k, z: r.pos.z + (q.pos.z - r.pos.z) * k }, '#b48aff', 2, .4, .6, 'spark') } }
-  const max = (r.flat ? .62 : 1) * (r.birds && auto ? .9 : 1) * (auto ? r.slow : 1) * (r.tow ? 1 + TOW * r.draft / WAKE : 1) * (r.spin ? 5 : r.boost ? BOOST * (lazy ? LAZY_CUT : 1) * r.tune.speed : off && !r.air ? GRASS : SPEED * (r.bot ? r.skill * (r.band || 1) * pace : mo ? r.in.p : LAZY) * r.tune.speed * (1 + (r.tune.steer - 1) * Math.abs(steer)))
-  const hill = roam ? 1 - r.sl * Math.cos(r.mv - r.sh) * 2 : grade ? 1 + (grade[r.i] - 1) * Math.cos(r.mv - head[r.i]) : 1 // uphill is slower, downhill faster
-  if (r.skid) r.v *= Math.exp(-dt * (r.drift ? SKID_TURN : SKID) / r.tune.skid)
+  const max = (r.flat ? .62 : 1) * (r.birds && auto ? .9 : 1) * (r.trick < 0 ? .8 : 1) * (auto ? r.slow : 1) * (r.tow ? 1 + TOW * r.draft / WAKE : 1) * (r.spin ? 5 : r.boost ? BOOST * (lazy ? LAZY_CUT : 1) * r.tune.speed : off && !r.air ? GRASS : SPEED * (r.bot ? r.skill * (r.band || 1) * pace : mo ? r.in.p : LAZY) * r.tune.speed * (1 + (r.tune.steer - 1) * Math.abs(steer)))
+  const hill = roam ? r.kick ? 1 : 1 - r.sl * Math.cos(r.mv - r.sh) * 2 : grade ? 1 + (grade[r.i] - 1) * Math.cos(r.mv - head[r.i]) : 1 // uphill is slower, downhill faster
+  if (r.skid) r.v *= Math.exp(-dt * (r.drift ? SKID_TURN : SKID) / r.tune.skid / (r.tune.long || 1))
   else r.v += (max * hill - r.v) * (1 - Math.exp(-dt * (r.boost ? 5 : r.v > max * hill ? 2.2 : 1.1 * r.tune.start)))
   if (r.skid && Math.random() < dt * 45) puff(back(r), '#f3f1f6', 1, .8, .9)
   if ((r.skid || r.drift) && !r.air) skidMark(r)
   const turn = r.tune.steer * (r.drift ? DRIFT_TURN * (.55 * r.drift + .45 * steer) : TURN * steer)
   // the further the bike already points away from the road, the less it keeps turning that way: full tilt can never face you backwards
   // on the open map you may face anywhere, and it only straightens you out when you nearly follow a street already
-  const along0 = roam ? r.gy > .5 ? r.sh : head[r.i] : head[r.i], road = wrap(along0 - r.yaw), veer = road * Math.sign(turn), ease = roam ? 1 : clamp(((r.drift ? 1.3 : 1) - veer) / .4, 0, 1), line = !roam ? road : Math.abs(road) > 1.5708 ? wrap(road + Math.PI) : road
+  const along0 = roam ? r.gy > .5 ? r.sh : head[r.i] : !r.alt && alley?.aim(r, steer) || head[r.i], road = wrap(along0 - r.yaw), veer = road * Math.sign(turn), ease = roam ? 1 : clamp(((r.drift ? 1.3 : 1) - veer) / .4, 0, 1), line = !roam ? road : Math.abs(road) > 1.5708 ? wrap(road + Math.PI) : road
   if (!r.spin && !(r.wall && turn * (roam ? r.side : r.lat) > 0)) { r.yaw -= turn * ease * dt * (r.air ? .4 : 1) * clamp(r.v / 10, 0, 1); if (Math.abs(steer) < .12 && !r.drift && (!roam || Math.abs(line) < .55 && !auto)) r.yaw += clamp(line, -1, 1) * dt * 1.1 }
-  r.mv += wrap(r.yaw - r.mv) * (1 - Math.exp(-dt * (r.air ? 1.5 : r.drift ? 4 : 11)))
+  r.mv += wrap(r.yaw - r.mv) * (1 - Math.exp(-dt * (r.air ? 1.5 : r.drift ? 4 : 11) * (r.tune.hold || 1)))
   r.pos.x += Math.sin(r.mv) * r.v * dt; r.pos.z += Math.cos(r.mv) * r.v * dt
   if (!r.safe) for (const c of traffic) crash(r, c, dt); if (r.slip) { const h = Math.min(dt, r.slip.t); r.pos.x += r.slip.x * h; r.pos.z += r.slip.z * h; if ((r.slip.t -= dt) <= 0) r.slip = null }
   if (roam) return roll2(r, dt, auto, hold)
@@ -284,7 +304,7 @@ function ride(r, dt, lead) {
   r.prog += wrap((bi - r.i) / N * Math.PI * 2) / Math.PI / 2 * N; r.i = bi
   const dx = r.pos.x - P[bi].x, dz = r.pos.z - P[bi].z; r.lat = dx * Rt[bi].x + dz * Rt[bi].z; const along = dx * Tn[bi].x + dz * Tn[bi].z
   // walls: one bump, then slide along. The bike comes round smoothly, and steering into the wall (above) does nothing until it is clear again
-  const edge = lim[bi] - .5, away = !open[bi] && Math.abs(r.lat) > edge + 2 // already past where the wall starts: nothing to hit, so fall
+  const edge = (r.lat < 0 && gate[bi] ? 99 : lim[bi]) - .5, away = !open[bi] && Math.abs(r.lat) > edge + 2 // already past where the wall starts: nothing to hit, so fall
   if (!open[bi] && !away && Math.abs(r.lat) > edge - .05) {
     const s = Math.sign(r.lat), over = clamp(Math.abs(r.lat) - edge, 0, (r.v + 12) * dt) * s; r.pos.x -= Rt[bi].x * over; r.pos.z -= Rt[bi].z * over; r.lat -= over
     const out = a => (Math.sin(a) * Rt[bi].x + Math.cos(a) * Rt[bi].z) * s, f = Math.cos(r.mv - head[bi]) >= -.5 ? head[bi] : head[bi] + Math.PI, hit = out(r.mv), k = 1 - Math.exp(-dt * 7)
@@ -293,19 +313,47 @@ function ride(r, dt, lead) {
       r.wall = .2; r.mv += wrap(f - r.mv) * k; if (out(r.yaw) > 0) r.yaw += wrap(f - r.yaw) * k
     }
   }
+  const bump = r.alt && alley.wall(r, dt); if (bump > .05) { puff(r.pos, '#ffcf6b', 14, 5, 4, 'spark'); sound(r, 160, .1, 'square', .05, 60); if (bump > .15 && !r.flat && r.pos.x < 265) puncture(r, 9); else tell(r, { buzz: 40 }) }
   const floor = !gap[bi] && !away && (!open[bi] || Math.abs(r.lat) < HALF + .5), gy = hy(bi, r.lat) + slope[bi] * along, was = r.air
   r.vy -= GRAV * dt; r.pos.y += r.vy * dt
-  if (floor && r.pos.y <= gy + (r.air ? 0 : .3) && r.pos.y > gy - 1.6) { if (was) { puff(r.pos, '#efe4d6', 9, 2.4, .8); sound(r, 120, .1, 'triangle', .1, 50) } r.pos.y = gy; r.air = false; r.vy = slope[bi] * r.v * Math.cos(r.mv - head[bi]) }
-  else { r.air = true; if (r.pos.y < deep(bi) && !(floor && gy < deep(bi) + .2)) { r.dead = 1.3; r.vy = 0; puff(r.pos, '#d9f6ff', 60, 5, 11, 'drop'); sound(r, 500, .5, 'triangle', .12, 60); tell(r, { buzz: 300 }) } }
+  if (floor && r.pos.y <= gy + (r.air ? 0 : .3) && r.pos.y > gy - 1.6) { if (was) land(r); r.pos.y = gy; r.air = false; r.vy = slope[bi] * r.v * Math.cos(r.mv - head[bi]) }
+  else { lift(r); if (r.pos.y < deep(bi) && !(floor && gy < deep(bi) + .2)) { r.dead = 1.3; r.vy = 0; puff(r.pos, '#d9f6ff', 60, 5, 11, 'drop'); sound(r, 500, .5, 'triangle', .12, 60); tell(r, { buzz: 300 }) } }
   pickUp(r, dt, bi)
+}
+// ---------- tricks: on a ramp and in the air the item button does one. Land it for a boost
+const jump = r => roam ? r.air ? r.pos.y > .3 : roam.ramps.some(k => { const x = k.x - r.pos.x, z = k.z - r.pos.z, s = Math.sin(r.mv), c = Math.cos(r.mv); return x * s + z * c > -1 && x * s + z * c < 30 && Math.abs(x * c - z * s) < 2.6 }) : LIPS.some(k => { const a = at(r.i - k + 14); return a < (r.air ? 70 : 15) })
+const lift = r => { const was = r.air; r.air = true; if (!was && r.bot && !r.done && jump(r) && Math.random() < bots().trick) r.want = rnd(.8, 1.4) } // off the ground: some bots plan a trick
+function stunt(r, dt) {
+  if (r.trick < 0) r.trick = Math.min(0, r.trick + dt); r.want = Math.max(0, r.want - dt); if (!r.air || r.dead || r.spin) return r.trick > 0 && (r.trick = 0)
+  if (r.trick > 0) { const n = Math.floor(r.trick), p = r.trick - n + dt / TRICK; if (p < 1) r.trick = n + p; else { r.did.push(n); r.trick = 0 } }
+  else if (r.want && !r.trick && (!r.bot || r.want < .9)) { const x = r.bot ? rnd(-1, 1) : r.in.x; r.trick = Math.abs(x) < .4 ? 1 : x < 0 ? 2 : 3; r.want = 0; if (!r.did.length) r.vy += 2.5; sound(r, 330, .25, 'triangle', .09, 820) }
+}
+function land(r) {
+  puff(r.pos, '#efe4d6', 9, 2.4, .8); sound(r, 120, .1, 'triangle', .1, 50); const n = Math.floor(r.trick), late = n > 0 && r.trick - n < .75; if (n > 0 && !late) r.did.push(n); const d = r.did; r.did = []; r.want = 0
+  if (late) { r.trick = -1.1; r.v *= .75; r.boost = 0; sound(r, 200, .3, 'sawtooth', .06, 90); tell(r, { buzz: 200 }); if (!r.bot) r.flash = { t: time - .8, text: 'Sketchy', sub: 'Start the trick right on the ramp' }; return }
+  r.trick = 0; if (!d.length) return; r.tricks += d.length; if (r.tricks > 4) earn(r, 'extra:wings'); r.boost = Math.max(r.boost, [.7, 1.2, 1.6][Math.min(d.length, 3) - 1]); for (const c of ['#ffc928', '#ff5c93', '#2fd0c0']) puff(r.pos, c, 6, 5, 6, 'paper'); for (const [f, g] of [[392, 523], [523, 784]]) sound(r, f, .3, 'square', .045, g); tell(r, { buzz: 60 })
+  if (!r.bot) r.flash = { t: time - .8, text: d.every(k => k > 1) ? String(d.length * 360) : d.every(k => k === 1) ? ['Backflip', 'Double backflip', 'Triple backflip'][d.length - 1] || 'Backflips' : d.map(k => TRICKS[k]).join(' + '), sub: r.tricks > d.length ? `${r.tricks} tricks so far` : 'Landed it' }
 }
 function pickUp(r, dt, bi) {
   if (r.boost && Math.random() < dt * 70) puff(back(r), Math.random() < .5 ? '#ffb01f' : '#ff5c93', 1, .8, 1.4, 'spark')
-  const by = (o, a, l) => roam ? (o.m.position.x - r.pos.x) ** 2 + (o.m.position.z - r.pos.z) ** 2 < l * l * 1.4 && r.gy < 1 : Math.abs(o.i - bi) < a && Math.abs(r.lat - o.l) < l
+  const by = (o, a, l) => roam ? (o.m.position.x - r.pos.x) ** 2 + (o.m.position.z - r.pos.z) ** 2 < l * l * 1.4 && r.gy < 1 : !r.alt && Math.abs(o.i - bi) < a && Math.abs(r.lat - o.l) < l
   for (const p of pads) if (by(p, 3, 2.9) && !r.air && r.boost < .8) { r.boost = 1; sound(r, 300, .3, 'sawtooth', .06, 900) }
   for (const b of boxes) if (!b.off && by(b, 2.5, 1.7)) { b.off = 4; for (const c of ['#2fd0c0', '#ffc928', '#ff5c93']) puff(b.m.position, c, 9, 6, 7, 'paper'); puff(b.m.position, '#aef7ee', 8, 5, 5, 'spark'); if (!r.item && !r.done) { setItem(r, gift(r)); sound(r, 700, .15, 'square', .04, 1300) } }
   if (mode === 'race' && !r.done && phase === 'race' && r.prog >= GOAL) { r.done = time; r.place = ++finishers; if (!r.bot) { sound(r, 520, .6, 'triangle', .12, 1040); status() } }
 }
+// ---------- a bell and three faces, to say things to the others. They pop up over the rider
+const SAY = [, 'bell', 'haha', 'cool', 'grr'], CALL = { bell: [[0, 2349, .5, 'sine', .07, 2330], [0, 3520, .3, 'sine', .025, 3490], [130, 2349, .7, 'sine', .07, 2330], [130, 3520, .4, 'sine', .025, 3490]], haha: [[0, 620, .1, 'square', .035, 500], [120, 560, .1, 'square', .035, 450], [240, 500, .16, 'square', .035, 380]], cool: [[0, 330, .16, 'triangle', .1, 440], [170, 440, .34, 'triangle', .1, 415]], grr: [[0, 150, .4, 'sawtooth', .05, 85]] }
+function speak(r, kind) {
+  const k = SAY.indexOf(kind), now = performance.now(); if (k < 1 || r.gone || now - r.sayT < 700) return; r.sayT = now; r.say = k + (r.say === k ? .5 : 0) // the half makes the same thing pop up again
+  if (kind === 'bell') r.birds = Math.max(0, r.birds - 2.2); if (!r.bot) for (const [ms, ...a] of CALL[kind]) setTimeout(() => ding(...a), ms)
+}
+const BUBBLE = SAY.map(k => { const im = new Image(), map = paint(256, 256, g => { g.lineWidth = 13; g.lineJoin = 'round'; g.strokeStyle = INK; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(26, 12, 218, 196, 52); g.stroke(); g.beginPath(); g.moveTo(44, 168); g.lineTo(18, 246); g.lineTo(104, 200); g.stroke(); g.fill(); g.beginPath(); g.roundRect(26, 12, 218, 196, 52); g.fill() })
+  im.onload = () => { map.image.getContext('2d').drawImage(im, 55, 30, 160, 160); map.needsUpdate = true }; im.src = 'data:image/svg+xml,' + encodeURIComponent(ICON[k].replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"')); return new THREE.SpriteMaterial({ map, depthWrite: false, fog: false, toneMapped: false }) })
+function bubble(r, t) {
+  const m = r.m; if (r.say !== (m.said ??= r.say)) { m.said = r.say; m.sayAt = t; if (!m.say) { m.say = new THREE.Sprite(BUBBLE[1]); m.say.renderOrder = 9; m.say.center.set(.06, .04); m.g.add(m.say) } m.say.material = BUBBLE[Math.floor(r.say)] }
+  if (m.say) { const a = (t - m.sayAt) / 1.9; m.say.visible = a < 1 && !reel.on; m.big = calm ? 1 : Math.min(1, (1 - a) * 9) * (a < .16 ? 1 + Math.sin(a / .16 * Math.PI) * .3 - (1 - a / .16) ** 3 : 1) }
+}
+
 // ---------- the open map: ride anywhere, bump into real walls, fall in the real river
 function rescue(r) { // back on the street you came from, never facing the water
   const i = roam.near(r.pos.x, r.pos.z, r.mv), dry = a => [8, 16, 24, 32, 40].filter(d => !roam.wet(P[i].x + Math.sin(a) * d, P[i].z + Math.cos(a) * d)).length, b = Math.cos(r.mv - head[i]) < 0 ? head[i] + Math.PI : head[i], a = dry(b + Math.PI) > dry(b) ? b + Math.PI : b; r.i = i; r.pos.set(P[i].x, 0, P[i].z); r.yaw = r.mv = wrap(a); r.v = 9; r.vy = r.lat = r.gy = r.sl = r.still = r.dead = r.boost = r.drift = r.charge = 0; r.air = false; r.safe = 2; r.cam = r.path = null
@@ -319,9 +367,9 @@ function roll2(r, dt, auto, hold) {
       r.wall = .2; r.side = Math.sign(nx * Math.cos(r.yaw) - nz * Math.sin(r.yaw)) || 1; r.mv += wrap(f2 - r.mv) * k; if (out(r.yaw) > 0) r.yaw += wrap(f2 - r.yaw) * k } }
   const x = r.pos.x, z = r.pos.z, i = roam.near(x, z, r.mv), was = r.air, wet = !D && roam.wet(x, z), gy = D ? D.y : 0; r.i = i; r.lat = (x - P[i].x) * Rt[i].x + (z - P[i].z) * Rt[i].z; r.km += r.v * dt / 1000
   const left = roam.rem[i] / DS; if (left < 1e5 && !r.done) r.prog = GOAL + 6 - left
-  r.vy -= GRAV * dt; r.pos.y += r.vy * dt; if (D) { r.sl = D.slope; r.sh = Math.atan2(D.ux, D.uz) } else r.sl = 0
-  if (!wet && r.pos.y <= gy + (r.air ? 0 : .3) && r.pos.y > gy - 1.6) { if (was) { puff(r.pos, '#efe4d6', 9, 2.4, .8); sound(r, 120, .1, 'triangle', .1, 50) } r.pos.y = gy; r.air = false; r.vy = r.sl * r.v * Math.cos(r.mv - r.sh) }
-  else { r.air = true; if (r.pos.y < deep(0)) { r.dead = 1.3; r.vy = 0; puff(r.pos, '#d9f6ff', 60, 5, 11, 'drop'); sound(r, 500, .5, 'triangle', .12, 60); tell(r, { buzz: 300 }) } } r.gy = wet ? -9 : gy
+  r.vy -= GRAV * dt; r.pos.y += r.vy * dt; if (D) { r.sl = D.slope; r.sh = Math.atan2(D.ux, D.uz) } else r.sl = 0; r.kick = D?.ramp; const rise = r.sl * r.v * Math.cos(r.mv - r.sh), edge = r.vy - rise > 3 // the ramp ends here: fly on
+  if (!wet && r.pos.y <= gy + (was || edge ? 0 : .3) && r.pos.y > gy - 1.6) { if (was) land(r); r.pos.y = gy; r.air = false; r.vy = rise }
+  else { lift(r); if (r.pos.y < deep(0)) { r.dead = 1.3; r.vy = 0; puff(r.pos, '#d9f6ff', 60, 5, 11, 'drop'); sound(r, 500, .5, 'triangle', .12, 60); tell(r, { buzz: 300 }) } } r.gy = wet ? -9 : gy
   if (Math.hypot(x - r.sx, z - r.sz) < 5 && !hold && phase === 'race' && (auto || r.in.p || !r.in.mo)) { if ((r.still += dt) > 5) rescue(r) } else { r.still = 0; r.sx = x; r.sz = z } // wedged in a corner
   if (!r.bot && phase === 'race') for (const s of roam.SIGHTS) if (!r.found.has(s) && Math.hypot(s.x - x, s.z - z) < s.r) { r.found.add(s); if (mode === 'cruise') { r.flash = { t: time, text: s.n }; sound(r, 620, .4, 'triangle', .1, 1240) } }
   pickUp(r, dt, i)
@@ -329,6 +377,7 @@ function roll2(r, dt, auto, hold) {
 const anywhere = () => { const s = pick(roam.SIGHTS); return roam.near(s.x, s.z) }
 function roamThink(r, dt, lead) { // bots pick their own streets, then follow them corner by corner
   const boss = mode === 'cruise' && racers.find(q => q.id && q !== r && !q.gone); r.fresh = (r.fresh || 0) - dt
+  const a0 = head[roam.finish] - r.yaw, off = wrap(Math.cos(a0) < 0 ? a0 + Math.PI : a0); if (mode === 'race' && roam.rem[r.i] < 44 && Math.abs(off) < .8) { r.in.x = clamp(-off * 2.6, -1, 1); r.slow = 1; return } // the last stretch: straight over the painted line, no braking and no turning around in front of it
   if (!r.path || r.k > r.path.length - 16 || boss && r.fresh < 0 && Math.hypot(boss.pos.x - r.pos.x, boss.pos.z - r.pos.z) > 45 || r.lost > 3) {
     const luck = new Map(), to = boss ? roam.near(boss.pos.x + Math.sin(boss.mv) * 70 + rnd(-50, 50), boss.pos.z + Math.cos(boss.mv) * 70 + rnd(-50, 50)) : r.done || r.prog >= GOAL || mode === 'cruise' ? anywhere() : roam.finish
     r.path = roam.route(r.i, to, e => { const w = luck.get(e) ?? rnd(.92, 1.3); luck.set(e, w); return e.c === 5 ? 3 : w * (e.c === 1 ? 1.15 : e.c < 4 ? .95 : 1.05) }); r.k = 0; r.fresh = rnd(4, 7); r.lost = 0; if (r.path.length < 20) { r.path = null; r.in.x = 0; r.slow = .5; if (r.fresh > 6) r.i = anywhere(); return } }
@@ -347,10 +396,14 @@ function fly(s, t, dt) { // items on the open map go straight for whoever they a
 }
 const back = r => tmp.set(r.pos.x - Math.sin(r.yaw) * .85, r.pos.y, r.pos.z - Math.cos(r.yaw) * .85)
 function step(dt) {
+  if (phase === 'podium') { const t = 30 - clock; clock -= dt / RATE; for (const [at, ...a] of FANFARE) if (at >= t && at < 30 - clock) ding(...a); if (clock <= 0) lobby(); return }
   drive(dt, racers)
+  if (phase === 'lobby' && cup?.go && cup.maps[cup.n] === map) { // on the next map: off we go as soon as everybody is back, or without them
+    const late = cup.who.filter(([id]) => !players.has(id)); if ((late.length || screens < cup.screens) && (clock -= dt / RATE) > 0) { if (clock < 9) put($('wait'), `Waiting for ${late.map(p => p[1]).join(', ') || 'the other computer'}`) } else return start()
+  }
   if (phase === 'count') { const c = Math.ceil(clock); clock -= dt / RATE; if (clock <= 0) { phase = 'race'; ding(990, .5, 'square', .08); status() } else if (Math.ceil(clock) < c) ding(495, .15, 'square', .07); return }
   if (phase === 'race') time += dt / RATE
-  if (phase === 'results' && (clock -= dt / RATE) <= 0) return lobby()
+  if (phase === 'results' && !reel.on && (clock -= dt / RATE) <= 0) return cup ? onward() : lobby()
   const o = order(); o.forEach((r, k) => r.rank = r.place || k + 1)
   const live = alive(), hum = live.filter(r => !r.bot), lead = hum.length ? Math.max(...hum.map(r => r.prog)) : null
   for (const r of live) draft(r, dt, live)
@@ -360,8 +413,8 @@ function step(dt) {
     const p = (1.7 - d) / 2 / d * (1 - Math.exp(-dt * 14)); A.pos.x -= x * p; A.pos.z -= z * p; B.pos.x += x * p; B.pos.z += z * p
   }
   for (const b of boxes) b.off = Math.max(0, b.off - dt)
-  drops = drops.filter(d => { d.t -= dt; for (const r of live) if (d.t < 44.5 && (roam ? Math.hypot(r.pos.x - d.m.position.x, r.pos.z - d.m.position.z) < 1.9 : Math.abs(at(r.i - d.i + 50) - 50) < 3 && Math.abs(r.lat - d.l) < 1.8) && !r.air && !r.dead && !r.safe) { spin(r); d.t = 0 } if (d.t <= 0) scene.remove(d.m); return d.t > 0 })
-  shots = shots.filter(s => { s.t -= dt; s.prog += (s.flat ? 66 : 52) * dt / DS; const t = s.to?.gone ? null : s.to; if (roam) fly(s, t, dt); const close = t ? t.prog - s.prog : 99; s.l += clamp((close < 40 && t ? t.lat : 0) - s.l, -12 * dt, 12 * dt); if (!roam) place(s.m, s.prog, s.l, s.flat ? 2.4 : 1); s.m.rotation.y += time * 9; if (t && close < 2) { if (!t.dead) (s.flat ? puncture : spin)(t); s.t = 0 } if (s.t <= 0) scene.remove(s.m); return s.t > 0 })
+  drops = drops.filter(d => { d.t -= dt; for (const r of live) if (d.t < 44.5 && (roam || r.alt || d.alt ? Math.hypot(r.pos.x - d.m.position.x, r.pos.z - d.m.position.z) < 1.9 : Math.abs(at(r.i - d.i + 50) - 50) < 3 && Math.abs(r.lat - d.l) < 1.8) && !r.air && !r.dead && !r.safe) { spin(r); d.t = 0 } if (d.t <= 0) scene.remove(d.m); return d.t > 0 })
+  shots = shots.filter(s => { s.t -= dt; const t = s.to?.gone ? null : s.to, i = at(s.prog), off = i > alley?.from && i < alley.to; if (t && s.alt !== t.alt) off ? s.fly = true : s.alt = t.alt; s.prog += (s.flat ? 66 : 52) * dt / (s.alt && i > alley.c0 && i < alley.c1 ? alley.short : DS); if (roam || s.fly) fly(s, t, dt); const close = t ? t.prog - s.prog : 99; s.l += clamp((close < 40 && t ? t.lat : 0) - s.l, -12 * dt, 12 * dt); if (!roam && !s.fly) place(s.m, s.prog, s.l, s.flat ? 2.4 : 1, s.alt); s.m.rotation.y += time * 9; if (t && close < 2) { if (!t.dead) { (s.flat ? puncture : spin)(t); if (s.from.bot && !t.bot) speak(s.from, 'haha') } s.t = 0 } if (s.t <= 0) scene.remove(s.m); return s.t > 0 })
   if (phase === 'race' && mode === 'knockout' && time >= cut) knockOut()
   if (phase === 'race' && mode !== 'cruise') { const h = racers.filter(r => !r.bot); if (h.length ? h.every(r => r.done) : true) finish(); else if (mode === 'race' && h.some(r => r.done) && time - Math.min(...h.filter(r => r.done).map(r => r.done)) > 60) finish() }
 }
@@ -370,30 +423,89 @@ function knockOut() {
   if (o.length === 2) { o[0].place = 1; o[0].done = time } status()
 }
 function start() {
-  if (phase !== 'lobby') return; if (!players.size) { pop($('scan'), 'rotate(-4deg) scale(1.1)', 450); return $('about').textContent = 'Scan the code with your phone first, or press A or D to ride with the keyboard.' }
-  const shaking = [...players.values()].some(p => p.mo); clearRoad(); pace = shaking || mode === 'cruise' ? 1 : LAZY_CUT; cut = CUT // bots ease off if everyone is lazy
-  field([...players.values()].slice(0, FIELD)); phase = 'count'; clock = 3.6; step(0); layout(); status(); racers.forEach(r => tell(r, { item: '' }))
+  if (phase !== 'lobby') return; $('load').classList.add('gone'); if (!players.size) { if (cup?.go) { cup.go = false; lobby() } pop($('scan'), 'rotate(-4deg) scale(1.1)', 450); return $('about').textContent = 'Scan the code with your phone first, or press A or D to ride with the keyboard.' }
+  if (cup && cup.maps[cup.n] !== map) return travel(); const shaking = [...players.values()].some(p => p.mo) || cup?.go && cup.mo; clearRoad(); pace = shaking || mode === 'cruise' ? 1 : LAZY_CUT; cut = CUT // bots ease off if everyone is lazy
+  const ps = [...players.values()].slice(0, FIELD); cup?.riders.length ? sameField(ps) : field(ps); if (cup) { cup.go = false; score() } phase = 'count'; clock = 3.6; step(0); layout(); status(); racers.forEach(r => tell(r, { item: '' }))
 }
 function finish() {
+  if (cup && racers.every(r => r.bot)) return lobby() // everybody left: this race waits for them
   phase = 'results'; clock = 10; const o = order(); o.forEach((r, k) => { r.place ||= k + 1; if (!r.done && mode === 'race') r.left = Math.max(10, Math.round((GOAL - r.prog) * DS / 10) * 10) })
-  const quick = racers.filter(r => r.laps.length && !r.bot).sort((a, b) => Math.min(...a.laps) - Math.min(...b.laps))[0]; foot = quick ? `Fastest ${roam ? 'ride' : 'lap'}: ${quick.name} ${fmt(Math.min(...quick.laps))}${quick.best ? (top(quick.mo0)[0] === quick.best ? ', the new record here' : ', a new personal best') : ''}` : ''
-  results(); status()
+  const quick = racers.filter(r => r.laps.length && !r.bot).sort((a, b) => Math.min(...a.laps) - Math.min(...b.laps))[0]; foot = quick ? `${quick.name}'s ${roam ? 'time' : 'best lap'}: ${fmt(Math.min(...quick.laps))}${quick.best ? (top(quick.mo0)[0] === quick.best ? ', the new record here' : ', a new personal best') : ''}` : ''
+  if (cup) { cup.n++; score(); clock = boardTime() } results(); status(); const first = racers.find(r => r.place === 1); if (level === 'hard') earn(first, 'paint:holo'); if (RAIN) earn(first, 'lid:umbrella')
+}
+// ---------- the cup: the same eight riders on four maps, a board that adds up, a podium
+const boardTime = () => cup.n < RACES ? 12 : 9 // seconds until the next race or the podium. The first two show the race, the others the standings
+function sameField(ps) { // seat: whose place it is, also while a bot keeps it warm
+  fieldN++; line(seat(cup.riders, ps).map(r => { const p = ps.find(p => p.id === r.id); return { bot: r.bot, name: r.name, look: r.look, pts: r.pts, seat: r.id, ...p && { id: p.id, key: p.key, via: p.via, last: p.in } } }).sort((a, b) => !!a.id - !!b.id))
+}
+function score() { // before and after every race. Once cup.n is RACES, table(racers) is the final order, and this computer is the only one that gets here
+  for (const r of racers) if (phase === 'results') r.pts += POINTS[r.place - 1]; else { r.pts ??= 0; r.seat ??= r.id }
+  cup.riders = racers.map(r => ({ id: r.seat, name: r.name, look: r.look, pts: r.pts, place: r.place })); keepCup(); if (phase === 'results' && cup.n === RACES) earn(table(racers)[0], 'lid:trophy')
+}
+function travel() { // the next map is a new page, so everybody hears about it first
+  if (cup.go) return; Object.assign(cup, { go: true, who: [...players.values()].map(p => [p.id, p.name]), mo: [...players.values()].some(p => p.mo), screens }); keepCup(); status(); try { localStorage.blMap = cup.maps[cup.n] } catch {} setTimeout(() => location.reload(), 150)
+}
+const onward = () => cup.n < RACES ? travel() : podium(), anotherCup = () => { if (cup.go) return; const all = Object.keys(MAPS); cup = freshCup(all[(all.indexOf(map) + 1) % all.length]); travel() }
+function prize(o) { // the board in a cup: what this race was worth, then the rows slide into the standings
+  const box = $('over'), rows = [...box.querySelectorAll('div')], after = rows.at(-1).nextSibling, won = phase === 'podium', key = (textContent, onclick, id = '') => Object.assign(document.createElement('button'), { textContent, onclick, id }); box.className = won ? 'cup fame' : 'cup'
+  rows.forEach((d, k) => d.append(Object.assign(document.createElement('span'), { textContent: '+' + POINTS[k] })))
+  box.querySelector('nav')?.replaceChildren(...won ? [key('New cup', anotherCup), key('Lobby', lobby, 'back')] : [key('Next race', onward, 'next'), key('End the cup', () => { cup.n = 0; lobby() })])
+  turn = () => {
+    turn = null; const l = table(racers), was = rows.map(d => d.offsetTop); put(box.firstChild, won ? `${l[0].name} wins the cup` : cup.n < RACES ? `After race ${cup.n} of ${RACES}` : 'Final standings')
+    l.forEach((r, k) => { const d = rows[o.indexOf(r)]; d.style.animation = 'none'; d.style.setProperty('--m', MEDAL[k] || '#fff'); [k + 1, null, r.name, '+' + POINTS[r.place - 1], r.pts].forEach((x, j) => x === null || put(d.children[j], String(x))); box.insertBefore(d, after) })
+    if (!calm && !won) rows.forEach((d, k) => d.animate([{ transform: `translateY(${was[k] - d.offsetTop}px) skewX(-7deg)` }, {}], { duration: 700, easing: 'cubic-bezier(.3,1.2,.4,1)' }))
+  }; if (won) turn()
+}
+// what a phone shows in a cup, on top of the usual
+const points = n => n + (n === 1 ? ' point' : ' points')
+function cupTalk(r) {
+  const next = MAPS[cup.maps[cup.n]], race = `Race ${cup.n + 1} of ${RACES}`, k = r ? table(racers).indexOf(r) + 1 : 0
+  if (cup.go) return { start: false, count: true, again: false, did: 0, msg: `${race}: ${next}` }
+  if (phase === 'lobby') return running() ? { mode: 0, act: race, msg: `Next: ${next}` } : { mode: 'cup' }
+  if (!ended()) return {}
+  const act = phase === 'podium' ? 'New cup' : next ? 'Next race' : 'Podium'; if (!r) return { again: true, act, ...!next && { msg: 'You ride in the next cup' } }
+  return phase === 'podium' ? { again: true, act, did: { place: suffix(k), time: points(r.pts) }, msg: k > 1 ? `${suffix(k)} in the cup` : 'You won the cup' }
+    : { act, did: { place: suffix(r.place), time: r.done ? fmt(r.done) : '', more: `${points(POINTS[r.place - 1])}, ${r.pts} in total\n${suffix(k)} in the cup${next ? `\nNext: ${next}` : ''}` } }
+}
+// the podium: the first three on the blocks, everybody else around them
+const FANFARE = [[.1, 392, .3, 'square', .05], [.28, 392, .3, 'square', .05], [.46, 392, .3, 'square', .05], [.64, 523, .9, 'square', .06], [.64, 330, .9, 'triangle', .08], [1.1, 659, .8, 'square', .06], [1.1, 392, .8, 'triangle', .08], [1.56, 587, .3, 'square', .05], [1.74, 659, .3, 'square', .05], [1.92, 784, 2.4, 'square', .06], [1.92, 523, 2.4, 'triangle', .09], [1.92, 659, 2.4, 'triangle', .07], [1.92, 131, 2.4, 'triangle', .12]] // when, then the note
+const beam = { pos: V(stage.x + Math.sin(stage.a) * 14, stage.y + 1, stage.z + Math.cos(stage.a) * 14), yaw: stage.a + Math.PI } // where the light comes from at night
+function podium() {
+  phase = 'podium'; foot = ''; if (!GUEST) clock = 30; for (const d of [...drops, ...shots]) scene.remove(d.m); drops = []; shots = []; clearRoad()
+  fame ||= stand({ THREE, INK, scene, paint, mat, mesh, box, cyl, inst, rnd }, stage, MEDAL); fame.all = table(racers); results()
+  fame.all.forEach((r, k) => { const m = r.m; r.birds = r.back = 0; flock(r, 0); m.g.rotation.set(0, stage.a + fame.spots[k][3], 0); m.blob.rotation.copy(m.g.rotation); m.b.position.set(0, 0, 0); m.b.rotation.set(0, 0, 0); m.g.visible = m.blob.visible = m.tag.visible = true; m.twin.visible = k > 2; m.tag.position.z = k ? 0 : .6
+    if (k < 3) { m.blob.clear(); m.blob.material.opacity = .75 } }) // no pool of lamp light in the air
+  status()
+}
+function honor(t) { // everybody keeps their balance, the winner pulls the front wheel up now and then, two roll up from behind the camera
+  const s = 30 - clock, eye = views[0].cam.position, up = calm ? 0 : .42 * Math.max(0, Math.sin(s * 1.25 - 1.6)) ** 2; fame.t.value = calm ? 99 : s; const early = !calm && s < 3.2; if ($('over').hidden !== early) $('over').hidden = early // first the podium alone
+  fame.all.forEach((r, k) => {
+    const m = r.m, [x, y, z, a] = fame.spots[k], back = calm || k !== 5 && k !== 6 ? 0 : 6 * (1 - smooth(clamp(s / 6, 0, 1))); fame.g.localToWorld(m.g.position.set(x - Math.sin(a) * back, y, z - Math.cos(a) * back)); m.blob.position.copy(m.g.position).y += .04; if (k > 2) cast(m, m.g.position.x, stage.y, m.g.position.z)
+    const d = eye.distanceTo(m.g.position); m.tag.scale.set(.12 * d, .03 * d, 1); m.tag.material.opacity = clamp(k < 3 || calm ? (d - 6) / 2 : s - 5, 0, 1); bubble(r, t); if (m.say?.visible) { m.say.position.y = 3.3; m.say.scale.setScalar(.13 * d * m.big) } if (calm) return; pedal(m, (r.back || back) - back + Math.sin(t * 1.5 + k * 2) * .005); r.back = back; m.b.rotation.z = Math.sin(t * 1.1 + k * 1.7) * .05
+    if (!k) { m.g.rotation.x = -up; m.g.position.y += Math.sin(up) * .85 } })
+}
+function honorLook(c) { // from close by to a wide view, then slowly on. The board comes in after 3 seconds and gets its own space
+  const s = 30 - clock, q = calm ? 1 : smooth(clamp(s / 8, 0, 1)), a = stage.a + (1 - q) ** 2 * .34 + (calm ? 0 : Math.sin(s * .1) * .08), want = 21.5 * H / (W * .7), far = clamp(want, 15, 17), d = 7 + (far - 7) * q // no further back than this, there are houses
+  c.fov = 2 * Math.atan(.364 * Math.max(1, want / far)) * 180 / Math.PI; c.position.set(stage.x + Math.sin(a) * d, stage.y + 1.4 + q * 3.6, stage.z + Math.cos(a) * d); c.lookAt(stage.x, stage.y + 2.45 - q * .85, stage.z); c.setViewOffset(W, H, W * .14 * (calm ? 1 : smooth(clamp(s / 3.5, 0, 1))), 0, W, H)
 }
 let foot = '' // the line under the results
 function results() {
   const o = [...racers].sort((a, b) => a.place - b.place); layout()
   const b = document.createElement('b'); b.textContent = `${o[0].name} wins${LEVELS[level].name === 'Easy' ? '' : ' on ' + level}`
   $('over').replaceChildren(b, ...o.map((r, k) => { const d = document.createElement('div'); if (!r.bot) d.className = 'me'; d.style.setProperty('--n', k); if (k < 3) d.style.setProperty('--m', MEDAL[k]); d.append(...[k + 1, null, r.name, r.done ? fmt(r.done) : r.left ? `${r.left} m to go` : 'Still riding'].map(x => { const s = document.createElement(x === null ? 'i' : 'span'); x === null ? s.style.background = r.color : s.textContent = x; return s })); return d }))
-  if (foot) $('over').append(Object.assign(document.createElement('p'), { textContent: foot })); if (!GUEST) { const n = document.createElement('nav'); n.append(Object.assign(document.createElement('button'), { textContent: 'Race again', onclick: again }), Object.assign(document.createElement('button'), { id: 'back', textContent: 'Lobby', onclick: lobby })); $('over').append(n) } $('over').hidden = false
+  $('over').className = ''; if (foot) $('over').append(Object.assign(document.createElement('p'), { textContent: foot })); if (!GUEST) { const n = document.createElement('nav'); n.append(Object.assign(document.createElement('button'), { textContent: 'Race again', onclick: again }), Object.assign(document.createElement('button'), { id: 'back', textContent: 'Lobby', onclick: lobby })); $('over').append(n) } $('over').hidden = false; if (cup) prize(o)
 }
 const fmt = t => `${t / 60 | 0}:${(t % 60).toFixed(2).padStart(5, '0')}`
-function choose(m, l) { if (phase !== 'lobby') return; if (Object.hasOwn(MODES, m)) mode = m; if (Object.hasOwn(LEVELS, l)) level = l; try { localStorage.blMode = mode; localStorage.blLevel = level } catch {} showChoice(); status() }
-function go(k) { if (k === map || phase !== 'lobby') return; try { localStorage.blMap = k } catch {} location.reload() }
+function choose(m, l) { if (phase !== 'lobby' || cup?.go) return; if (Object.hasOwn(MODES, m)) { cup = m === 'cup' ? cup || freshCup(map) : null; mode = cup ? 'race' : m; keepCup() } if (Object.hasOwn(LEVELS, l)) level = l; try { localStorage.blMode = cup ? 'cup' : mode; localStorage.blLevel = level } catch {} showChoice(); status() }
+function go(k) { if (k === map || phase !== 'lobby' || cup?.go) return; try { localStorage.blMap = k } catch {} location.reload() }
 function showChoice() {
-  for (const [id, all, now, pick] of [['maps', MAPS, map, go], ['modes', MODES, mode, k => choose(k)], ['levels', LEVELS, level, k => choose('', k)], ['times', TIMES, TIME, k => { if (k === TIME || phase !== 'lobby') return; try { localStorage.blTime = k } catch {} location.reload() }]]) { if (!$(id).children.length) $(id).append(...Object.entries(all).map(([k, v]) => Object.assign(document.createElement('button'), { textContent: v.name || (Array.isArray(v) ? v[0] : v), value: k, onclick: () => pick(k), style: id === 'maps' ? `background-image:url(./card-${k}.jpg)` : '' }))); for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === now) }
-  $('levels').hidden = mode === 'cruise'; $('about').textContent = MODES[mode][1] + (mode === 'race' ? [true, false].map(mo => { const b = top(mo)[0]; return b ? ` Best ${mo ? 'shaking' : 'lazy'} ${roam ? 'ride' : 'lap'}: ${b.n} ${fmt(b.t)}.` : '' }).join('') : '')
+  const on = running(), next = on ? cup.maps[cup.n] : map
+  for (const [id, all, now, pick] of [['maps', MAPS, next, go], ['modes', MODES, cup ? 'cup' : mode, k => choose(k)], ['levels', LEVELS, level, k => choose('', k)], ['times', TIMES, TIME, k => { if (k === TIME || phase !== 'lobby') return; try { localStorage.blTime = k } catch {} location.reload() }]]) { if (!$(id).children.length) $(id).append(...Object.entries(all).map(([k, v]) => Object.assign(document.createElement('button'), { textContent: v.name || (Array.isArray(v) ? v[0] : v), value: k, onclick: () => pick(k), style: id === 'maps' ? `background-image:url(./card-${k}.jpg)` : '' }))); for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === now) }
+  $('maps').className = cup ? 'cup' : ''; for (const b of $('maps').children) { const k = cup ? cup.maps.indexOf(b.value) : -1; if (k < 0) delete b.dataset.n; else b.dataset.n = k + 1; b.disabled = on; b.className = on && k >= 0 && k < cup.n ? 'done' : '' } // the order of the cup
+  $('start').textContent = on ? `Race ${cup.n + 1} of ${RACES}` : 'Start'; $('start').className = on ? 'long' : ''
+  $('levels').hidden = mode === 'cruise'; $('about').textContent = on ? `Next: ${MAPS[next]}. Another mode ends the cup.` : cup ? MODES.cup[1] : MODES[mode][1] + (mode === 'race' ? [true, false].map(mo => { const b = top(mo)[0]; return b ? ` Best ${mo ? 'shaking' : 'lazy'} ${roam ? 'ride' : 'lap'}: ${b.n} ${fmt(b.t)}.` : '' }).join('') : '') + (storm ? storm.note : '')
 }
-function lobby() { pause(false); phase = 'lobby'; field([]); $('over').hidden = true; layout(); showChoice(); status() }
+function lobby() { pause(false); phase = 'lobby'; if (cup && !cup.go && !running()) cup = freshCup(map); keepCup(); field([]); $('over').hidden = true; layout(); showChoice(); status() }
 
 // ---------- the lobby: everyone's bike on show while they pick skins and parts
 const parked = new Map() // id -> { m, key, turn }
@@ -404,7 +516,7 @@ function show(dt) {
   ps.forEach((p, k) => {
     const key = p.name + JSON.stringify(p.look); let s = parked.get(p.id); if (s?.key !== key) { const m = makeBike(p.name, p.look); s?.m.free(); parked.set(p.id, s = { m, key, turn: 1 }); pedal(m, 1.2) }
     s.turn *= Math.exp(-dt * 2.6); const l = (k - (ps.length - 1) / 2) * (ps.length > 4 ? 2.3 : 2.9), x = stage.x + Math.cos(stage.a) * l, z = stage.z - Math.sin(stage.a) * l; if (s.turn > .97) puff({ x, y: stage.y + 1, z }, p.color, 5, 3, 3, 'spark')
-    s.m.g.position.set(x, stage.y, z); s.m.g.rotation.y = stage.a + .95 + Math.sin(performance.now() / 1700 + k) * .16 + s.turn * Math.PI * 2; cast(s.m, x, stage.y, z); s.m.blob.position.set(x, stage.y + .04, z); s.m.blob.rotation.y = s.m.g.rotation.y; s.m.tag.scale.set(1.7, .425, 1); s.m.tag.position.y = ['cone', 'pigeon'].includes(p.look.lid) ? 3.3 : 3
+    s.m.g.position.set(x, stage.y, z); s.m.g.rotation.y = stage.a + .95 + Math.sin(performance.now() / 1700 + k) * .16 + s.turn * Math.PI * 2; cast(s.m, x, stage.y, z); s.m.blob.position.set(x, stage.y + .04, z); s.m.blob.rotation.y = s.m.g.rotation.y; s.m.tag.scale.set(1.7, .425, 1); s.m.tag.position.y = 3 + (TALL[p.look.lid] || 0); flap(s.m, dt, 6, s.turn > .3 ? 1 : 0)
   })
 }
 
@@ -412,40 +524,42 @@ function show(dt) {
 let views = [], W = 1, H = 1
 const torch = NIGHT && new THREE.SpotLight('#ffe6bd', 0, 95, .64, .9, .2); if (torch) scene.add(torch, torch.target)
 function layout() {
-  const live = phase === 'lobby' || phase === 'results' ? [] : racers.filter(here), n = Math.max(1, live.length), c = n < 3 ? 1 : n < 5 ? 2 : n < 7 ? 3 : 4, rows = Math.ceil(n / c)
+  if (fame && fame.g.visible !== (phase === 'podium')) { fame.g.visible = !fame.g.visible; renderer.shadowMap.needsUpdate = true } const live = phase === 'lobby' || ended() ? [] : racers.filter(here), n = Math.max(1, live.length), c = n < 3 ? 1 : n < 5 ? 2 : n < 7 ? 3 : 4, rows = Math.ceil(n / c)
   document.body.classList.toggle('racing', phase !== 'lobby'); document.body.classList.toggle('many', n > 1)
   views = Array.from({ length: c * rows }, (_, k) => ({ r: live[k] || null, x: k % c / c, y: (k / c | 0) / rows, w: 1 / c, h: 1 / rows, cam: new THREE.PerspectiveCamera(68, 1, roam ? .5 : .3, extra.far || 1500) }))
   $('views').replaceChildren(...views.map(v => { const d = document.createElement('div'); d.className = v.x ? 'view' : 'view left'; Object.assign(d.style, { left: v.x * 100 + '%', top: v.y * 100 + '%', width: v.w * 100 + '%', height: v.h * 100 + '%' }); if (!v.r) return d
-    d.innerHTML = `<i class="rush"></i><div class="tl"><div class="lap"><b></b><span></span></div><div class="best"></div><ol class="tower"></ol></div><div class="card${v.r.id === 'kb' ? ' kb' : ''}"><i>${ICON.none}</i><b></b><small><kbd>Enter</kbd></small></div><div class="pos"><b></b><span></span></div><div class="meter"><b></b><span>mph</span><i><s></s></i></div><div class="big"><span></span><small></small></div><div class="lamps" data-n="off"><i></i><i></i><i></i></div>`
-    const q = c => d.querySelector(c); v.hud = { d, lap: q('.lap b'), time: q('.lap span'), best: q('.best'), tower: q('.tower'), card: q('.card'), pos: q('.pos'), meter: q('.meter'), big: q('.big'), lamps: q('.lamps'), next: 0 }; return d }))
-  $('map').hidden = !live.length; $('end').hidden = phase === 'lobby' || mode !== 'cruise'
+    d.innerHTML = `<i class="rush"></i><div class="tl"><div class="lap"><b></b><span></span></div><div class="best"></div><ol class="tower"></ol></div><div class="card${v.r.id === 'kb' ? ' kb' : ''}"><i>${ICON.none}</i><b></b><small><kbd>E</kbd></small></div><div class="pos"><b></b><span></span></div><div class="meter"><b></b><span>mph</span><i><s></s></i></div><div class="big"><span></span><small></small></div><div class="lamps" data-n="off"><i></i><i></i><i></i></div><div class="wins" role="status"></div>`
+    const q = c => d.querySelector(c); v.hud = { d, lap: q('.lap b'), time: q('.lap span'), best: q('.best'), tower: q('.tower'), card: q('.card'), pos: q('.pos'), meter: q('.meter'), big: q('.big'), lamps: q('.lamps'), wins: q('.wins'), next: 0 }; return d }))
+  $('map').hidden = !live.length; $('end').hidden = phase === 'lobby' || mode !== 'cruise'; cheer()
 }
 const fit = () => { const m = cv.parentElement; W = m.clientWidth; H = m.clientHeight; lens.size(W, H) }; fit(); new ResizeObserver(fit).observe(cv.parentElement)
 const put = (el, t) => el.textContent !== t && (el.textContent = t, true), pop = (el, from, ms = 260) => el.animate([{ transform: from }, {}], { duration: ms, easing: 'cubic-bezier(.2,1.6,.4,1)' })
 const tmp = V(0, 0, 0), calm = matchMedia('(prefers-reduced-motion:reduce)').matches
 function look(v, dt) {
-  const c = v.cam, r = v.r && !v.r.gone ? v.r : phase !== 'lobby' && order()[0]
+  if (reel.on) return reel.tidy(shots)
+  if (phase === 'podium') return honorLook(v.cam); const c = v.cam, r = v.r && !v.r.gone ? v.r : phase !== 'lobby' && order()[0]
   if (!r && players.size) { const n = players.size, d = 4.9 + n * 2.05, a = stage.a + Math.sin(performance.now() / 5200) * .1; c.fov = 48; c.position.set(stage.x + Math.sin(a) * d, stage.y + 1.9 + n * .12, stage.z + Math.cos(a) * d); c.lookAt(stage.x, stage.y + 1.45 + n * .1, stage.z); c.setViewOffset(W, H, 0, H * .11, W, H); return }
   if (!r) { c.fov = 68; const F = roam ? roam.tour : P, M = F.length, on = roam ? i => clamp(i, 0, M - 1) : at, q = performance.now() / 1000 * 26 % M, sm = (d, h) => { tmp.set(0, 0, 0); for (let k = -4; k <= 4; k++) { const f = q + d + k * 7, a = F[on(Math.floor(f))], b = F[on(Math.floor(f) + 1)], e = f - Math.floor(f); tmp.x += (a.x + (b.x - a.x) * e) / 9; tmp.y += (a.y + (b.y - a.y) * e) / 9; tmp.z += (a.z + (b.z - a.z) * e) / 9 } tmp.y += h; return tmp }; c.position.copy(sm(0, roam ? 26 : 19)); c.lookAt(sm(75, 3)); return }
-  if (phase === 'results') { const a = r.yaw + .55 + (10 - clock) * .07; c.fov = 46; c.position.set(r.pos.x + Math.sin(a) * 6.4, r.pos.y + 1.7, r.pos.z + Math.cos(a) * 6.4); c.lookAt(r.pos.x, r.pos.y + 1.35, r.pos.z); c.setViewOffset(W, H, W * .2, 0, W, H); return } // the winner's lap of honor
+  if (phase === 'results') { const a = r.yaw + .55 + (10 - clock) * .07; c.fov = 46; const x = r.pos.x + Math.sin(a) * 6.4, z = r.pos.z + Math.cos(a) * 6.4; c.position.set(x, Math.max(r.pos.y, (roam && roam.deck(x, z, r.pos.y)?.y) || 0) + 1.7, z); c.lookAt(r.pos.x, r.pos.y + 1.35, r.pos.z); c.setViewOffset(W, H, W * .2, 0, W, H); return } // the winner's lap of honor
   const k = r.cam ||= { a: r.yaw, t: r.yaw, y: r.pos.y, f: 66, r: 0 }, e = q => 1 - Math.exp(-dt * q)
   k.t += wrap((r.spin ? r.mv : r.yaw + wrap(r.mv - r.yaw) * .5) - k.t) * e(r.wall ? 5 : 14); k.a += wrap(k.t - k.a) * e(r.wall ? 5 : 10); k.y += (r.pos.y - (r.sink || 0) - k.y) * e(r.dead ? 1 : 9); k.f += (62 + 9 * clamp(r.v / SPEED, 0, 1.1) + (r.boost ? 13 : 0) - k.f) * e(3.5); k.r += (calm ? 0 : (r.air ? 0 : r.lean * .075) - k.r) * e(4)
   const swing = phase === 'count' && !calm ? smooth((clock - .7) / 2.6) : 0, A = k.a + swing * 2.3
-  const wide = v.w * W / (v.h * H) > 2.2 ? .85 : 1, x = Math.sin(A), z = Math.cos(A), X = Math.sin(k.a), Z = Math.cos(k.a), ahead = 7 * (1 - swing); let back = 6.3 * wide; if (roam && r.gy < 3) while (back > 1.5 && roam.house(r.pos.x - x * (back + .6), r.pos.z - z * (back + .6))) back -= .4 // never inside a building
+  const wide = v.w * W / (v.h * H) > 2.2 ? .85 : 1, x = Math.sin(A), z = Math.cos(A), X = Math.sin(k.a), Z = Math.cos(k.a), ahead = 7 * (1 - swing); let back = 6.3 * wide; const house = roam ? r.gy < 3 && roam.house : r.alt && alley.house; if (house) while (back > 1.5 && house(r.pos.x - x * (back + .6), r.pos.z - z * (back + .6))) back -= .4 // never inside a building
   back = k.b = Math.min(back, (k.b ?? back) + dt * 4)
   c.position.set(r.pos.x - x * back, k.y + (3.3 - swing * 1.9) * wide, r.pos.z - z * back); c.lookAt(tmp.set(r.pos.x + X * ahead, k.y + 1.2, r.pos.z + Z * ahead)); c.rotateZ(-k.r); c.fov = k.f * wide
 }
 const suffix = n => n + (['th', 'st', 'nd', 'rd'][n] || 'th')
 const MEDAL = ['#ffc928', '#dfe6f2', '#f0a169']
+const reel = replay({ P, Rt, at, hy, lim, gap, open, slope, head, DS, GOAL, RATE, roam, traffic, boxes, puff, fmt, suffix }) // the last seconds again in slow motion, before the results
 function hud(v) {
-  const r = v.r, h = v.hud; if (!r) return; const wrong = !roam && Math.cos(r.mv - head[r.i]) < -.4, go = phase === 'race', rank = r.rank || FIELD, cruise = mode === 'cruise'
+  const r = v.r, h = v.hud; if (!r) return; const wrong = !roam && Math.cos(r.mv - ways[r.alt].head[r.i]) < -.4, go = phase === 'race', rank = r.rank || FIELD, cruise = mode === 'cruise'
   put(h.lap, lapText(r)); put(h.time, mode === 'knockout' ? `Next out in ${Math.max(0, Math.ceil(cut - time))}` : fmt(r.done || time)); put(h.best, roam ? spot(r) : r.ghost ? `Best lap ${fmt(r.ghost.t)}${r.ghost.n === r.name ? '' : ' ' + r.ghost.n}` : '')
   h.pos.hidden = cruise; const was = +h.pos.children[0].textContent; if (put(h.pos.children[0], String(rank))) { if (was && go) h.pos.children[0].animate([{ color: rank < was ? '#5cf08a' : '#ff5a6e' }, { color: rank < was ? '#5cf08a' : '#ff5a6e', offset: .5 }, {}], 900); put(h.pos.children[1], `${suffix(rank).slice(1)}\n/${FIELD}`); h.pos.style.setProperty('--c', MEDAL[rank - 1] || '#fff'); pop(h.pos, 'skewX(-8deg) scale(1.35)') }
-  if (h.item !== r.item) { h.item = r.item; h.card.children[0].innerHTML = ICON[r.item || 'none']; h.card.children[1].textContent = r.item ? TEXT[r.item] : ''; h.card.classList.toggle('full', !!r.item); if (r.item) pop(h.card, 'rotate(-14deg) scale(.5)', 380) }
+  const it = go && !r.done && jump(r) ? 'trick' : r.item; if (h.item !== it) { h.item = it; h.card.children[0].innerHTML = ICON[it || 'none']; h.card.children[1].textContent = it ? TEXT[it] : ''; h.card.classList.toggle('full', !!it); if (it) pop(h.card, 'rotate(-14deg) scale(.5)', 380) }
   // the bar: how hard you shake, or how fast you go when it pedals for you. In a skid it is the boost you are saving up
   const m = r.in.mo, f = r.drift ? r.charge / 1.7 : m && !r.boost ? r.in.p / SHAKE_MAX : r.v / (SPEED * SHAKE_MAX); h.meter.style.setProperty('--off', (100 - clamp(f, 0, 1) * 100).toFixed(1) + '%'); const k = !r.drift ? '' : r.charge > 1.7 ? 'c' : r.charge > .7 ? 'b' : 'a'; if (h.meter.dataset.k !== k) h.meter.dataset.k = k
   put(h.meter.children[0], String(Math.round(r.v * RATE * 2.237))); h.d.classList.toggle('fast', r.boost > 0)
-  const say = phase === 'count' ? String(clock > 3 ? '' : Math.ceil(clock)) : go && time < .9 ? 'Go' : go && r.gone ? 'Out' : go && r.flash && time - r.flash.t < 2.2 ? r.flash.text : go && r.done ? suffix(r.place) + ' place' : r.dead ? fell : r.flat > 4 ? 'Flat tire' : r.birds > 4.5 ? 'Pigeons' : shots.some(s => s.flat && s.to === r && r.prog - s.prog < 150) ? 'Incoming' : wrong && go ? 'Wrong way' : mode === 'knockout' && go && cut - time < 5 && r.rank === alive().length ? 'Last place' : ''
+  const say = phase === 'count' ? String(clock > 3 ? '' : Math.ceil(clock)) : go && r.in.mo && !r.in.p && r.v < 4 && !r.dead && !r.done && !r.gone && own && (GUEST ? pad && r.name === nameOf() : r.id === 'kb') ? 'Tap W' : go && time < .9 ? 'Go' : go && r.gone ? 'Out' : go && r.flash && time - r.flash.t < 2.2 ? r.flash.text : go && r.done ? suffix(r.place) + ' place' : r.dead ? fell : r.flat > 4 ? 'Flat tire' : r.birds > 4.5 ? 'Pigeons' : shots.some(s => s.flat && s.to === r && r.prog - s.prog < 150) ? 'Incoming' : wrong && go ? 'Wrong way' : mode === 'knockout' && go && cut - time < 5 && r.rank === alive().length ? 'Last place' : ''
   v.said = !!say; put(h.big.children[1], say && (r.flash && say === r.flash.text ? r.flash.sub : go && r.done && !r.gone && fmt(r.done)) || ''); const lit = phase === 'count' ? String(clamp(4 - Math.ceil(clock), 0, 3)) : go && time < 1.1 ? 'go' : 'off'; if (h.lamps.dataset.n !== lit) h.lamps.dataset.n = lit
   if (put(h.big.children[0], say) && say) { h.big.classList.toggle('num', say.length < 3); pop(h.big, 'scale(1.7)', 320) }
   if (!cruise && views.length === 1 && performance.now() > h.next) { h.next = performance.now() + 250; tower(h.tower, r) }
@@ -458,6 +572,7 @@ function tower(el, me) { // everybody in order, like the timing board on TV
 }
 const mg = $('map').getContext('2d'), bx = P.reduce((b, p) => [Math.min(b[0], p.x), Math.min(b[1], p.z), Math.max(b[2], p.x), Math.max(b[3], p.z)], [1e9, 1e9, -1e9, -1e9]), ms = Math.min(420 / (bx[2] - bx[0]), 340 / (bx[3] - bx[1])), mx = p => [20 + (p.x - bx[0]) * ms, 20 + (p.z - bx[1]) * ms]
 const road = new Path2D(), [fx, fy] = mx(P[0]), [gx, gy] = mx(P[4]); if (!roam) for (let i = 0; i <= N; i += 6) road.lineTo(...mx(P[at(i)]))
+const side = alley && new Path2D(); if (side) for (let i = alley.c0; i <= alley.c1; i += 3) side.lineTo(...mx(ways[1].P[i]))
 const atlas = roam && roam.sheet(.32) // the whole city drawn once; the small map shows the part around you
 function roamMap() {
   const us = racers.filter(r => here(r) && !r.gone), c = mg; if (!us.length) return; const x = us.reduce((s, r) => s + r.pos.x, 0) / us.length, z = us.reduce((s, r) => s + r.pos.z, 0) / us.length, one = us.length === 1, far = one ? 270 : Math.max(300, ...us.map(r => Math.hypot(r.pos.x - x, r.pos.z - z) * 1.25)), k = 185 / far, turn = one ? us[0].yaw + Math.PI : 0
@@ -470,13 +585,14 @@ function roamMap() {
 // the way to the finish: pink chevrons on the street, and a line on the small map
 let guide = []; const CH = 14, arrow = roam && (() => { const g = new THREE.Shape([[-1.5, -1], [0, .5], [1.5, -1], [1.5, 0], [0, 1.5], [-1.5, 0]].map(p => new THREE.Vector2(...p))), m = inst(new THREE.ShapeGeometry(g).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ff5c93', transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false }), Array(CH * 8).fill([0, -99, 0]), false); m.renderOrder = 2; return m })()
 function lead2(now) {
-  const us = mode === 'cruise' || phase === 'lobby' || phase === 'results' ? [] : racers.filter(r => here(r) && !r.gone && !r.done); let n = 0
+  const us = mode === 'cruise' || phase === 'lobby' || ended() ? [] : racers.filter(r => here(r) && !r.gone && !r.done); let n = 0
   for (const r of us) { if (!r.way || now > r.way.t) { const p = roam.route(r.i, roam.finish); r.way = { p, t: now + 900 + us.length * 300 }; if (r === us[0]) guide = p } const p = r.way.p; let b = 1e9, k = 0; for (let j = 0; j < Math.min(60, p.length); j++) { const d = (p[j][0] - r.pos.x) ** 2 + (p[j][1] - r.pos.z) ** 2; if (d < b) { b = d; k = j } } for (let j = Math.ceil((k + 6) / 6) * 6; j < p.length - 1 && j < k + 84; j += 6) { md.position.set(p[j][0], .08, p[j][1]); md.rotation.set(0, Math.atan2(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1]), 0); md.updateMatrix(); arrow.setMatrixAt(n++, md.matrix) } }
   arrow.count = n; arrow.instanceMatrix.needsUpdate = true; if (!us.length) guide = []
 }
 function minimap() {
   if ($('map').hidden) return; if (roam) return roamMap(); mg.clearRect(0, 0, 460, 380); mg.lineJoin = 'round'; mg.setLineDash([])
   for (const [c, w] of [[INK, 20], ['#fff', 11]]) { mg.strokeStyle = c; mg.lineWidth = w; mg.stroke(road) }
+  if (side) for (const [c, w] of [[INK, 11], ['#ffc928', 6]]) { mg.strokeStyle = c; mg.lineWidth = w; mg.stroke(side) }
   mg.save(); mg.translate(fx, fy); mg.rotate(Math.atan2(gy - fy, gx - fx)); mg.fillStyle = INK; mg.fillRect(-6, -15, 12, 30); mg.fillStyle = '#fff'; for (let k = 0; k < 6; k++) mg.fillRect(k % 2 ? 0 : -5, -13 + k * 4.4, 5, 4.4); mg.restore()
   for (const r of order().reverse().sort((a, b) => !!a.id - !!b.id)) { if (r.gone) continue; mg.fillStyle = r.id ? '#fff' : r.color; mg.strokeStyle = INK; mg.lineWidth = 5; const q = mx(r.pos); mg.beginPath(); mg.arc(...q, r.id ? 17 : 8, 0, 7); mg.fill(); mg.stroke(); if (r.id) { mg.fillStyle = r.color; mg.beginPath(); mg.arc(...q, 10, 0, 7); mg.fill() } }
 }
@@ -498,28 +614,30 @@ function flock(r, t) {
   for (const m of r.flock) m.instanceMatrix.needsUpdate = true
 }
 function draw(dt) {
-  const t = performance.now() / 1000
-  for (const r of alive()) {
+  const t = performance.now() / 1000 - reel.lag
+  if (phase === 'podium') honor(t); else for (const r of alive()) {
     const m = r.m, sp = r.spin ? r.spin * 11.4 : 0; m.g.position.copy(r.pos); m.g.visible = !(r.dead && r.pos.y < deep(r.i) - 2.1) && !(r.safe && !r.boost && !r.spin && t * 12 % 2 < .8)
     r.lean += ((r.drift ? r.drift * .62 : clamp(r.in.x, -1, 1) * .38) - r.lean) * (1 - Math.exp(-dt * 9))
     const e = q => 1 - Math.exp(-dt * q), up = r.air ? clamp(-r.vy * .035, -.4, .4) : roam ? -Math.atan(r.sl) * Math.cos(r.yaw - r.sh) : -Math.atan(slope[r.i]) * Math.cos(r.yaw - head[r.i]), over = r.air ? 0 : -Math.atan(bank[r.i]) * Math.cos(r.yaw - head[r.i])
     if (r.air) r.drop = Math.min(r.drop || 0, r.vy); else if (r.drop) { r.dip = Math.min(.34, -r.drop * .022); r.drop = 0 } r.dip = (r.dip || 0) * (1 - e(6)); r.sink = (r.sink || 0) + (r.dip - (r.sink || 0)) * e(16)
     r.tip = (r.tip ?? up) + (up - (r.tip ?? up)) * e(13); r.roll = (r.roll ?? over) + (over - (r.roll ?? over)) * e(13); r.slide = (r.slide || 0) + ((r.drift * .35 || (r.skid ? Math.sin(t * 9) * .16 : 0)) - (r.slide || 0)) * e(12)
-    m.g.rotation.set(r.tip, r.yaw + sp - r.slide, r.roll); m.b.rotation.z = r.lean; m.b.position.y = (r.flat ? Math.abs(Math.sin(t * 24)) * .07 : 0) - r.sink * .5; flock(r, t)
-    pedal(m, phase === 'count' || r.skid ? 0 : r.v * dt); m.twin.visible = m.blob.visible = !gap[r.i] && !r.dead && r.gy > -1; if (roam) { cast(m, r.pos.x, r.gy, r.pos.z, r.sl, 0, r.sh); m.blob.position.set(r.pos.x, r.gy + .09, r.pos.z); m.blob.rotation.set(-Math.atan(r.sl) * Math.cos(r.yaw - r.sh), r.yaw, 0); continue } cast(m, P[r.i].x, P[r.i].y, P[r.i].z, slope[r.i], bank[r.i], head[r.i]); m.blob.position.set(r.pos.x, hy(r.i, r.lat) + .09, r.pos.z); m.blob.rotation.set(-Math.atan(slope[r.i]), r.yaw, -Math.atan(bank[r.i]))
+    const k = Math.floor(r.trick), q = k > 0 ? r.trick - k : 0, a = (q * .4 + smooth(q) * .6) * Math.PI * 2, flip = k === 1 ? a : 0; if (GUEST && k > 0) r.trick = Math.min(k + .99, r.trick + dt / TRICK)
+    m.g.rotation.set(r.tip, r.yaw + sp - r.slide, r.roll); m.b.rotation.set(-flip, k === 2 ? a : k === 3 ? -a : 0, r.lean + (r.trick < 0 ? Math.sin(t * 26) * .4 * Math.min(1, -r.trick) : 0)); m.b.position.set(0, (r.flat ? Math.abs(Math.sin(t * 24)) * .07 : 0) - r.sink * .5 + 1.05 * (1 - Math.cos(flip)), 1.05 * Math.sin(flip)); flock(r, t); bubble(r, t) // a flip turns around the middle of the bike
+    pedal(m, phase === 'count' || r.skid ? 0 : r.v * dt); flap(m, dt, r.v, r.air ? 1 : 0); m.twin.visible = m.blob.visible = !gap[r.i] && !r.dead && r.gy > -1; if (roam) { cast(m, r.pos.x, r.gy, r.pos.z, r.sl, 0, r.sh); m.blob.position.set(r.pos.x, r.gy + .09, r.pos.z); m.blob.rotation.set(-Math.atan(r.sl) * Math.cos(r.yaw - r.sh), r.yaw, 0); continue } cast(m, P[r.i].x, P[r.i].y, P[r.i].z, slope[r.i], bank[r.i], head[r.i]); m.blob.position.set(r.pos.x, hy(r.i, r.lat) + .09, r.pos.z); m.blob.rotation.set(-Math.atan(slope[r.i]), r.yaw, -Math.atan(bank[r.i]))
   }
-  const eyes = views.map(v => v.cam.position), close = o => !roam || eyes.some(e => Math.hypot(e.x - o.m.position.x, e.z - o.m.position.z) < 420); if (roam) { for (const p of pads) p.m.visible = close(p); lead2(performance.now()); roam.look(eyes); extra.around(eyes) }
+  reel.roll(dt / RATE, phase, time, racers, mode, views[0].cam, W / H); if (notes.some(n => !n.el)) cheer()
+  const eyes = views.map(v => v.cam.position), close = o => !roam || eyes.some(e => Math.hypot(e.x - o.m.position.x, e.z - o.m.position.z) < 420); if (roam) { for (const p of pads) p.m.visible = close(p); lead2(performance.now()); roam.look(eyes); if (reel.on) eyes.push(order()[0].pos); extra.around(eyes) }
   for (const b of boxes) { b.m.visible = !b.off && close(b); if (!b.m.visible) continue; b.m.rotation.y = t * 1.6 + b.l; b.m.position.y = P[b.i].y + 1.5 + Math.sin(t * 3 + b.l) * .15 }
-  animate(t); show(dt)
-  float(dt); dots.material.uniforms.tall.value = lens.film.height * views[0].h * .75
+  animate(t); show(dt); if (storm) storm.trail(racers, reel.pace, reel.on)
+  float(dt * reel.pace); dots.material.uniforms.tall.value = lens.film.height * views[0].h * (reel.on ? .5 / Math.tan(views[0].cam.fov / 114.6) : .75)
   for (const v of views) {
     look(v, dt); v.cam.aspect = v.w * W / (v.h * H); v.cam.updateProjectionMatrix()
     haunt(v.r); v.cam.updateMatrixWorld(); const seen = []
-    for (const r of [...racers].sort((a, b) => a.m.g.position.distanceToSquared(v.cam.position) - b.m.g.position.distanceToSquared(v.cam.position))) { const d = r.m.g.position.distanceTo(v.cam.position), t = r.m.tag, on = phase !== 'results' && !r.gone && r !== v.r && d > 8 && d < 60, z = clamp(d / 16, .8, 1.6); if (!(t.visible = on)) continue; t.scale.set(3, .75, 1).multiplyScalar(z)
+    for (const r of phase === 'podium' ? [] : [...racers].sort((a, b) => a.m.g.position.distanceToSquared(v.cam.position) - b.m.g.position.distanceToSquared(v.cam.position))) { const d = r.m.g.position.distanceTo(v.cam.position), t = r.m.tag, on = phase !== 'results' && !r.gone && r !== v.r && d > 8 && d < 60, z = clamp(d / 16, .8, 1.6); if (r.m.say?.visible) { r.m.say.position.y = r === v.r ? 2.35 : 2.9 + z * .4; r.m.say.scale.setScalar(1.75 * z * r.m.big) } if (!(t.visible = on)) continue; t.scale.set(3, .75, 1).multiplyScalar(z)
       tmp.copy(r.m.g.position); tmp.y += 3.05; tmp.project(v.cam); const wide = 1.5 * z / d, near = Math.min(1, ...seen.map(q => Math.max(Math.abs(q.x - tmp.x) * v.cam.aspect / (wide + q.w), Math.abs(q.y - tmp.y) / (wide * .42)))); const side = wide / v.cam.aspect; t.material.opacity = v.r && views.length === 1 && tmp.y > .02 && tmp.x - side < -.5 || v.r && (tmp.y > .55 && tmp.x + side > .74 || v.said && tmp.y > -.1 && Math.abs(tmp.x) < .5) ? 0 : clamp((60 - d) / 15, 0, 1) * clamp((near - .45) * 2.5, 0, 1); seen.push({ x: tmp.x, y: tmp.y, w: wide }) }
-    const me = v.r && !v.r.gone ? v.r : phase !== 'lobby' && order()[0]; fade.value = me && phase !== 'results' ? Math.min(4.4, v.cam.position.distanceTo(me.pos) - 2.4) : 0
+    const me = reel.eye || (phase === 'podium' ? beam : v.r && !v.r.gone ? v.r : phase !== 'lobby' && order()[0]); fade.value = me && !ended() ? Math.min(4.4, v.cam.position.distanceTo(me.pos) - 2.4) : 0
     for (const r of racers) { const on = r.m.g.position.distanceTo(v.cam.position) > fade.value; for (const o of r.m.fx) o.visible = on }
-    if (torch) { torch.intensity = me ? 28 : 0; if (me) { const x = Math.sin(me.yaw), z = Math.cos(me.yaw); torch.position.set(me.pos.x + x * .8, me.pos.y + 4.2, me.pos.z + z * .8); torch.target.position.set(me.pos.x + x * 22, me.pos.y, me.pos.z + z * 22) } }
+    if (torch) { torch.intensity = reel.on || phase === 'podium' ? 5 : me ? 28 : 0; if (me) { const x = Math.sin(me.yaw), z = Math.cos(me.yaw); torch.position.set(me.pos.x + x * .8, me.pos.y + 4.2, me.pos.z + z * .8); torch.target.position.set(me.pos.x + x * 22, me.pos.y, me.pos.z + z * 22) } }
     extra.view?.(v.cam, views.indexOf(v), views.length); lens.shoot(scene, v.cam, v.x, 1 - v.y - v.h, v.w, v.h); extra.seen?.(); hud(v)
   }
   lens.develop(Math.round(1 / views[0].h), dt / RATE); minimap()
@@ -529,27 +647,58 @@ function draw(dt) {
 const tell = (r, m) => r.id && !GUEST && ws?.readyState === 1 && ws.send(JSON.stringify({ to: r.id, m }))
 const lapText = r => mode === 'cruise' && roam ? `${r.found.size}/${roam.SIGHTS.length} found` : mode === 'cruise' ? (Math.max(0, r.prog) * DS / 1000).toFixed(1) + ' km' : roam && mode === 'race' ? (Math.max(0, GOAL - r.prog) * DS / 1000).toFixed(1) + ' km to go' : mode === 'knockout' ? alive().length + ' left' : `Lap ${clamp(Math.floor(r.prog / N) + 1, 1, LAPS)}/${LAPS}`
 function status(small) {
-  if (GUEST) return; if (screens && !small) shareAll(); const kb = players.get('kb'); if (kb && !small) { $('shop').style.setProperty('--c', kb.color); shop.set(catalog, kb.look) } if (phase !== 'lobby') $('shop').hidden = true
+  if (GUEST) return; if (screens && !small) shareAll(); const kb = players.get('kb'); if (kb && !small) { $('shop').style.setProperty('--c', kb.color); shop.set(stock(kb.name), kb.look) } if (phase !== 'lobby') $('shop').hidden = true
   $('how2').hidden = players.size > 2 // the lineup needs the room
   for (const p of players.values()) { const r = racers.find(r => r.id === p.id)
-    tell(p, { race: true, color: p.color, look: p.look, start: phase === 'lobby', count: phase === 'count', mode, level, map: MAPS[map], card: map, end: phase !== 'lobby' && mode === 'cruise', again: phase === 'results', ride: r && phase === 'race' && !paused && !r.done && { lap: lapText(r), ...mode !== 'cruise' && { place: suffix(r.rank || FIELD), of: mode === 'knockout' ? alive().length : FIELD } }, did: r && mode !== 'cruise' && (r.done || phase === 'results') && r.place && { place: suffix(r.place), time: r.done ? fmt(r.done) : '' }, msg: paused ? 'Paused' : phase === 'lobby' ? 'Ready when you are' : !r ? 'You ride in the next race' : mode === 'cruise' ? 'Enjoy the ride' : phase === 'results' || r.done ? `You came ${suffix(r.place)}` : phase === 'count' ? 'Get ready' : 'Go' }) }
+    tell(p, { race: true, color: p.color, look: p.look, start: phase === 'lobby', count: phase === 'count', mode, level, map: MAPS[map], card: map, end: phase !== 'lobby' && mode === 'cruise', again: phase === 'results', ride: r && phase === 'race' && !paused && !r.done && { lap: lapText(r), ...mode !== 'cruise' && { place: suffix(r.rank || FIELD), of: mode === 'knockout' ? alive().length : FIELD } }, did: r && mode !== 'cruise' && (r.done || phase === 'results') && r.place && { place: suffix(r.place), time: r.done ? fmt(r.done) : '' }, msg: paused ? 'Paused' : phase === 'lobby' ? 'Ready when you are' : !r ? 'You ride in the next race' : mode === 'cruise' ? 'Enjoy the ride' : phase === 'results' || r.done ? `You came ${suffix(r.place)}` : phase === 'count' ? 'Get ready' : 'Go', ...cup && cupTalk(r) }) }
 }
 // The Garage on this computer, for whoever rides with the keyboard. The 3D bike in the lobby is the preview.
 const stay = v => { try { sessionStorage.blKeys = v } catch {} } // still riding after a map change reloads the page
-const shop = garageUI($('shop'), (part, pick) => GUEST ? pad?.send(JSON.stringify({ x: 0, part, pick })) : input('kb', { x: 0, part, pick }))
-$('shop').append(Object.assign(document.createElement('button'), { id: 'sit', textContent: 'Ride with a phone instead', onclick: () => { $('shop').hidden = true; GUEST ? pad?.close() : leave('kb') } }))
-$('mine').onclick = () => { if (GUEST) { if (pad?.look) shop.open(); else { guestPad(); if (pad) pad.open = true } } else { if (!players.has('kb')) join('kb', 'Keyboard'); if (players.has('kb')) shop.open() } }
+const wire = m => GUEST ? pad?.readyState === 1 && pad.send(JSON.stringify(m)) : input('kb', m), shop = garageUI($('shop'), (part, pick) => wire({ part, pick }), ICON)
+let nick = '', own = false; try { nick = (localStorage.blName || '').slice(0, 12); own = localStorage.blPedal === '1' } catch {}
+const FULL = 'All 8 bikes are taken.', nameOf = () => nick || (GUEST ? 'Visitor' : 'Keyboard'), jot = (k, v) => { try { localStorage[k] = v } catch {} }
+$('list').insertAdjacentHTML('beforebegin', '<div id="who"><label>Name<input id="nick" maxlength="12" autocomplete="off" spellcheck="false"></label><div class="row two" role="group" aria-label="Pedaling"><button>Pedals itself</button><button>I pedal with W</button></div><p></p></div>')
+$('nick').value = nick; $('nick').placeholder = nameOf(); $('nick').onkeydown = e => { if (e.key === 'Enter') e.target.blur() }
+$('nick').onchange = () => { nick = $('nick').value.trim(); jot('blName', nick); if (!GUEST) return join('kb', nameOf()); pad = null; guestPad() }
+const how3 = [...$('who').querySelectorAll('button')], showLegs = () => { how3.forEach((b, k) => b.setAttribute('aria-pressed', !!k === own)); $('who').lastChild.textContent = own ? 'Tap W fast to go fast, like shaking a phone. Holding it is an easy pace. Stop to skid.' : 'You steer, skid and use items. Tapping W yourself can go faster.'; $('keys').innerHTML = [['A</kbd><kbd>D', 'steer'], ...own ? [['W', 'pedal']] : [], ['S', 'skid'], ['E', 'item or trick'], ['1</kbd> to <kbd>4', 'bell and faces'], ['Esc', 'keep riding']].map(([k, t]) => `<span><kbd>${k}</kbd> ${t}</span>`).join(' ') }
+how3.forEach((b, k) => b.onclick = () => { own = !!k; jot('blPedal', k); showLegs() }); showLegs()
+$('shop').append(Object.assign(document.createElement('button'), { id: 'sit', textContent: 'Ride with a phone instead', onclick: () => { $('shop').hidden = true; if (!GUEST) return leave('kb'); try { delete sessionStorage.blPad } catch {} pad?.close() } }))
+$('mine').onclick = () => { if (GUEST) { if (pad?.look) shop.open(); else { guestPad(); if (pad) pad.open = true } } else { if (!players.has('kb')) join('kb', nameOf()); if (players.has('kb')) shop.open(); else $('about').textContent = FULL } }
 // Bikes are remembered by rider name, because every new phone link looks like a new phone.
 let saved = {}; try { saved = JSON.parse(localStorage.blBikes) || {} } catch {}
 const mine = name => { const k = 'n:' + name.toLowerCase(); return Object.hasOwn(saved, k) && fix(saved[k]) }
-function dress(p, look, keep) { p.look = look; p.color = PAINT[look.paint].c; if (!keep) return; const k = 'n:' + p.name.toLowerCase(); delete saved[k]; saved[k] = look; saved = Object.fromEntries(Object.entries(saved).slice(-60)); try { localStorage.blBikes = JSON.stringify(saved) } catch {} }
+// Things to earn stay with the name too: 1 until they were worn once, then 0. Read again before every change, the game may be open twice.
+let won = {}; const recall = () => { try { won = JSON.parse(localStorage.blWon) || won } catch {} }, store = () => { try { localStorage.blWon = JSON.stringify(won) } catch {} }; recall()
+const kept = name => won['n:' + name.toLowerCase()] || {}, stock = name => ({ ...catalog, won: kept(name) }), owns = (name, key) => !LOCK[key] || key in kept(name)
+function earn(r, key) {
+  recall(); if (GUEST || !r.id || r.bot || owns(r.name, key)) return; (won['n:' + r.name.toLowerCase()] ||= {})[key] = 1; store()
+  tell(r, { garage: stock(r.name), news: key }); status(); if (here(r)) brag(r, key); else ws?.readyState === 1 && ws.send(JSON.stringify({ to: '*', m: { t: 'earn', id: r.key, k: key } }))
+}
+// a short note for whoever just earned something, in their part of the screen. The next one waits its turn
+const notes = [], brag = (r, key) => notes.push({ r, key })
+function cheer() {
+  if (reel.on) return // it would be over before the replay is
+  for (const n of [...notes]) {
+    const own = views.find(v => v.r?.id === n.r.id), box = own ? own.hud.wins : $('free').firstChild; if (!n.el && box.children.length) continue
+    if (!n.el) { const [part, k] = n.key.split(':'), it = catalog[part][k]; n.el = document.createElement('div'); n.el.className = 'won'; n.el.innerHTML = `<i>${ICON[k]}</i><span><small></small><b></b></span>`; n.el.querySelector('b').textContent = it.name || it
+      if (!calm) pop(n.el, 'skewX(-7deg) translateY(-130%) scale(.6)', 420); for (const [j, f] of [660, 880, 1320].entries()) setTimeout(beep, j * 110, f, .3, 'triangle', .1); setTimeout(() => { n.el.remove(); if (reel.on) n.el = null; else notes.splice(notes.indexOf(n), 1); cheer() }, 3600) }
+    put(n.el.querySelector('small'), own || [...players.values()].filter(here).length < 2 ? 'New in your Garage' : 'New for ' + n.r.name); if (n.el.parentNode !== box) box.append(n.el)
+  }
+}
+function dress(p, look, keep) {
+  look = { ...look }; for (const k in look) if (!owns(p.name, k + ':' + look[k])) look[k] = (p.look && owns(p.name, k + ':' + p.look[k]) ? p.look : PLAIN)[k] // not earned: stay with what you wear
+  p.look = look; p.color = PAINT[look.paint].c; if (!keep) return; recall(); const w = kept(p.name), worn = Object.keys(look).map(k => k + ':' + look[k]).filter(k => w[k]); if (worn.length) { for (const k of worn) w[k] = 0; store(); tell(p, { garage: stock(p.name) }) } const k = 'n:' + p.name.toLowerCase(); delete saved[k]; saved[k] = look; saved = Object.fromEntries(Object.entries(saved).slice(-60)); try { localStorage.blBikes = JSON.stringify(saved) } catch {} }
 function join(id, name, via = '') {
-  const r = racers.find(r => r.id === id); let p = players.get(id); if (!p && players.size >= FIELD) return
-  if (!p) { p = { id, name, key: 'r' + ++uid }; dress(p, r?.look || mine(name) || { ...PLAIN, paint: freePaint([...players.values()])[0] }); players.set(id, p) } else if (p.name !== name) { p.name = name; dress(p, mine(name) || p.look) }
-  if (id === 'kb') stay('1'); p.via = via; tell(p, { garage: catalog }); if (r) { r.bot = false; if (r.via !== via) { r.via = via; if (phase !== 'lobby') layout() } tell(r, { item: r.item ? TEXT[r.item] : '', it: r.item }) } status()
+  const r = racers.find(r => r.id === id || r.seat === id); let p = players.get(id); if (!p && players.size >= FIELD) return
+  if (!p) { p = { id, name, key: 'r' + ++uid }; dress(p, r?.look || mine(name) || cup?.riders.find(q => q.id === id)?.look || { ...PLAIN, paint: freePaint([...players.values()])[0] }); players.set(id, p) } else if (p.name !== name) { p.name = name; dress(p, mine(name) || p.look, true) }
+  if (id === 'kb') { stay('1'); said = '' } p.via = via; tell(p, { garage: stock(name) }); if (r) { r.bot = false; r.id = id; r.key ||= p.key; r.tune = tune(r.look); if (r.via !== via) { r.via = via; if (phase !== 'lobby') layout() } tell(r, holds(r)) } status()
 }
 function leave(id) { if (id === 'kb') stay(''); players.delete(id); const r = racers.find(r => r.id === id); if (r) { r.bot = true; r.tape = r.ghost = null } status() }  // a bot takes over the bike
-function input(id, m) { const p = players.get(id); const inp = { x: m.x, s: m.s, b: m.b, p: clamp(m.p || 0, 0, SHAKE_MAX), mo: !!m.mo }, r = racers.find(r => r.id === id); if (p) { p.mo = inp.mo; p.in = inp } if (r && !r.bot) r.in = inp; if (m.go) phase === 'lobby' ? start() : phase === 'results' ? again() : m.end && mode === 'cruise' && lobby(); if (m.mode || m.level) choose(m.mode, m.level); if (m.map) { const all = Object.keys(MAPS); go(all[(all.indexOf(map) + 1) % all.length]) } if (m.part && p && phase === 'lobby') { dress(p, change(p.look, m.part, m.pick), true); status() } }
+function input(id, m) {
+  const p = players.get(id), r = racers.find(r => r.id === id); if (m.part === 'say') return r && !r.bot && speak(r, m.pick)
+  if (m.part) { if (p && phase === 'lobby') { dress(p, change(p.look, m.part, m.pick), true); status() } return }
+  const inp = { x: m.x, s: m.s, b: m.b, p: clamp(m.p || 0, 0, SHAKE_MAX), mo: !!m.mo }; if (p) { p.mo = inp.mo; p.in = inp } if (r && !r.bot) r.in = inp; if (m.go) phase === 'lobby' ? start() : phase === 'results' ? reel.skip() || (cup ? onward() : again()) : phase === 'podium' ? clock < 27 && anotherCup() : m.end && mode === 'cruise' && lobby(); if ((m.mode || m.level) && !running()) choose(m.mode, m.level); if (m.map && !running()) { const all = Object.keys(MAPS); go(all[(all.indexOf(map) + 1) % all.length]) }
+}
 let links, link = 0, tunnel = ''
 function showLink() {
   const wait = tunnel === 'starting' && !link; $('open').hidden = wait; $('net').textContent = wait ? 'Skip the wait: lazy mode' : 'Try another link'
@@ -568,26 +717,37 @@ function connect() {
     if (m.t === 'join') join(m.id, m.name, m.via); if (m.t === 'screens') { screens = m.n; showPal(); status() } if (m.t === 'leave') leave(m.id); if (m.t === 'in') input(m.id, m) }
   ws.onclose = e => e.code === 4001 ? $('hint').textContent = 'This room is open in another tab.' : setTimeout(connect, 1000)
 }
-const again = () => { lobby(); start() }
+const again = () => { const c = cup; lobby(); cup = c; start() } // in a cup only this race starts over
 let paused = false
 function pause(on) {
-  if (GUEST || on === paused || on && phase !== 'race' && phase !== 'count') return; paused = on; $('rest').hidden = !on
-  if (on) { for (const k in keys) keys[k] = false; if (players.has('kb')) input('kb', { x: 0 }); $('on').focus() } status()
+  if (GUEST || on === paused || on && phase !== 'race' && phase !== 'count') return; paused = on; $('rest').hidden = !on; put($('redo'), cup ? 'Start this race over' : 'Start over'); put($('quit'), running() ? 'Lobby, the cup waits' : 'Back to the lobby')
+  if (on) { letGo(); press(); $('on').focus() } status()
 }
 $('start').onclick = start; $('end').onclick = $('quit').onclick = lobby; $('redo').onclick = again; $('on').onclick = () => pause(false); showChoice()
-addEventListener('keydown', e => { if (e.code === 'Escape' && !$('shop').hidden) return $('shop').hidden = true; if (e.code === 'Escape' && !e.repeat && !GUEST && phase !== 'lobby') phase === 'results' ? lobby() : pause(!paused) })
-const keys = {}, KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'Enter'], SAME = { KeyA: 'ArrowLeft', KeyD: 'ArrowRight', KeyW: 'ArrowUp', KeyS: 'Space', ArrowDown: 'Space' } // the bike pedals itself, up only joins
-function key(e, on) {
-  const code = SAME[e.code] || e.code; if (on && (e.metaKey || e.ctrlKey) || e.target.closest('button,a') && !code.startsWith('Arrow') || !KEYS.includes(code)) return; e.preventDefault(); if (GUEST) { keys[code] = on; return guestKeys(code) } if (on && !players.has('kb')) { if (!code.startsWith('Arrow')) return; if (phase === 'lobby') join('kb', 'Keyboard') }
-  keys[code] = on; input('kb', { x: (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), s: !!keys.Space, b: !!keys.Enter })
+addEventListener('keydown', e => { if (e.code === 'Escape' && !$('shop').hidden) { document.activeElement.blur(); return $('shop').hidden = true } if (e.code === 'Escape' && !e.repeat && !GUEST && phase !== 'lobby') ended() ? lobby() : pause(!paused) })
+const keys = {}, KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'Enter'], SAME = { KeyA: 'ArrowLeft', KeyD: 'ArrowRight', KeyW: 'ArrowUp', KeyS: 'Space', ArrowDown: 'Space', KeyE: 'Enter' }
+let said = '', taps = [], down = 0 // the last thing the keys said, and when W went down
+const letGo = () => { for (const k in keys) keys[k] = false }
+const legs = now => { taps = taps.filter(t => now - t < 1000); return keys.Space ? 0 : keys.ArrowUp && now - down > 250 ? .8 : now - down < 500 ? +Math.min(SHAKE_MAX, .5 + .12 * taps.length).toFixed(2) : 0 } // five taps a second is as fast as the hardest shaking
+function press() { // what the keys say right now. Checked every frame, because standing still on the pedals counts too
+  const m = { x: (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), s: !own && !!keys.Space, b: !!keys.Enter, p: own ? legs(performance.now()) : 0, mo: own }, s = JSON.stringify(m)
+  if (s !== said && (GUEST ? pad?.readyState === 1 : players.has('kb'))) { said = s; wire(m) }
 }
+function key(e, on) {
+  if (e.target.closest?.('input')) return; const code = SAME[e.code] || e.code, call = /^(?:Digit|Numpad)([1-4])$/.exec(code); if (on && (e.metaKey || e.ctrlKey)) return
+  if (call) return on && !e.repeat && wire({ part: 'say', pick: SAY[call[1]] })
+  if (e.target.closest?.('button,a') && !code.startsWith('Arrow') || !KEYS.includes(code)) return; e.preventDefault()
+  if (on && !(GUEST ? pad : players.has('kb'))) { if (!code.startsWith('Arrow')) return; if (GUEST) guestPad(); else if (phase === 'lobby') join('kb', nameOf()) }
+  if (on && code === 'ArrowUp' && !keys.ArrowUp) taps.push(down = performance.now()); keys[code] = on; press()
+}
+addEventListener('blur', letGo)
 addEventListener('keydown', e => key(e, true)); addEventListener('keyup', e => key(e, false))
 
 // ---------- a second computer: this one sends about 30 pictures a second, the other one glides between them
 let uid = 0, sent = 0
-const NOW = ['bits', 'item', 'place', 'rank', 'lap', 'i', 'lat', 'sh', 'boost', 'spin', 'safe', 'dead', 'drift', 'flat', 'birds', 'wall', 'draft', 'done', 'left'], GLIDE = ['v', 'vy', 'prog', 'charge', 'sl', 'gy'] // NOW: copied as they are. GLIDE: smoothed
+const NOW = ['bits', 'item', 'place', 'rank', 'lap', 'i', 'lat', 'sh', 'boost', 'spin', 'safe', 'dead', 'drift', 'flat', 'birds', 'wall', 'draft', 'done', 'left', 'trick', 'say', 'alt', 'pts'], GLIDE = ['v', 'vy', 'prog', 'charge', 'sl', 'gy'] // NOW: copied as they are. GLIDE: smoothed
 const BITS = ['air', 'skid', 'gone', 'bot']
-const shareAll = () => { const rider = r => ({ id: r.key, via: r.via, name: r.name, look: r.look }); ws?.readyState === 1 && ws.send(JSON.stringify({ to: '*', m: { t: 'state', n: fieldN, map, time: TIME, mode, level, phase, players: [...players.values()].map(rider), racers: racers.map(rider) } })) }
+const shareAll = () => { const rider = r => ({ id: r.key, via: r.via, name: r.name, look: r.look }); ws?.readyState === 1 && ws.send(JSON.stringify({ to: '*', m: { t: 'state', n: fieldN, map, time: TIME, mode, level, phase, cup: cup && { n: cup.n, maps: cup.maps, go: cup.go }, players: [...players.values()].map(rider), racers: racers.map(rider) } })) }
 function share(now) {
   const spot = m => [ro(m.position.x), ro(m.position.y), ro(m.position.z)], id = o => o.n ??= ++uid
   const m = { t: 'snap', n: fieldN, at: Math.round(now), ph: phase, c: ro(clock), s: ro(time), u: cut, z: +paused, f: phase === 'results' ? foot : '',
@@ -599,15 +759,17 @@ function share(now) {
 // the other side
 let snaps = [], lags = [], delay = null, heard = 0
 function hearAll(m) {
-  if (m.t === 'room') { MINE = m.code; links = m.links; if (m.tunnel === 'on' && tunnel !== 'on') link = 0; tunnel = m.tunnel; $('net').hidden = links.length < 2; showLink() }
+  if (m.t === 'room') { MINE = m.code; links = m.links; if (m.tunnel === 'on' && tunnel !== 'on') link = 0; tunnel = m.tunnel; $('net').hidden = links.length < 2; showLink(); try { if (sessionStorage.blPad) guestPad() } catch {} }
   if (m.t === 'snap' && m.n === fieldN) { heard = performance.now(); snaps.push(m); lags.push(heard - m.at); if (lags.length > 90) lags.shift(); if (snaps.length > 60) snaps.splice(0, 50) }
-  if (m.t !== 'state') return; if (m.map !== map && Object.hasOwn(MAPS, m.map)) { try { sessionStorage.blTime = m.time } catch {} return location.reload() } if (retime(m)) return
-  if (Object.hasOwn(MODES, m.mode)) mode = m.mode; if (Object.hasOwn(LEVELS, m.level)) level = m.level
+  if (m.t === 'earn') { const r = racers.find(r => r.id === m.id) || players.get(m.id); if (r && here(r)) brag(r, m.k) }
+  if (m.t !== 'state') return; const next = m.cup?.go && m.cup.maps[m.cup.n]; if (next && next !== m.map) { if (next !== map) { try { sessionStorage.blCup = JSON.stringify(m.cup); sessionStorage.blTime = m.time } catch {} location.reload() } return } // off to the next map together
+  if (m.map !== map && Object.hasOwn(MAPS, m.map)) { try { sessionStorage.blTime = m.time } catch {} return location.reload() } if (retime(m)) return
+  if (Object.hasOwn(MODES, m.mode)) mode = m.mode; if (Object.hasOwn(LEVELS, m.level)) level = m.level; cup = m.cup; if (window.GO && !next) $('load').classList.add('gone')
   const rider = r => { const look = fix(r.look); return { id: r.id, via: r.via, name: String(r.name).slice(0, 12), look, color: PAINT[look.paint].c } }, ps = m.players.map(rider)
   players.clear(); for (const p of ps) players.set(p.id, p)
-  if (m.n !== fieldN) { fieldN = m.n; snaps = []; lags = []; delay = null; line(m.racers.map(rider)); phase = m.phase === 'results' ? 'race' : m.phase; $('over').hidden = true; layout() }
-  else m.racers.forEach((o, k) => { if (racers[k].via !== o.via) { racers[k].via = o.via; layout() } })
-  showChoice(); $('about').textContent = `${MAPS[map]}, ${MODES[mode][0]}${mode === 'cruise' ? '' : ', ' + LEVELS[level].name}. The other computer picks the map, any phone can press start.`
+  if (m.n !== fieldN) { fieldN = m.n; snaps = []; lags = []; delay = null; line(m.racers.map(rider)); phase = /results|podium/.test(m.phase) ? 'race' : m.phase; $('over').hidden = true; layout() }
+  else m.racers.forEach((o, k) => { racers[k].id = o.id; if (racers[k].via !== o.via) { racers[k].via = o.via; layout() } })
+  showChoice(); $('about').textContent = `${MAPS[cup?.maps[cup.n] || map]}, ${cup ? `Cup, race ${cup.n + 1} of ${RACES}` : MODES[mode][0]}${mode === 'cruise' ? '' : ', ' + LEVELS[level].name}. The other computer picks the map, any phone can press start.${storm ? storm.note : ''}`
 }
 const keep = (list, all, make) => { const now = new Map(list.map(o => [o.n, o])), out = all.map(a => now.get(a[0]) || make(a)); for (const o of list) if (!out.includes(o)) scene.remove(o.m); return out }
 function arrive(m) { // everything that changes at once
@@ -619,7 +781,7 @@ function arrive(m) { // everything that changes at once
   shots = keep(shots, m.h, a => ({ n: a[0], flat: !!a[1], to: racers[a[3]], m: a[1] ? tack() : can(racers[a[2]]?.color || '#fff') })); m.h.forEach((a, k) => { const q = shots[k]; q.prog = a[4]; q.m.position.set(a[5], a[6], a[7]); q.m.rotation.y = q.flat ? a[8] + time * 9 : time * 9 })
   const off = new Set(m.b); boxes.forEach((b, i) => b.off = off.has(i) ? 1 : 0)
   for (const [t, ...a] of m.e) t === 'p' ? puff({ x: a[0], y: a[1], z: a[2] }, a[3], Math.min(60, a[4]), a[5], a[6], a[7] || undefined, a[8] || undefined) : t === 'b' ? beep(...a) : racers[a[0]] && here(racers[a[0]]) && (t === 'w' ? whoosh(.9) : beep(...a.slice(1)))
-  if (m.ph !== phase) { phase = m.ph; phase === 'results' ? results() : layout() }
+  if (m.ph !== phase) { phase = m.ph; phase === 'results' ? results() : phase === 'podium' ? podium() : layout() }
 }
 function follow(now) {
   const still = snaps.at(-1)?.z; $('late').hidden = !still && (!heard || now - heard < 1500); put($('late'), still && now - heard < 1500 ? 'Paused' : 'Waiting for the other computer'); if (!snaps.length) return
@@ -631,19 +793,15 @@ function follow(now) {
     r.pos.set(mix(p[0], q[0]) + Math.sin(r.mv) * r.v * on, mix(p[1], q[1]), mix(p[2], q[2]) + Math.cos(r.mv) * r.v * on); if ((r.skid || r.drift) && !r.air) skidMark(r) })
   traffic.forEach((c, k) => { const p = a.k[k], q = b.k[k]; if (typeof p === 'number') { if ('u' in c) c.u = Math.abs(q - p) > 20 ? p : mix(p, q); else c.x = -9e3; return } const w = q && Math.hypot(q[0] - p[0], q[2] - p[2]) < 20 ? q : p; c.x = mix(p[0], w[0]); c.y = mix(p[1], w[1]); c.z = mix(p[2], w[2]); c.a = p[3] + wrap(w[3] - p[3]) * e }); if (traffic[0] && 'u' in traffic[0]) drive(0)
 }
-let pad = null // no phone: the arrow keys join over the same line a phone would use
-function guestKeys(code) {
-  const tellIt = () => pad.readyState === 1 && pad.send(JSON.stringify({ x: (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), s: !!keys.Space, b: !!keys.Enter }))
-  if (pad) return tellIt(); if (code.startsWith('Arrow')) { guestPad(); if (pad) pad.onopen = tellIt }
-}
+let pad = null; const padId = 'keys' + Math.random().toString(36).slice(2) // no phone: the keys join over the same line a phone would use
 function guestPad() {
-  if (pad || !MINE) return
-  pad = new Line(LINE + new URLSearchParams({ room: MINE, id: 'keys' + Math.random().toString(36).slice(2), name: 'Visitor' })); const p = pad; p.onclose = () => { if (pad === p) pad = null; $('shop').hidden = true }
-  p.onmessage = e => { const m = JSON.parse(e.data); if (!m.look) return; p.look = fix(m.look); $('shop').style.setProperty('--c', PAINT[p.look.paint].c); shop.set(catalog, p.look); if (!m.start) $('shop').hidden = true; else if (p.open) { p.open = false; shop.open() } }
+  if (pad || !MINE) return; let id = padId; try { id = sessionStorage.blPad ||= id } catch {} // the same rider after a map change
+  const p = pad = new Line(LINE + new URLSearchParams({ room: MINE, id, name: nameOf() })); p.onopen = () => { said = ''; press() }; p.onclose = e => { if (pad !== p) return; pad = null; $('shop').hidden = true; if (e.code === 4003) $('about').textContent = FULL } // a new name is a new line, the old one closes by itself
+  p.onmessage = e => { const m = JSON.parse(e.data); if (m.garage) p.cat = m.garage; if (!m.look) return; p.look = fix(m.look); $('shop').style.setProperty('--c', PAINT[p.look.paint].c); shop.set(p.cat, p.look); if (!m.start) $('shop').hidden = true; else if (p.open) { p.open = false; shop.open() } }
 }
 
 // ---------- sound
-const sound = (r, ...a) => r.id && phase !== 'lobby' && (here(r) ? beep(...a) : shout('s', racers.indexOf(r), ...a)), ding = (...a) => { beep(...a); shout('b', ...a) }
+const sound = (r, ...a) => r.id && phase !== 'lobby' && (here(r) ? reel.on || beep(...a) : shout('s', racers.indexOf(r), ...a)), ding = (...a) => { beep(...a); shout('b', ...a) }
 const loud = () => put($('loud'), ready() ? 'Sound is on' : 'Turn sound on'); $('loud').onclick = () => { flip(); setTimeout(loud, 60) }; for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { wake(); setTimeout(loud, 60) }); try { wake() } catch {} loud(); setInterval(loud, 1000)
 // how many people stand near each piece of road, counted from what the map built
 const folks = (() => {
@@ -653,16 +811,17 @@ const folks = (() => {
 })()
 let locked = 0
 function listen(dt) {
+  if (phase === 'podium') return hear({ on: true, crowd: clamp((clock - 6) / 16, .12, .9) })
   const us = racers.filter(r => here(r) && !r.gone), on = phase === 'race' && !paused && us.length > 0, far = f => us.reduce((m, r) => Math.max(m, f(r)), 0); locked = on && us.some(r => (r.skid || r.drift) && !r.air) ? locked + dt / RATE : 0
-  hear({ on, v: far(r => r.v) / SPEED, air: us.every(r => r.air || r.dead), skid: locked, crowd: far(r => folks[r.i >> 3]), tune: on || phase === 'count' && !paused, last: mode === 'race' ? us.some(r => r.prog >= (roam ? GOAL * .8 : (LAPS - 1) * N)) : mode === 'knockout' && alive().length < 4 })
+  hear({ on, v: far(r => r.v) / SPEED, air: us.every(r => r.air || r.dead), skid: locked, crowd: far(r => folks[r.i >> 3]), storm: storm && (on || phase === 'count' && !paused) && (storm.snow ? 'snow' : 'rain'), roof: us.every(r => r.i > extra.tunnel0 && r.i < extra.tunnel1), tune: on || phase === 'count' && !paused, last: mode === 'race' ? us.some(r => r.prog >= (roam ? GOAL * .8 : (LAPS - 1) * N)) : mode === 'knockout' && alive().length < 4 })
 }
 
 let then = performance.now(), acc = 0
-function frame(now) { const dt = Math.min(.1, (now - then) / 1000) * RATE * !paused; then = now; if (GUEST) follow(now); else { acc += dt; while (acc > 1e-6) { const h = Math.min(acc, 1 / 120); step(h); acc -= h } if (screens && now - sent > 30) { sent = now; share(now) } } draw(dt); listen(dt); if (!GUEST && now > beat && phase === 'race') { beat = now + 250; const s = racers.filter(r => r.id && !r.bot).map(r => r.rank + lapText(r)).join(); if (s !== told) { told = s; status(true) } }
-  if (phase === 'results' && $('back')) put($('back'), `Lobby in ${Math.max(1, Math.ceil(clock))}`); requestAnimationFrame(frame) }
+function frame(now) { const dt = Math.min(.1, (now - then) / 1000) * RATE * !paused; then = now; press(); if (GUEST) follow(now); else { acc += dt; while (acc > 1e-6) { const h = Math.min(acc, 1 / 120); step(h); acc -= h } if (screens && now - sent > 30) { sent = now; share(now) } } draw(dt); listen(dt); if (!GUEST && now > beat && phase === 'race') { beat = now + 250; const s = racers.filter(r => r.id && !r.bot).map(r => r.rank + lapText(r)).join(); if (s !== told) { told = s; status(true) } }
+  const left = Math.max(1, Math.ceil(clock)); if (ended() && $('back')) put($('back'), `Lobby in ${left}`); if (phase === 'results' && cup) { if (turn && clock < boardTime() - 2) turn(); if ($('next')) put($('next'), `${cup.n < RACES ? 'Next race' : 'Podium'} in ${left}`) } requestAnimationFrame(frame) }
 let beat = 0, told = ''
-window.race = { pause,  time: TIME, get sharp() { return lens.share }, net: () => ({ GUEST, MINE, screens, delay, wait: snaps.length, fieldN }), catalog, memory: () => renderer.info.memory, step, start, back: lobby, choose, folks, get bests() { return bests }, useItem, setItem, puncture, get s() { return { phase, time, racers, players, drops, shots, clock, RATE, mode, level, cut } }, info: { ...extra, traffic, splash, hy, map, N, DS, G0, G1, gap, open, lim, P, scene, THREE, Rt, bend, GAPS, boxes, pads, slope, head }, renderer }
-if (GUEST) { showChoice(); layout(); onmail = hearAll; mail.forEach(hearAll) } else { lobby(); connect(); try { if (sessionStorage.blKeys) join('kb', 'Keyboard') } catch {} } renderer.shadowMap.needsUpdate = true
+window.race = { pause, reel,  time: TIME, get sharp() { return lens.share }, net: () => ({ GUEST, MINE, screens, delay, wait: snaps.length, fieldN }), catalog, memory: () => renderer.info.memory, step, start, back: lobby, choose, folks, get bests() { return bests }, useItem, setItem, puncture, earn, get s() { return { phase, time, racers, players, drops, shots, clock, RATE, mode, level, cut, cup } }, info: { ...extra, traffic, splash, hy, map, N, DS, G0, G1, gap, open, lim, P, scene, THREE, Rt, bend, GAPS, boxes, pads, slope, head }, renderer }
+if (GUEST) { showChoice(); layout(); onmail = hearAll; mail.forEach(hearAll); hello() } else { lobby(); connect(); try { if (sessionStorage.blKeys) join('kb', nameOf()) } catch {} if (cup?.go) clock = 10 } renderer.shadowMap.needsUpdate = true
 { const once = [pothole(), tack(), can('#fff'), ...[birdBody, birdWings].map(g => inst(g, feather, [[0, 0, 0, 1, 1, 1, 0, '#fff']], false))]; lens.warm(scene, views[0].cam); scene.remove(...once) }
-requestAnimationFrame(frame); requestAnimationFrame(() => requestAnimationFrame(() => $('load').classList.add('gone')))
+requestAnimationFrame(frame); requestAnimationFrame(() => requestAnimationFrame(() => window.GO || $('load').classList.add('gone')))
 </script></body></html>

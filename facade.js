@@ -1,7 +1,7 @@
 // Every wall in the city is one material. The picture is worked out for each pixel from meters along the wall and meters up,
 // so windows sit back in the wall, have rooms behind them, reflect the street, and never get blurry.
-import { THREE, sky, sun, paint, INK, COLORS, NIGHT, DARK } from './kit.js'
-const after = (night, sunset, day) => NIGHT ? night : DARK ? sunset : day // pieces of the shader that change with the time of day
+import { THREE, sky, sun, paint, INK, COLORS, NIGHT, RAIN, DARK } from './kit.js'
+const after = (night, sunset, day) => NIGHT || RAIN ? night : DARK ? sunset : day // pieces of the shader that change with the time of day
 
 // style: [bay width, floor height, opening width 0-1, how deep], [sill 0-1, head 0-1, sash, wall texture], [glass tint, mirror], [frame color, between floors]
 // sash: 0 one pane, 1 double-hung, 2 Chicago window, 3 factory grid, 4 two panes. texture: 0 cut stone, 1 brick, 2 glazed tile, 3 concrete, 4 metal, 5 wood siding, 6 rough stone. between floors: 0 wall, 1 dark panel, 2 glass, 3 light panel
