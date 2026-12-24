@@ -1,5 +1,5 @@
 // Skins and bike builds: what there is to pick, what each part does to the ride, and how it all looks.
-import { THREE, V, scene, sky, sun, renderer, mesh, box, cyl, paint, INK, pick, clamp } from './kit.js'
+import { THREE, V, scene, sky, sun, NIGHT, DARK, poolGeo, poolMat, renderer, mesh, box, cyl, paint, INK, pick, clamp } from './kit.js'
 
 // ---------- skins. c = the rider's color on the map and the phone, css = the swatch on the phone
 const star = (g, x, y, r) => { g.beginPath(); for (let k = 0; k < 12; k++) g.lineTo(x + Math.sin(k * Math.PI / 6) * (k % 2 ? r * .5 : r), y - Math.cos(k * Math.PI / 6) * (k % 2 ? r * .5 : r)); g.fill() }
@@ -46,7 +46,8 @@ const tune = look => { const sum = STATS.map((_, i) => 1 + STEP[i] * Object.keys
 const memo = f => { const m = new Map(); return (...a) => { const k = a.join(); if (!m.has(k)) m.set(k, f(...a)); return m.get(k) } }
 const air = (() => { const p = new THREE.PMREMGenerator(renderer), t = p.fromEquirectangular(sky).texture; p.dispose(); return t })()
 // bikes and riders are the only things lit this carefully: the sky reflects in them and their edges catch some light
-const stuff = (o = {}) => { const m = new THREE.MeshStandardMaterial({ roughness: .62, envMap: air, envMapIntensity: .32, ...o }); m.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat edge = 1. - clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.); totalEmissiveRadiance += (diffuseColor.rgb * .6 + .12) * edge * edge * edge * .55;') }; m.customProgramCacheKey = () => 'edge'; return m }
+const near = { value: 0 } // bikes closer to the camera than this fade out
+const stuff = (o = {}) => { const m = new THREE.MeshStandardMaterial({ roughness: .62, envMap: air, envMapIntensity: .32, ...o }); m.onBeforeCompile = q => { q.uniforms.near = near; q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nuniform float near;').replace('#include <emissivemap_fragment>', 'float gone = length(vViewPosition); if (gone < near && (gone / near - .6) / .4 < fract(52.98292 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711, .00584))))) discard;\n#include <emissivemap_fragment>\nfloat edge = 1. - clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.); totalEmissiveRadiance += (diffuseColor.rgb * .6 + .12) * edge * edge * edge * .55;') }; m.customProgramCacheKey = () => 'edge'; return m }
 const KINDS = { matte: stuff({ vertexColors: true }), gloss: stuff({ vertexColors: true, roughness: .22, envMapIntensity: .55 }), metal: stuff({ vertexColors: true, roughness: .24, metalness: 1, envMapIntensity: 1.25 }), lamp: new THREE.MeshBasicMaterial({ vertexColors: true }) }
 const kind = k => memo((c, w = 1) => ({ kind: k, c: new THREE.Color(c).multiplyScalar(w) })), M = kind('matte'), G = kind('gloss'), X = kind('metal'), L = kind('lamp') // same kind = drawn together, colors live in the shape
 const B = memo(box), C = memo(cyl), S = memo((r, top = Math.PI) => new THREE.SphereGeometry(r, r < .07 ? 10 : 18, r < .07 ? 7 : 12, 0, Math.PI * 2, 0, top)), T = memo((r, t, n = 8, m = 40, arc = 7) => new THREE.TorusGeometry(r, t, n, m, Math.min(arc, Math.PI * 2)))
@@ -108,7 +109,8 @@ function lid(kind, h, c) { // h = a group sitting on the head
   if (kind === 'pigeon') { const o = add(S(.17), M('#8f97ad'), 0, .52, -.1); o.scale.set(.9, .85, 1.5); add(S(.1), G('#5a7d8c'), 0, .7, .13); add(C(0, .035, .1, 6), M('#ffb02e'), 0, .69, .26).rotation.x = Math.PI / 2; add(B(.16, .03, .24), M('#6a7189'), 0, .52, -.42); for (const s of [-1, 1]) { add(B(.03, .13, .32), M('#6a7189'), s * .16, .54, -.14); add(S(.02), G('#ff8a3c'), s * .085, .73, .17) } }
 }
 const bulb = new THREE.SphereGeometry(.045, 6, 5), glowTex = paint(128, 128, g => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, '#fff'); r.addColorStop(.45, 'rgba(255,255,255,.65)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128) })
-const glow = memo(c => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.8), map: glowTex, transparent: true, opacity: .85, depthWrite: false, blending: THREE.AdditiveBlending })), bright = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.4, 2.4) })
+const glow = memo(c => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(NIGHT ? .55 : 1.8), map: glowTex, transparent: true, opacity: .85, depthWrite: false, blending: THREE.AdditiveBlending })), bright = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.4, 2.4) })
+const halo = memo(c => new THREE.SpriteMaterial({ color: new THREE.Color(c).multiplyScalar(NIGHT ? 1.6 : .8), map: glowTex, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending }))
 const shade = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), under = new THREE.PlaneGeometry(2.6, 4.2).rotateX(-Math.PI / 2), cloth = new THREE.PlaneGeometry(.95, .6).rotateY(Math.PI / 2), clothMat = stuff({ map: flagTex, side: THREE.DoubleSide })
 // the jersey: the rider's own colors, side panels, pockets and a pinned race number. The middle of the picture is the back
 const bib = name => { let h = 7; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 9973; return h % 99 + 1 }
@@ -151,20 +153,21 @@ function makeBike(name, look) {
   bake(s0, b, twin)
   const part = (q, m) => solid(q, m, twin, b), legs = [-1, 1].map(s => { const f = new THREE.Group(); b.add(f); for (const [q, m] of shoe) solid(q, m, twin, f); return { s, a: part(thigh, KINDS.matte), b: part(shin(TONE[look.tone]), KINDS.matte), f, c: part(crankGeo, KINDS.metal) } })
   let lamps; if (look.extra === 'pinks' || look.extra === 'lights') { const runs = [[seat, bb], [bb, nose], [V(0, 1.32, -.38), hd], [V(0, 1.3, -.39), ax]], cs = look.extra === 'pinks' ? ['#ff4f9a', '#ffc2dc'] : ['#ff3b3b', '#ffd023', '#3bd16f', '#4aa3ff'], n = 9, o = lamps = new THREE.InstancedMesh(bulb, bright, runs.length * n), m4 = new THREE.Matrix4(), q = new THREE.Color(); runs.forEach(([p, e], j) => { for (let i = 0; i < n; i++) { const a = i * 1.9, v = p.clone().lerp(e, (i + .5) / n), t = j * n + i; o.setMatrixAt(t, m4.makeTranslation(v.x + Math.cos(a) * .1, v.y + Math.sin(a) * .05, v.z + Math.sin(a) * .08)); o.setColorAt(t, q.set(cs[t % cs.length])) } }); o.frustumCulled = false; b.add(o) }
-  if (look.extra === 'glow') { const o = mesh(under, glow(color), 0, .13, 0, g, false); o.renderOrder = 2 }
+  const fx = []; if (look.extra === 'glow') { const o = mesh(under, glow(color), 0, .13, 0, g, false); o.renderOrder = 2; fx.push(o) }
   const blob = mesh(shade, new THREE.MeshBasicMaterial({ color: '#1d1a3a', map: glowTex, transparent: true, opacity: .42, depthWrite: false }), 0, 0, 0, scene, false); blob.scale.set(.62, 1, 1.45); blob.receiveShadow = false
   const tag = label(name, color); g.add(tag); if (['cone', 'pigeon'].includes(look.lid)) tag.position.y += .3
   const own = [...rear.children, ...front.children, ...b.children.filter(o => o.isMesh && ![thigh, crankGeo, bulb, shin(TONE[look.tone])].includes(o.geometry))].map(o => o.geometry)
-  return { g, b, rear, front, legs, blob, tag, twin, turn: 0, free() { scene.remove(g, blob); own.forEach(o => o.dispose()); twin.dispose(); kit.map.dispose(); kit.dispose(); tag.material.map.dispose(); tag.material.dispose(); blob.material.dispose(); lamps?.dispose() } }
+  if (DARK) { for (const [c, y, z, w] of [['#ffe2b0', 1.4, .8, .9], ['#ff2a3d', 1.24, -.56, .55]]) { const s = new THREE.Sprite(halo(c)); s.position.set(0, y, z); s.scale.setScalar(w); b.add(s); fx.push(s) } const o = mesh(poolGeo, poolMat, 0, .02, 5.6 / 1.45, blob, false); o.scale.set(6 / .62, 1, 11 / 1.45); o.receiveShadow = false; o.renderOrder = 1; fx.push(o) }
+  return { fx, g, b, rear, front, legs, blob, tag, twin, turn: 0, free() { scene.remove(g, blob); own.forEach(o => o.dispose()); twin.dispose(); kit.map.dispose(); kit.dispose(); tag.material.map.dispose(); tag.material.dispose(); blob.material.dispose(); lamps?.dispose() } }
 }
 // where the road is under a bike, so its shadow lands there
 function cast(m, x, y, z, slope = 0, bank = 0, h = 0) { const u = m.twin.u; u.at.value.set(x, y, z); u.up.value.set(-Math.sin(h) * slope + Math.cos(h) * bank, 1, -Math.cos(h) * slope - Math.sin(h) * bank).normalize(); u.ray.value.copy(sun.position).sub(sun.target.position).normalize() }
 function pedal(m, dist) {
   m.turn += dist / .62; m.rear.rotation.x = m.front.rotation.x = m.turn
   for (const l of m.legs) {
-    const a = m.turn * .42 + (l.s > 0 ? Math.PI : 0), f = V(l.s * .2, .58 - Math.cos(a) * .27, -.12 + Math.sin(a) * .27), h = V(l.s * .15, 1.5, -.4), d = f.clone().sub(h), L = d.length(), s = .58
+    const a = m.turn * .42 + (l.s > 0 ? Math.PI : 0), f = V(l.s * .2, .58 - Math.cos(a) * .27, -.12 - Math.sin(a) * .27), h = V(l.s * .15, 1.5, -.4), d = f.clone().sub(h), L = d.length(), s = .58
     const kn = h.clone().addScaledVector(d, .5), bend = Math.sqrt(Math.max(0, s * s - L * L / 4)); kn.z += bend * -d.y / L; kn.y += bend * d.z / L
     aim(l.a, h, kn); aim(l.b, kn, f); aim(l.c, V(l.s * .16, .58, -.12), f.clone().setX(l.s * .16)); l.f.position.set(f.x, f.y - .04, f.z + .06)
   }
 }
-export { PAINT, PLAIN, CHOICES, BUILDS, catalog, fix, surprise, change, tune, makeBike, pedal, cast }
+export { near, PAINT, PLAIN, CHOICES, BUILDS, catalog, fix, surprise, change, tune, makeBike, pedal, cast }

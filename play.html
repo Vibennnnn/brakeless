@@ -40,28 +40,34 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:52px
 .race #item{display:flex}.race#pad{grid-template-rows:auto minmax(0,1fr) minmax(0,1.5fr)}.race #steer{grid-row:2/4}
 #ride{display:none;border-radius:28px;background:rgba(255,255,255,.4);place-items:center;align-content:center;gap:8px;text-align:center;font-weight:700;position:relative;overflow:hidden}
 #fill{position:absolute;inset:auto 0 0;height:100%;background:rgba(255,255,255,.55);transform:scaleY(0);transform-origin:bottom}
-#bars{width:150px;height:18px;border-radius:9px;background:linear-gradient(90deg,#fff 0 24%,var(--ink) 24% 76%,#fff 76%);box-shadow:0 0 0 4px var(--ink);position:relative}#bars::after{content:'';position:absolute;left:66px;top:0;width:18px;height:46px;border-radius:9px;background:var(--ink)}
-#how{position:relative;margin-top:44px;font-size:19px}
+#bars{display:block;width:min(40vw,250px);max-height:34vmin;position:relative;overflow:visible}
+#how{position:relative;font:400 clamp(20px,5.6vmin,30px)/1.1 'Lilita One',Rubik,sans-serif;padding:0 8px}
 #mode{background:rgba(255,255,255,.4);font:700 16px Rubik,system-ui,sans-serif;padding:14px}
 .motion #steer,.motion #sprint{display:none}.motion #ride{display:grid;grid-row:2/4}.motion#pad{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.motion #item{grid-row:2/4;font-size:clamp(28px,7vw,52px)}
 .tilt #steer{display:none}.tilt#pad{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.tilt #item,.tilt #sprint{grid-row:2/4;font-size:clamp(28px,7vw,52px)}
 header{flex-wrap:wrap}#pick{flex-basis:100%;display:flex;gap:10px}#pick button{flex:1;font-size:20px;padding:11px;background:rgba(255,255,255,.4)}
 #sprint.down{box-shadow:inset 0 0 0 8px #fff}
 #sprint span{position:relative}
-#garage{flex:1 1 100%!important;background:#fff;box-shadow:0 4px 0 var(--ink)}
-#shop{position:fixed;inset:0;background:#25305c;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left))}
-#shop button{touch-action:pan-y;font:700 16px/1.15 Rubik,system-ui,sans-serif;padding:11px 8px;min-height:46px;background:#3b477d;color:#fff}
-#shop button[aria-pressed=true]{background:#fff;color:var(--ink)}
-#top{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}#top #done{background:var(--c);color:var(--ink);font:400 20px 'Lilita One',Rubik,sans-serif;padding:8px 22px}
-#top h2{font:400 30px/1 'Lilita One',Rubik,sans-serif;margin:0}
-#bike{display:block;width:100%;max-height:25vh;background:#f3e4da;border-radius:16px}
-.row{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}.row.four{grid-template-columns:repeat(4,minmax(0,1fr))}.row.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-#list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px;margin:0 -6px;padding:5px 6px calc(24px + env(safe-area-inset-bottom))}
-#list h3{font:700 17px Rubik,system-ui,sans-serif;margin:10px 0 0}#list h3:first-child{margin-top:0}#list p{margin:0;color:#c9d0f0;font-size:15px}
-#shop .sw{display:grid;gap:6px;justify-items:stretch;padding:0;background:none;font-size:13px;color:#fff;align-content:start}#shop .sw i{display:block;height:46px;border-radius:12px}
-#shop .sw[aria-pressed=true]{background:none;color:#fff}#shop .sw[aria-pressed=true] i{outline:4px solid #fff}
-#list small{display:block;font-weight:500;font-size:13px;margin-top:3px;opacity:.85;white-space:pre-line}
-.stat{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;font-weight:700;font-size:15px}.stat i{height:12px;border-radius:9px;background:#3b477d;overflow:hidden}.stat b{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .25s}
+small{font:700 clamp(13px,3.4vmin,17px)/1.2 Rubik,system-ui,sans-serif;position:relative;padding:0 8px;text-align:center}small:empty{display:none}
+#item svg{animation:none}#item:not(:disabled){box-shadow:inset 0 0 0 6px #ffc928}
+.race #sprint::after{content:'Hold, then let go for a boost';font:700 clamp(12px,3.2vmin,16px)/1.2 Rubik,system-ui,sans-serif;position:relative;padding:0 10px;text-align:center;opacity:.8}
+#item,#sprint{container-type:size}@container (max-height:200px){small,.race #sprint::after{display:none}}@container (max-height:130px){#item svg{max-height:44%}}
+.race #steer::before,.race #steer::after{content:'';position:absolute;top:50%;translate:0 -50%;width:min(15%,54px);aspect-ratio:.7;background:var(--ink);opacity:.28;clip-path:polygon(100% 0,100% 28%,45% 50%,100% 72%,100% 100%,0 50%)}.race #steer::before{left:7%}.race #steer::after{right:7%;rotate:180deg}.race #steer span{max-width:46%;text-align:center}
+/* on the ride: your place, like on the big screen */
+#place,#lap,#fin{display:none}#place b,#fin b{font:400 1em/1 'Lilita One',Rubik,sans-serif;color:#fff;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
+[data-at=ride] #place:not(:empty){display:flex;align-items:baseline;font-size:54px;line-height:.9;transform:skewX(-7deg);margin-left:6px}#place b+b{font-size:.5em;-webkit-text-stroke-width:.2em}#place i{font:700 18px Rubik,system-ui,sans-serif;margin-left:10px}
+[data-at=ride] #lap{display:block;margin-left:auto;background:var(--ink);color:#fff;font:400 20px/1 'Lilita One',Rubik,sans-serif;padding:9px 14px 10px;border-radius:9px;transform:skewX(-7deg)}
+[data-at=done] :is(#steer,#ride,#item,#sprint){display:none!important}[data-at=done] #fin{display:grid;grid-area:2/1/4/-1;place-content:center;justify-items:center;gap:10px;font-weight:700;font-size:22px;min-height:0}
+#fin b{width:1.9em;height:1.9em;border-radius:50%;display:grid;place-content:center;font-size:min(27vh,30vw);background:var(--m,#fff);color:#fff;box-shadow:0 0 0 .05em var(--ink),0 .1em 0 .05em var(--ink);animation:win .5s cubic-bezier(.2,1.6,.4,1)}@keyframes win{from{transform:scale(.3) rotate(-30deg)}}#fin span{font:400 34px/1.1 'Lilita One',Rubik,sans-serif;margin-top:.5em}
+/* before the ride: your bike, the race, one big button */
+#garage{position:relative;background:#f3e4da;box-shadow:0 5px 0 var(--ink);padding:8px 12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:20px;min-height:0}#mini{flex:1 1 0;min-height:0;width:100%}#garage span{flex:none;font-size:20px}
+#pick button,#mode{display:grid;justify-items:start;gap:1px;padding:9px 14px 10px;background:rgba(255,255,255,.42);font:400 21px/1.1 'Lilita One',Rubik,sans-serif;text-align:left}#pick button{align-content:center}#pick #where{min-height:84px;align-content:end;color:#fff;background:var(--pic,none) 50% 38%/cover var(--ink);font-size:26px;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;box-shadow:inset 0 0 0 4px var(--ink)}#pick button::before,#mode::before{content:attr(data-l);font:700 13px/1.2 Rubik,system-ui,sans-serif}
+#pad[data-at=lobby]{display:flex;flex-direction:column}[data-at=lobby] header{display:contents}[data-at=lobby] :is(#steer,#item,#sprint){display:none!important}
+[data-at=lobby] #msg{flex:none;font-size:30px;padding:2px 2px 0}[data-at=lobby] #garage{order:1;flex:1 1 0}[data-at=lobby] #pick{order:2;flex:none;flex-wrap:wrap}[data-at=lobby] #pick button{flex:1 1 38%}[data-at=lobby] #pick #where{flex-basis:100%}[data-at=lobby] #mode{order:3;flex:none}
+[data-at=lobby]:is(.motion,.tilt) #ride{order:4;flex:none;display:flex;height:78px;border-radius:12px;justify-content:center;gap:16px}[data-at=lobby] #bars{width:auto;height:56px;max-height:none;flex:none}[data-at=lobby] #how{font:700 15px/1.25 Rubik,system-ui,sans-serif;text-align:left;padding:0;min-width:9em}
+[data-at=lobby] #start{order:5;flex:none;font-size:32px;padding:14px 22px 17px;border-radius:16px;margin-bottom:5px}
+@media (orientation:landscape) and (max-height:500px){#pad[data-at=lobby]{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) minmax(0,1fr)}[data-at=lobby] #msg{grid-area:1/1}[data-at=lobby] #garage{grid-area:2/1/4/2}[data-at=lobby]:is(.motion,.tilt) #ride{grid-area:4/1;height:62px}[data-at=lobby]:not(.motion,.tilt) #garage{grid-row:2/5}[data-at=lobby] #bars{height:44px}[data-at=lobby] #pick{grid-area:1/2/3/3;align-content:stretch}[data-at=lobby] #mode{grid-area:3/2}[data-at=lobby] #start{grid-area:4/2;font-size:28px;padding:9px 22px 12px}[data-at=done] #fin{grid-auto-flow:column;column-gap:28px;justify-content:center;align-items:center}[data-at=done] #fin b{font-size:32vh}}
+@media (prefers-reduced-motion:reduce){#fin b{animation:none}}
 @media (orientation:landscape) and (max-height:500px){#shop{display:grid;grid-template:auto 1fr/minmax(0,.8fr) minmax(0,1fr)}#top{grid-row:1/3;align-content:start}#bike{max-height:44vh}#list{grid-row:1/3;grid-column:2}}
 </style></head><body>
 <form id="join"><h1>Brakeless</h1>
@@ -69,13 +75,14 @@ header{flex-wrap:wrap}#pick{flex-basis:100%;display:flex;gap:10px}#pick button{f
 <label>Your name<input id="name" maxlength="12" autocomplete="off" required></label>
 <button id="go">Get on the bike</button><div id="err" role="alert"></div></form>
 <div id="pad" hidden>
- <header><div id="msg" role="status">Connecting</div><button id="mode" hidden></button><button id="start" hidden>Start</button><div id="pick" hidden><button id="kind"></button><button id="bots"></button><button id="where"></button></div><button id="garage" hidden>Garage: skins and builds</button></header>
+ <header><div id="msg" role="status">Connecting</div><div id="place"></div><div id="lap"></div><button id="mode" data-l="Controls" hidden></button><button id="start" hidden>Start</button><div id="pick" hidden><button id="where" data-l="Map"></button><button id="kind" data-l="Mode"></button><button id="bots" data-l="Bots"></button></div><button id="garage" hidden><svg id="mini" viewBox="8 4 244 122" aria-hidden="true"></svg><span>Garage: skins and builds</span></button></header>
  <div id="steer"><span>Drag to steer</span><div id="base" hidden></div><div id="knob" hidden></div></div>
- <div id="ride"><div id="fill"></div><div id="bars"></div><div id="how"></div></div>
+ <div id="ride"><div id="fill"></div><svg id="bars" viewBox="0 0 200 92" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M100 24V84" stroke="#1a2145" stroke-width="17"/><path d="M24 74Q8 72 12 46Q16 24 44 24H156Q184 24 188 46Q192 72 176 74" stroke="#1a2145" stroke-width="20"/><path d="M24 74Q8 72 12 46Q16 24 44 24M156 24Q184 24 188 46Q192 72 176 74" stroke="#fff" stroke-width="10"/><circle cx="100" cy="24" r="6" fill="#ffc928"/></svg><div id="how"></div></div>
+ <div id="fin"><b></b><span></span></div>
  <button id="item" disabled><i></i><span>No item</span></button>
  <button id="sprint"><i></i><span>Sprint</span></button>
 </div>
-<div id="shop" hidden><div id="top"><h2>Garage</h2><button id="done">Done</button><svg id="bike" viewBox="0 0 260 130" role="img" aria-label="Your bike" style="grid-column:1/-1"></svg><div class="row two" id="tabs" style="grid-column:1/-1"><button value="skin">Skin</button><button value="build">Build</button></div></div><div id="list"></div></div>
+<div id="shop" hidden></div>
 <script src="./peerjs.min.js"></script><script src="./qrcode.js"></script><script src="./net.js"></script><script>{
 const $ = i => document.getElementById(i)
 const store = { get(k) { try { return localStorage[k] } catch {} }, set(k, v) { try { localStorage[k] = v } catch {} } }
@@ -101,7 +108,8 @@ const ICON = {
   skid: svg(`<circle cx="42" cy="28" r="18" fill="#fff"/><circle cx="42" cy="28" r="4" fill="${I}"/><path d="M42 10v36M24 28h36M29 15l26 26M55 15L29 41" stroke-width="2"/><path d="M4 56h34" stroke="#ffc928" stroke-width="7" stroke-dasharray="7 9"/>`)
 }
 ; return ICON })()
-const item = (name, k) => { $('item').innerHTML = ICON[name && Object.hasOwn(ICON, k) ? k : 'none'] + '<span></span>'; $('item').lastChild.textContent = name || 'No item'; $('item').disabled = !name }; item()
+const DOES = { coffee: 'A quick boost', tailwind: 'A long boost, and nothing can hit you', pothole: 'Drops right behind you', bottle: 'Hits the rider ahead', flat: 'Gives the leader a flat tire', birds: 'Blinds the rider ahead', magnet: 'Pulls you to the rider ahead' }
+const item = (name, k) => { $('item').innerHTML = ICON[name && Object.hasOwn(ICON, k) ? k : 'none'] + '<span></span><small></small>'; $('item').children[1].textContent = name || 'No item'; $('item').lastChild.textContent = name && Object.hasOwn(DOES, k) ? DOES[k] : ''; $('item').disabled = !name; if (name && !matchMedia('(prefers-reduced-motion:reduce)').matches) $('item').animate([{ transform: 'scale(.8) rotate(-5deg)' }, {}], { duration: 380, easing: 'cubic-bezier(.2,1.6,.4,1)' }) }; item()
 $('sprint').lastChild.insertAdjacentHTML('beforebegin', ICON.skid)
 let ws, me = { x: 0, y: 0, s: false, b: false }, race = false, kind = '', bots = '', ending = false, last = '', joined = false
 
@@ -113,7 +121,7 @@ function connect() {
     if (e.code === 4001) return $('msg').textContent = 'Playing in another tab'
     const why = e.code === 4003 ? 'Room is full (8 riders)' : e.code === 4004 ? 'Room not found. Scan the code again.' : e.code === 4010 ? 'Could not connect. Try the same Wi-Fi as the game.' : ''
     if (why && !joined) { $('pad').hidden = true; $('join').hidden = false; $('codeRow').hidden = false; return $('err').textContent = why }
-    $('msg').textContent = why || 'Lost connection. Reconnecting'
+    $('msg').textContent = why || 'Lost connection. Reconnecting'; $('msg').hidden = false; if ($('pad').dataset.at === 'ride') $('pad').dataset.at = ''
     setTimeout(connect, 1200)
   }
 }
@@ -123,19 +131,47 @@ function state(m) {
   if (m.cool) return $('sprint').firstChild.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], m.cool)
   if (m.garage) { cat = m.garage; return }
   if (m.item !== undefined) { item(m.item, m.it); return }
-  joined = true; const set = !!m.start && !!m.mode; $('pick').hidden = !set; if (set) { kind = m.mode; bots = m.level; $('kind').textContent = cap(kind); $('bots').textContent = cap(bots) + ' bots'; $('bots').hidden = kind === 'cruise'; $('where').textContent = m.map || ''; $('where').hidden = !m.map }
-  ending = !!m.end; $('start').textContent = ending ? 'End ride' : 'Start'; race = !!m.race; lobby = !!m.start; loose = lobby || !!m.count; note = m.msg; showMode(); look = m.look || null; $('garage').hidden = !(race && lobby && cat && look); if ($('garage').hidden) $('shop').hidden = true
+  joined = true; const set = !!m.start && !!m.mode; $('pick').hidden = !set; if (set) { kind = m.mode; bots = m.level; $('kind').textContent = cap(kind); $('bots').textContent = cap(bots); $('bots').hidden = kind === 'cruise'; $('where').textContent = m.map || ''; $('where').hidden = !m.map; if (m.card && m.card !== card && /^\w+$/.test(m.card)) $('where').style.setProperty('--pic', `url(./card-${card = m.card}.jpg)`) }
+  ending = !!m.end; if (!ending || Date.now() - sure > 2500) $('start').textContent = ending ? 'End ride' : m.again ? 'Race again' : 'Start'; race = !!m.race; lobby = !!m.start; loose = lobby || !!m.count; note = m.msg; showMode(); at(m); look = m.look || null; $('garage').hidden = !(race && lobby && cat && look); if ($('garage').hidden) $('shop').hidden = true; else shop.set(cat, look)
   $('pad').classList.toggle('race', race)
   $('sprint').lastChild.textContent = race ? 'Skid' : 'Sprint'
   $('steer').firstChild.textContent = race ? 'Drag left or right' : 'Drag to steer'
   document.documentElement.style.setProperty('--c', m.color)
   $('pad').classList.toggle('out', !!m.out)
-  $('start').hidden = !m.start && !ending; if (!$('shop').hidden) garage()
+  $('start').hidden = !m.start && !ending && !m.again
+}
+// which page this is: the lobby, the ride or the finish
+function at(m) {
+  $('pad').dataset.at = !race ? '' : lobby ? 'lobby' : m.did ? 'done' : m.ride ? 'ride' : ''
+  const part = (el, t) => { const [, n, s] = /^(\d+)(.*)/.exec(t); el[0].textContent = n; if (el[1]) el[1].textContent = s }
+  $('msg').hidden = !!m.ride?.place; $('lap').textContent = m.ride?.lap || ''
+  if (!m.ride?.place) $('place').replaceChildren(); else { if (!$('place').firstChild) $('place').append(el('b'), el('b'), el('i')); part($('place').children, m.ride.place); $('place').lastChild.textContent = 'of ' + m.ride.of }
+  if (m.did) { const [b, s] = $('fin').children; part([b], m.did.place); b.style.setProperty('--m', ['#ffc928', '#b9c4da', '#f0a169'][parseInt(m.did.place) - 1] || '#6a7196'); s.textContent = m.did.time }
 }
 // ---------- garage: the game screen sends what there is to pick, taps go back one at a time
-let cat = null, look = null, tab = 'skin'
+const garageUI = (() => { // The Garage: skins and parts for one bike. Phones and computers show the same one, so there is one place to change it.
+// box: the empty #shop. send(part, pick): what was tapped. mini: a second little drawing of the bike, if there is one.
+function garageUI(box, send, mini) {
+const $ = i => document.getElementById(i)
+document.head.append(Object.assign(document.createElement('style'), { textContent: `
+#shop{position:fixed;inset:0;background:#25305c;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left))}
+#shop button{touch-action:pan-y;font:700 16px/1.15 Rubik,system-ui,sans-serif;padding:11px 8px;min-height:46px;background:#3b477d;color:#fff}
+#shop button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#top{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}#top #done{background:var(--c);color:var(--ink);font:400 20px 'Lilita One',Rubik,sans-serif;padding:8px 22px}
+#top h2{font:400 30px/1 'Lilita One',Rubik,sans-serif;margin:0}
+#bike{display:block;width:100%;max-height:25vh;background:#f3e4da;border-radius:16px}
+.row{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}.row.four{grid-template-columns:repeat(4,minmax(0,1fr))}.row.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+#list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px;margin:0 -6px;padding:5px 6px calc(24px + env(safe-area-inset-bottom))}
+#list h3{font:700 17px Rubik,system-ui,sans-serif;margin:10px 0 0}#list h3:first-child{margin-top:0}#list p{margin:0;color:#c9d0f0;font-size:15px}
+#shop .sw{display:grid;gap:6px;justify-items:stretch;padding:0;background:none;font-size:13px;color:#fff;align-content:start}#shop .sw i{display:block;height:46px;border-radius:12px}
+#shop .sw[aria-pressed=true]{background:none;color:#fff}#shop .sw[aria-pressed=true] i{outline:4px solid #fff}
+#list small{display:block;font-weight:500;font-size:13px;margin-top:3px;opacity:.85;white-space:pre-line}
+.stat{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;font-weight:700;font-size:15px}.stat i{height:12px;border-radius:9px;background:#3b477d;overflow:hidden}.stat b{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .25s}
+` }))
+box.innerHTML = `<div id="top"><h2>Garage</h2><button id="done">Done</button><svg id="bike" viewBox="0 0 260 130" role="img" aria-label="Your bike" style="grid-column:1/-1"></svg><div class="row two" id="tabs" style="grid-column:1/-1"><button value="skin">Skin</button><button value="build">Build</button></div></div><div id="list"></div>`
+let cat, look, tab = 'skin'
 const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e }
-const choice = (part, pick, on, ...kids) => { const b = el('button', { onclick: () => tell({ ...me, part, pick }) }, ...kids); b.dataset.k = part + ':' + pick; b.setAttribute('aria-pressed', on); return b }
+const choice = (part, pick, on, ...kids) => { const b = el('button', { onclick: () => send(part, pick) }, ...kids); b.dataset.k = part + ':' + pick; b.setAttribute('aria-pressed', on); return b }
 const swatch = (part, k, css, name, label = name) => { const i = el('i'); i.style.background = css; const b = choice(part, k, look[part] === k, i, name); b.className = 'sw'; b.setAttribute('aria-label', label); return b }
 const effect = s => s.map((n, i) => n ? `${n > 0 ? '+' : '−'} ${cat.stats[i].toLowerCase()}` : '').filter(Boolean).join('\n') || 'balanced'
 function garage() {
@@ -154,11 +190,16 @@ function sketch() {
   const c = cat.paint[look.paint].c, dark = '#1a2145', wheel = (x, kind) => `<g transform="translate(${x} 80)"><circle r="38" fill="${kind === 'disc' ? '#2b2f45' : 'none'}" stroke="${dark}" stroke-width="${{ slick: 5, all: 6, grip: 9 }[look.tire]}"/>` + (kind === 'deep' ? '<circle r="29" fill="none" stroke="#2b2f45" stroke-width="14"/>' : '') + (kind === 'disc' ? '<path d="M-22 -14A26 26 0 0 1 22 -14M22 14A26 26 0 0 1 -22 14" fill="none" stroke="#fff" stroke-width="7"/>' : '') + (kind === 'five' ? [0, 72, 144, 216, 288].map(a => `<path d="M0 0V-35" stroke="#fff" stroke-width="8" transform="rotate(${a})"/>`).join('') : '') + (kind === 'spoke' || kind === 'deep' ? [0, 30, 60, 90, 120, 150].map(a => `<path d="M0 -36V36" stroke="#8a93ad" stroke-width="1.5" transform="rotate(${a})"/>`).join('') : '') + '<circle r="4" fill="#c9d2da"/></g>'
   const bars = { riser: 'M176 32l-4 -14l-14 -2', drop: 'M176 32l4 -8h14q9 9 -4 16', aero: 'M176 32l2 -9h12M172 22l34 -7' }[look.bars], ring = { light: 9, mid: 11, tall: 13 }[look.gear], lit = { pinks: ['#ff4f9a', '#ffb3d2'], lights: ['#ff3b3b', '#ffd023', '#3bd16f', '#4aa3ff'] }[look.extra]
   const line = (d, s, w, x = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`, frame = 'M68 80L122 84L172 40L106 38L122 84M106 38L68 80'
-  $('bike').innerHTML = (look.extra === 'glow' ? `<ellipse cx="130" cy="121" rx="105" ry="8" fill="${c}"/>` : '') + wheel(68, look.rear) + wheel(196, look.front) + line('M172 40L196 80', dark, 6) + line(frame, dark, 11) + line(frame, c, 7) + line('M106 38l-3 -10M92 27h20', dark, 6) + line(bars, dark, 5) + `<circle cx="122" cy="84" r="${ring}" fill="#c9d2da" stroke="${dark}" stroke-width="3"/>` + (lit ? [[106, 38, 172, 40], [122, 84, 172, 40], [106, 38, 122, 84]].flatMap(([a, b, x, y], j) => [0, 1, 2, 3, 4].map(i => `<circle cx="${a + (x - a) * (i + .5) / 5}" cy="${b + (y - b) * (i + .5) / 5 + (i % 2 ? 5 : -5)}" r="3" fill="${lit[(i + j) % lit.length]}"/>`)).join('') : '')
+  for (const s of [$('bike'), mini]) if (s) s.innerHTML = (look.extra === 'glow' ? `<ellipse cx="130" cy="121" rx="105" ry="8" fill="${c}"/>` : '') + wheel(68, look.rear) + wheel(196, look.front) + line('M172 40L196 80', dark, 6) + line(frame, dark, 11) + line(frame, c, 7) + line('M106 38l-3 -10M92 27h20', dark, 6) + line(bars, dark, 5) + `<circle cx="122" cy="84" r="${ring}" fill="#c9d2da" stroke="${dark}" stroke-width="3"/>` + (lit ? [[106, 38, 172, 40], [122, 84, 172, 40], [106, 38, 122, 84]].flatMap(([a, b, x, y], j) => [0, 1, 2, 3, 4].map(i => `<circle cx="${a + (x - a) * (i + .5) / 5}" cy="${b + (y - b) * (i + .5) / 5 + (i % 2 ? 5 : -5)}" r="3" fill="${lit[(i + j) % lit.length]}"/>`)).join('') : '')
 }
-$('garage').onclick = () => { $('shop').hidden = false; garage(); $('done').focus({ preventScroll: true }) }
-$('done').onclick = () => { $('shop').hidden = true }
+$('done').onclick = () => { box.hidden = true }
 for (const b of $('tabs').children) b.onclick = () => { tab = b.value; $('list').scrollTop = 0; garage() }
+return { set(c, l) { cat = c; look = l; box.hidden ? sketch() : garage() }, open() { box.hidden = false; garage(); $('done').focus({ preventScroll: true }) } }
+}
+; return garageUI })()
+let cat = null, look = null
+const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e }
+const shop = garageUI($('shop'), (part, pick) => tell({ ...me, part, pick }), $('mini')); $('garage').onclick = shop.open
 
 // ---------- motion: shake to pedal, stop to skid, tilt to steer (lazy mode only uses the tilt)
 const STROKE = 3, STOP = 500, SOFT = 2.5, HARD = 15, FULL_TILT = .6   // weakest shake that counts (m/s2), ms until a skid, average shake strength for the slowest and the top speed, radians for full lock
@@ -202,7 +243,7 @@ function power(now) {
 // ---------- a sideways ride stays sideways: when the phone flips the page upright, the controls turn back under your thumbs
 // (iPhones do not let a web page lock the screen). Runs every frame, because page size and angle change at different moments. With the phone's own rotation lock on, gravity tells which way it is held.
 const pageAngle = () => ((screen.orientation?.angle ?? self.orientation ?? 0) + 360) % 360
-let side = null, turned = 0
+let side = null, turned = 0, card = ''
 function hold() {
   const wide = innerWidth > innerHeight, now = race && !lobby, a = pageAngle()
   if (loose || side === null) side = neutral ? (Math.round(Math.atan2(neutral[0] * sign, neutral[1] * sign) / Math.PI * 2) * 90 + 360) % 360 : wide && a % 180 ? a : null
@@ -214,7 +255,7 @@ const byMotion = () => race && motion && wants, byTilt = () => race && motion &&
 let shown = '', note = ''
 function showMode() {
   const now = byMotion() ? 'motion' : byTilt() ? 'tilt' : ''
-  $('mode').hidden = !(now && lobby); $('mode').textContent = wants ? 'Lazy mode' : 'Shake mode'; $('msg').textContent = lobby && now === 'tilt' ? 'Tilt to steer' : note
+  $('mode').hidden = !(now && lobby); $('mode').textContent = wants ? 'Shake to pedal' : 'Lazy, just tilt'; $('msg').textContent = lobby && now === 'tilt' ? 'Tilt to steer' : note
   if (shown !== now) { shown = now; me = { x: 0, y: 0, s: false, b: false }; for (const c of ['motion', 'tilt']) $('pad').classList.toggle(c, c === now) }
 }
 $('mode').onclick = () => { wants = !wants; store.set('bl-thumbs', wants ? '0' : '1'); showMode() }
@@ -266,9 +307,9 @@ function flush() {
   if (byMotion()) {
     const p = power(performance.now())
     me = { x: +tilt.toFixed(2), y: 0, s: false, b: me.b, p, mo: true }
-    $('fill').style.transform = `scaleY(${p / 1.1})`; $('bars').style.transform = `rotate(${tilt * 40}deg)`; $('how').textContent = p ? `Speed ${Math.round(p / 1.1 * 20) * 5}%` : lobby ? 'Shake harder to go faster' : 'Skidding'
+    $('fill').style.transform = `scaleY(${p / 1.1})`; $('bars').style.transform = `rotate(${tilt * 40}deg)`; $('how').textContent = p ? `Speed ${Math.round(p / 1.1 * 20) * 5}%` : lobby ? 'Give it a shake. Harder is faster' : 'Skidding'
   }
-  if (byTilt()) me.x = +tilt.toFixed(2)
+  if (byTilt()) { me.x = +tilt.toFixed(2); $('fill').style.transform = 'scaleY(0)'; $('bars').style.transform = `rotate(${tilt * 40}deg)`; $('how').textContent = 'Tilt the phone, the bars follow' }
   const s = JSON.stringify(me); if (s !== last && ws?.readyState === 1) { ws.send(s); last = s }
 }
 (function loop() { hold(); flush(); requestAnimationFrame(loop) })()

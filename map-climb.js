@@ -1,5 +1,5 @@
 // The mountain: a village, switchbacks up through the snow, a jump over a crevasse at the top, and a long way down without brakes.
-import { THREE, V, clamp, rnd, wrap, smooth, COLORS, INK, HALF, scene, sun, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track } from './kit.js'
+import { THREE, V, clamp, rnd, wrap, smooth, COLORS, INK, HALF, scene, sun, DARK, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track } from './kit.js'
 import snow from './climb-detail.js'
 
 // ---------- track: a loop of [x, z, height]
@@ -49,7 +49,7 @@ const floor = (x, z) => { const u = clamp((x - X0) / CELL, 0, NX - .001), v = cl
     for (const p of t) { pos.push(p.x, p.y, p.z); col.push(c.r, c.g, c.b) } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); mesh(g, mat('#fff', { vertexColors: true })) }
 mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), mat('#ccd8ef'), 0, -2.2, 0)
-scene.fog.color.set('#e9e4f2'); scene.fog.near = 260; scene.fog.far = 1250; sun.position.set(-300, 420, 330)
+if (!DARK) scene.fog.color.set('#e9e4f2'); scene.fog.near = 260; scene.fog.far = 1250; sun.position.set(-300, 420, 330)
 // the range behind it: big pyramids with their own snow line
 { const rock = [], cap = []; for (let k = 0; k < 34; k++) { const a = k / 34 * Math.PI * 2 + rnd(-.06, .06), d = rnd(880, 1150), h = rnd(170, 340), w = h * rnd(.7, .95), x = Math.cos(a) * d, z = Math.sin(a) * d, r = rnd(0, 6); rock.push([x, h / 2 - 8, z, w, h, w, r, pick(['#8f97b8', '#9aa3c4', '#858db0'])]); cap.push([x, h * .73 - 7.2, z, w * .545, h * .545, w * .545, r]) }
   inst(new THREE.ConeGeometry(1, 1, 5), mat('#fff', { flatShading: true }), rock, false); inst(new THREE.ConeGeometry(1, 1, 5), mat('#fdfeff', { flatShading: true }), cap, false) }

@@ -1,6 +1,6 @@
 // Street life for the city side of the big map: east side shops, velodrome infield, expressway, river, downtown, tunnel, plaza.
 // Nearly everything static is a row in a few instanced lists, and every picture or word shares one atlas.
-import { THREE, V, clamp, rnd, COLORS, INK, scene, paint, mat, inst, pick, ribbon } from './kit.js'
+import { THREE, DARK, V, clamp, rnd, COLORS, INK, scene, paint, mat, inst, pick, ribbon } from './kit.js'
 export default w => {
 const { P, N, Rt, Tn, head, hy, lim, at, ci, riverPath, rRt, riverDist, nearL, lpts, spots, park, SHORE, streetX, streetZ, side, tunnel0, tunnel1, inTunnel } = w
 const G = -.35, PI = Math.PI, H = PI / 2, anim = [], SKINS = ['#f1c3a2', '#c98a66', '#8d5b41', '#e8a98a'], BRIGHT = COLORS.slice(0, 7)
@@ -8,7 +8,7 @@ const G = -.35, PI = Math.PI, H = PI / 2, anim = [], SKINS = ['#f1c3a2', '#c98a6
 // ---------- piles of repeated shapes
 const newPile = () => ({ box: [], boxS: [], cyl: [], cylS: [], cone: [], coneS: [], ball: [], ballS: [], body: [], glow: [], orb: [], wheel: [], arc: [] })
 const GEO = { box: new THREE.BoxGeometry(1, 1, 1), cyl: new THREE.CylinderGeometry(1, 1, 1, 6), cone: new THREE.ConeGeometry(1, 1, 8), ball: new THREE.IcosahedronGeometry(1, 0), body: new THREE.CapsuleGeometry(.27, .75, 2, 6), wheel: new THREE.TorusGeometry(.34, .06, 3, 9), arc: new THREE.TorusGeometry(1, .035, 4, 20, PI) }
-const white = mat('#fff'), glowM = new THREE.MeshBasicMaterial({ color: '#fff' })
+const white = mat('#fff'), glowM = new THREE.MeshBasicMaterial({ color: '#fff' }); if (DARK) glowM.color.setScalar(2.4)
 const flush = (p, parent = scene, still = true) => { for (const [k, l] of Object.entries(p)) if (l.length) inst(GEO[k] || GEO[{ boxS: 'box', cylS: 'cyl', coneS: 'cone', ballS: 'ball', glow: 'box', orb: 'ball' }[k]], k === 'glow' || k === 'orb' ? glowM : white, l, still && ['boxS', 'cylS', 'coneS', 'ballS', 'arc'].includes(k), parent) }
 let S = newPile()
 const B = (x, y, z, a, b, c, col, t = 0, k = b > 1.5 ? 'boxS' : 'box') => S[k].push([x, y, z, a, b, c, t, col])

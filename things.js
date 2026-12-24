@@ -1,14 +1,18 @@
 // People, cars, trees and street furniture that every city map shares. Each one is a single shape, so hundreds cost one draw.
-import { THREE, INK, mat, box, cyl, inst } from './kit.js'
+import { THREE, INK, DARK, NIGHT, poolGeo, poolMat, mat, box, cyl, inst } from './kit.js'
 const bash = parts => { // several shapes glued into one: [shape, color, x, y, z, rx, ry, rz]
   const p = [], n = [], c = [], q = new THREE.Color(); for (const [g, col, x = 0, y = 0, z = 0, a = 0, b = 0, d = 0] of parts) { const h = g.clone().rotateX(a).rotateY(b).rotateZ(d).translate(x, y, z), f = h.index ? h.toNonIndexed() : h; p.push(...f.attributes.position.array); n.push(...f.attributes.normal.array); if (f.attributes.color) { c.push(...f.attributes.color.array); continue } q.set(col); for (let i = 0; i < f.attributes.position.count; i++) c.push(q.r, q.g, q.b) }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g
 }
 // copies sorted into squares of the city, so the ones behind you are skipped
-const scatter = (geo, m, list, cast = true, parent, S = 170) => { const o = new Map(); for (const t of list) { const k = Math.floor(t[0] / S) + ',' + Math.floor(t[2] / S); o.has(k) ? o.get(k).push(t) : o.set(k, [t]) } return [...o.values()].map(l => { const i = inst(geo, m, l, cast, parent); i.frustumCulled = true; return i }) }
-const plain = () => mat('#fff', { vertexColors: true }), ball = (r, a = 7, b = 5) => new THREE.SphereGeometry(r, a, b), clock = { value: 0 }
+const POOL = new Map() // lamps that light up the ground: how far in front of the pole, how wide
+const scatter = (geo, m, list, cast = true, parent, S = 170) => { const p = DARK && POOL.get(geo); if (p) scatter(poolGeo, poolMat, list.map(([x, y, z, , , , r = 0]) => [x + Math.sin(r) * p[0], y + .06, z + Math.cos(r) * p[0], p[1], 1, p[1]]), false, parent, S).forEach(o => { o.renderOrder = 1; o.receiveShadow = false })
+   const o = new Map(); for (const t of list) { const k = Math.floor(t[0] / S) + ',' + Math.floor(t[2] / S); o.has(k) ? o.get(k).push(t) : o.set(k, [t]) } return [...o.values()].map(l => { const i = inst(geo, m, l, cast, parent); i.frustumCulled = true; return i }) }
+const LIT = [['#fff3cf', 5], ['#fff6d8', 5], ['#fff8e0', 2.5], ['#fffbe0', 5], ['#d3202a', 3], ['#ff2f2f', 4], ['#ff3b30', 5], ['#ff9d2e', 2.5], ['#ff9b2f', 3], ['#fff7d8', 4], ['#26333f', 7, '#ffd9a0']].map(([c, n, to = c]) => { const v = c => { const q = new THREE.Color(c); return `vec3(${[q.r, q.g, q.b].map(x => x.toFixed(4))})` }; return `if (distance(vColor.rgb, ${v(c)}) < .006) totalEmissiveRadiance += ${v(to)} * ${(n * (NIGHT ? 1 : .55) * (to === c ? 1 : .16)).toFixed(2)};` }).join('\n')
+const lit = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + LIT) } // these exact colors are lamps, so after dark they shine
+const plain = () => { const m = mat('#fff', { vertexColors: true }); if (DARK) m.onBeforeCompile = lit; return m }, ball = (r, a = 7, b = 5) => new THREE.SphereGeometry(r, a, b), clock = { value: 0 }
 // Only pure white parts take the color of the copy. On people, three code colors pick skin, hair and pants by where they stand.
-const SKIN = '#ff00ff', HAIR = '#00ff00', PANTS = '#00ffff', tint = walk => { const m = plain(); m.customProgramCacheKey = () => 'tint' + walk; m.onBeforeCompile = s => { s.uniforms.clock = clock; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float clock; float hh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5); } vec3 pal(float t, vec3 a, vec3 b, vec3 c, vec3 d) { return t < .3 ? a : t < .55 ? b : t < .8 ? c : d; }').replace('#include <color_vertex>', `#include <color_vertex>
+const SKIN = '#ff00ff', HAIR = '#00ff00', PANTS = '#00ffff', tint = walk => { const m = plain(); m.customProgramCacheKey = () => 'tint' + walk; m.onBeforeCompile = s => { if (DARK) lit(s); s.uniforms.clock = clock; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float clock; float hh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5); } vec3 pal(float t, vec3 a, vec3 b, vec3 c, vec3 d) { return t < .3 ? a : t < .55 ? b : t < .8 ? c : d; }').replace('#include <color_vertex>', `#include <color_vertex>
 #ifdef USE_INSTANCING
   vec2 who = instanceMatrix[3].xz; float ha = ${walk ? 'float(gl_InstanceID) * .618' : 'hh(who)'}; ha = fract(ha); float hb = fract(ha * 17.3), hc = fract(ha * 41.7); vec3 k = color.rgb;
   if (k.r > .99 && k.g < .01) vColor.rgb = pal(ha, vec3(.86, .54, .36), vec3(.55, .28, .16), vec3(.27, .12, .06), vec3(.72, .4, .25));
@@ -62,4 +66,5 @@ const IRON = '#22262d', PROPS = {
   signal: bash([[box(.36, 1.05, .3), '#1f2228', 0, 0], [ball(.12, 8, 5), '#ff3b30', 0, .32, .13], [ball(.12, 8, 5), '#4a4026', 0, 0, .13], [ball(.12, 8, 5), '#254b35', 0, -.32, .13], ...[.32, 0, -.32].map(y => [box(.3, .04, .2), '#1f2228', 0, y + .15, .2])]),
   meter: bash([[cyl(.035, .035, 1.1, 5), '#7d8389', 0, .55], [box(.16, .3, .12), '#4a4f56', 0, 1.24]])
 }
+POOL.set(PROPS.lamp, [0, 15]); POOL.set(PROPS.cobra, [2.4, 21])
 export { bash, plain, scatter, ball, tint, clock, folk, poses, SHIRTS, CARS, TAXI, BUSES, VANS, PAINT, LEAF, TRUNK, GREENS, tree, PROPS }

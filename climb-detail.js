@@ -1,11 +1,12 @@
 // Detail for the mountain. Static things go into one instanced mesh per shape, each moving group is one glued shape (instanced when there are several).
-import { THREE, V, clamp, rnd, smooth, COLORS, INK, scene, paint, mat, mesh, box, cyl, pick } from './kit.js'
+import { THREE, DARK, V, clamp, rnd, smooth, COLORS, INK, scene, paint, mat, mesh, box, cyl, pick } from './kit.js'
 
 export default w => {
   const { P, N, Rt, head, bend, lim, at, ci, side, near, floor, inTunnel, gap, GAPS, tunnel0, tunnel1, PX, PZ } = w
   const PI = Math.PI, TAU = PI * 2, WOOD = '#a8704e', DARK = '#7a4a36', PLANK = '#d8a878', WHITE = '#ffffff', SNOW = '#e3ecff', RED = '#e8452c', PINK = '#ff5c93', TEAL = '#2fd0c0', YEL = '#ffc928', BLUE = '#6aa5ff', STONE = '#8d8fa8'
   const SKIN = ['#f1c3a2', '#c98a66', '#8d5b41', '#e8a98a'], GREEN = ['#1f6b52', '#2a7d55', '#17594c', '#358a5a'], ICE = ['#6fc3e6', '#8fd6ef', '#58aede', '#a9e2f7']
   const GEO = { B: box(1, 1, 1), C: cyl(.5, .5, 1, 6), K: new THREE.ConeGeometry(.5, 1, 5), Y: new THREE.ConeGeometry(.5, 1, 4).rotateY(PI / 4), S: new THREE.SphereGeometry(.5, 6, 4), H: new THREE.SphereGeometry(.5, 10, 4, 0, TAU, 0, PI / 2), I: new THREE.IcosahedronGeometry(.5, 0), P: new THREE.CapsuleGeometry(.27, .75, 1, 6), T: new THREE.TorusGeometry(.36, .15, 4, 8), R: cyl(.5, .5, 1, 3), D: cyl(.5, .5, 1, 20), O: new THREE.ConeGeometry(.5, 1, 5, 1, true), U: new THREE.CylinderGeometry(.707, .707, 1, 4, 1, true).rotateY(PI / 4), W: new THREE.CylinderGeometry(.6, .6, 1, 3, 1, true), F: new THREE.PlaneGeometry(1, 1), Q: new THREE.OctahedronGeometry(.56) }
+  GEO.G = GEO.Q; const bulbs = DARK ? new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.4, 2.4) }) : mat('#fff')
   { const i = [...GEO.F.index.array]; GEO.F.setIndex([...i, ...[...i].reverse()]) }
 
   // ---------- builders
@@ -80,7 +81,7 @@ export default w => {
     if (name) sign(name, x + s * (D / 2 + 1.5), y + H - 1.35, z + c * (D / 2 + 1.5), a, W * .85, W * .17)
   }
   const stall = (x, z, a, col, name) => { const f = frame(x, floor(x, z) - .1, z, a); f('B', 0, .7, .5, 3.4, 1.2, .7, WOOD); f('B', 0, 1.36, .55, 3.6, .14, .95, PLANK); for (const q of [-1.65, 1.65]) for (const r of [-1, .9]) f('C', q, 1.6, r, .16, 3.2, .16, DARK); gable(f, 0, 3.1, 0, 2.8, 1, 3.9, col); for (let k = 0; k < 6; k++) f('B', -1.5 + k * .6, 3.02, 1.42, .6, .34, .08, k & 1 ? WHITE : col); for (let k = 0; k < 5; k++) f('I', -1.2 + k * .6, 1.62, .55, .4, .4, .4, pick(COLORS)); person(x - Math.sin(a) * .4, floor(x, z), z - Math.cos(a) * .4, a); if (name) sign(name, x + Math.sin(a) * 1.55, floor(x, z) + 4.3, z + Math.cos(a) * 1.55, a, 3.6) }
-  const lights = (a, b, n = 9, sag = .7) => { let q = a; for (let k = 1; k <= n; k++) { const t = k / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * PI) * sag, a[2] + (b[2] - a[2]) * t]; bar(q, p, .05, INK); if (k < n) put('Q', p[0], p[1] - .22, p[2], .34, .42, .34, COLORS[k % 7]); q = p } }
+  const lights = (a, b, n = 9, sag = .7) => { let q = a; for (let k = 1; k <= n; k++) { const t = k / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * PI) * sag, a[2] + (b[2] - a[2]) * t]; bar(q, p, .05, INK); if (k < n) put('G', p[0], p[1] - .22, p[2], .34, .42, .34, COLORS[k % 7]); q = p } }
   const prayer = (a, b, n = 14, sag = 1.6) => { let q = a; const ry = Math.atan2(b[0] - a[0], b[2] - a[2]) + PI / 2; for (let k = 1; k <= n; k++) { const t = k / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * PI) * sag, a[2] + (b[2] - a[2]) * t]; bar(q, p, .05, INK); if (k < n) put('F', p[0], p[1] - .45, p[2], .75, .8, 1, [BLUE, WHITE, RED, '#3fae5a', YEL][k % 5], ry); q = p } }
   const tent = (x, z, a, col) => { const f = frame(x, floor(x, z) - .2, z, a); gable(f, 0, 0, 0, 3.4, 2.4, 3.6, col, PI / 2); gable(f, 0, 0, 1.82, 1.4, 1.5, .1, INK, PI / 2); f('B', 0, 2.42, 0, .3, .16, 3.8, WHITE) }
   const camera = (x, y, z, a) => { const f = frame(x, y, z, a); for (let k = 0; k < 3; k++) { const q = k * 2.1; bar([x + Math.sin(q) * .5, y, z + Math.cos(q) * .5], [x, y + 1.4, z], .08, INK) } f('B', 0, 1.65, 0, .5, .5, .9, INK); f('C', 0, 1.65, .6, .3, .35, .3, STONE, 0, PI / 2); f('B', 0, 1.98, -.2, .1, .16, .3, RED); person(x - Math.sin(a) * .9, y, z - Math.cos(a) * .9, a, BLUE) }
@@ -94,7 +95,7 @@ export default w => {
     f('B', 0, 1.8, 4.55, 2, 3.4, .14, DARK); f('D', 0, 3.5, 4.55, 2, .14, 2, DARK, 0, PI / 2); for (const q of [-4.06, 4.06]) for (let k = 0; k < 3; k++) f('B', q, 3.5, -2 - k * 3, .1, 2.6, 1.2, pick([PINK, BLUE, YEL])) }
   // the big decorated pine and the fire
   const xmas = find(55, 4, 4, 14)
-  if (xmas) { const { x, z } = xmas, y = floor(x, z); pine(x, z, 2.8); put('I', x, y + 16.4, z, 1.6, 1.6, 1.6, YEL); for (let k = 0; k < 60; k++) { const t = k / 60, a = t * TAU * 5, r = 4.9 * (1 - t) + .5; put('Q', x + Math.cos(a) * r, y + 3.4 + t * 11, z + Math.sin(a) * r, .55, .55, .55, pick([RED, YEL, PINK, BLUE, WHITE])) } for (let k = 0; k < 9; k++) { const a = k * .7, q = rnd(5.3, 6); put('B', x + Math.cos(a) * q, floor(x, z) + .5, z + Math.sin(a) * q, 1, 1, 1, pick(COLORS), a); put('B', x + Math.cos(a) * q, floor(x, z) + 1.03, z + Math.sin(a) * q, 1.05, .1, .2, WHITE, a) } }
+  if (xmas) { const { x, z } = xmas, y = floor(x, z); pine(x, z, 2.8); put('I', x, y + 16.4, z, 1.6, 1.6, 1.6, YEL); for (let k = 0; k < 60; k++) { const t = k / 60, a = t * TAU * 5, r = 4.9 * (1 - t) + .5; put('G', x + Math.cos(a) * r, y + 3.4 + t * 11, z + Math.sin(a) * r, .55, .55, .55, pick([RED, YEL, PINK, BLUE, WHITE])) } for (let k = 0; k < 9; k++) { const a = k * .7, q = rnd(5.3, 6); put('B', x + Math.cos(a) * q, floor(x, z) + .5, z + Math.sin(a) * q, 1, 1, 1, pick(COLORS), a); put('B', x + Math.cos(a) * q, floor(x, z) + 1.03, z + Math.sin(a) * q, 1.05, .1, .2, WHITE, a) } }
   const firepit = find(185, 4.5, 4, 14, false)
   let fire = null
   if (firepit) { const { x, z } = firepit, y = floor(x, z); for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; put('I', x + Math.cos(a), y + .2, z + Math.sin(a), .6, .5, .6, STONE) } for (let k = 0; k < 4; k++) put('C', x, y + .35, z, .3, 1.8, .3, DARK, k * .8, PI / 2); for (let k = 0; k < 7; k++) { const a = k / 7 * TAU, X = x + Math.sin(a) * 3, Z = z + Math.cos(a) * 3; put('C', X, floor(X, Z) + .3, Z, .8, .6, .8, WOOD); person(X, floor(X, Z) + .45, Z, a + PI, pick(COLORS), 1) }
@@ -246,7 +247,7 @@ export default w => {
 
   // ---------- one instanced mesh per shape
   const lists = {}; for (const p of into) (lists[p.k + (p.cast ? 1 : 0)] ??= []).push(p)
-  for (const l of Object.values(lists)) { const o = new THREE.InstancedMesh(GEO[l[0].k], white, l.length); l.forEach((p, i) => { o.setMatrixAt(i, p.m); o.setColorAt(i, color.set(p.col)) }); o.castShadow = l[0].cast; o.receiveShadow = true; o.frustumCulled = false; scene.add(o) }
+  for (const l of Object.values(lists)) { const o = new THREE.InstancedMesh(GEO[l[0].k], l[0].k === 'G' ? bulbs : white, l.length); l.forEach((p, i) => { o.setMatrixAt(i, p.m); o.setColorAt(i, color.set(p.col)) }); o.castShadow = l[0].cast; o.receiveShadow = true; o.frustumCulled = false; scene.add(o) }
   { const g = new THREE.BufferGeometry(); for (const [name, a, k] of [['position', signs.p, 3], ['normal', signs.n, 3], ['uv', signs.u, 2]]) g.setAttribute(name, new THREE.Float32BufferAttribute(a, k)); g.setIndex(signs.i); mesh(g, mat('#fff', { map: atlas }), 0, 0, 0, scene, false) }
 
   const mist = P[g0]

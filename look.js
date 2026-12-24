@@ -25,7 +25,7 @@ void main(){ vec3 c = texture2D(t, uv0).rgb; float a = 0.; for (int x = 0; x < 4
   float l = dot(c, vec3(.3, .55, .15)); c = mix(vec3(l), c, 1. + .08 * on); c = mix(c, c * c * (3. - 2. * c), .16 * on); c += mix(vec3(-.004, .002, .018), vec3(.016, .006, -.012), l) * on;
   gl_FragColor = vec4(c + (fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(.06711, .00584)))) - .5) / 255., 1.); }`, { ao: null, glow: null, ap: new THREE.Vector2(), on: 1 })
 
-let film, ao, mips = [], W = 0, H = 0, share = 1, slow = 0, n = 0
+let film, ao, mips = [], W = 0, H = 0, share = 1, n = 0; const gaps = new Float32Array(90)
 function build() {
   const s = Math.min(devicePixelRatio, 1.5, Math.sqrt(5e6 / (W * H))) * share; renderer.setPixelRatio(s); renderer.setSize(W, H, false); const w = Math.max(16, Math.round(W * s)), h = Math.max(16, Math.round(H * s))
   for (const r of [film, ao, ...mips]) r?.dispose(); film?.depthTexture?.dispose()
@@ -41,6 +41,8 @@ function develop(rows, dt) {
   const keep = renderer.autoClear; renderer.autoClear = false; for (let k = mips.length - 1; k > 0; k--) run(up, mips[k - 1], mips[k].texture); renderer.autoClear = keep
   const u = grade.uniforms; u.ao.value = ao.texture; u.glow.value = mips[0].texture; u.ap.value.set(1 / ao.width, 1 / ao.height); renderer.setViewport(0, 0, W, H); run(grade, null, film.texture)
   // a slow computer gets a slightly softer picture instead of a choppy one. ponytail: it only ever goes down, a reload starts over
-  if (dt < .09) { slow += dt; if (++n === 90) { if (slow / n > 1 / 48 && share > .55) { share *= .85; build() } n = slow = 0 } }
+  if (dt && dt < .09) { gaps[n] = dt; if (++n === 90) { n = 0; const s = [...gaps].sort((a, b) => a - b), late = gaps.filter(g => g > s[9] * 1.5).length, slow = gaps.reduce((a, b) => a + b) / 90 > 1 / 48; if (slow && share > .55) { share *= .85; build() } else if (late > 10 && share > .82) { share *= .93; build() } } } // late: frames that missed the screen's own beat, which looks like stutter
 }
-export const look = { size, shoot, develop, grade, get share() { return share }, get film() { return film } }
+// ahead of time, so nothing is built in the middle of a ride
+const warm = (scene, cam) => { renderer.setRenderTarget(film); renderer.compile(scene, cam); renderer.setRenderTarget(null) }
+export const look = { size, warm, shoot, develop, grade, get share() { return share }, get film() { return film } }
