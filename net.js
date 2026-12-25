@@ -48,7 +48,7 @@ async function dial(line, q) {
 }
 
 // ---------- the race's own tab, same rules as server.js
-const MAX = 8, SCREENS = 3, word = s => typeof s === 'string' ? s.slice(0, 12) : undefined, text = s => typeof s === 'string' ? s.trim() : '', num = v => Number.isFinite(v) ? v : 0
+const MAX = 8, SCREENS = 3, word = (s, n = 12) => typeof s === 'string' ? s.slice(0, n) : undefined, text = s => typeof s === 'string' ? s.trim() : '', num = v => Number.isFinite(v) ? v : 0
 function host(line, was) {
   const phones = new Map(), screens = new Map(), give = m => line.onmessage?.({ data: J(m) }), tally = () => give({ t: 'screens', n: [...screens.values()].filter(s => s.w).length })
   const room = code => { const url = new URL('play?' + code, location.href).href, qr = qrcode(0, 'M'); qr.addData(url); qr.make(); return { t: 'room', code, tunnel: 'on', links: [{ url, qr: qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) }] } }
@@ -73,7 +73,7 @@ function host(line, was) {
     const id = text(h.id).slice(0, 40), old = phones.get(id); if (!id) return w.bye(4004); if (!old && phones.size >= MAX) return w.bye(4003)
     phones.set(id, w); w.via = via; old?.bye(4001); give({ t: 'join', id, name: text(h.name).slice(0, 12) || 'Rider', via })
     w.gone = () => { if (phones.get(id) === w) { phones.delete(id); give({ t: 'leave', id }) } }
-    return s => { const m = parse(s); if (m) give({ t: 'in', id, p: num(m.p), mo: !!m.mo, x: num(m.x), y: num(m.y), s: !!m.s, b: !!m.b, go: !!m.go, end: !!m.end, mode: word(m.mode), level: word(m.level), map: word(m.map), part: word(m.part), pick: word(m.pick) }) }
+    return s => { const m = parse(s); if (m) give({ t: 'in', id, p: num(m.p), mo: !!m.mo, x: num(m.x), y: num(m.y), s: !!m.s, b: !!m.b, go: !!m.go, end: !!m.end, mode: word(m.mode), level: word(m.level), map: word(m.map), part: word(m.part), pick: word(m.pick), ghost: word(m.ghost, 2000) }) }
   }
   function screen(w, h) {
     const was = text(h.was); let code = /^[A-Z]{4}$/.test(was) && was !== main.code ? was : newCode(), s = screens.get(code)

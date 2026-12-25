@@ -1,5 +1,5 @@
 // The big made-up map: pier, velodrome, expressway, river jump, downtown, hills.
-import { THREE, $, V, clamp, rnd, wrap, smooth, COLORS, INK, HALF, cv, renderer, scene, sun, sky, lampMat, pools, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track } from './kit.js'
+import { THREE, $, V, clamp, rnd, wrap, smooth, COLORS, INK, HALF, LOW, cv, renderer, scene, sun, sky, lampMat, pools, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track } from './kit.js'
 import shore from './lake-shore.js'
 import city from './lake-city.js'
 
@@ -51,7 +51,7 @@ for (const s of [-1, 1]) {
 }
 ribbon(P, Rt, i => -lim[i], i => lim[i], -1.3, -1.3, mat('#c98f83'), i => solidRoad(i) && P[i].y > 1.4 && bank[i] < .02, true, true)
 
-const near = (x, z, from = 0) => { let d = 1e9; for (let i = 0; i < N; i += 4) if (P[i].y >= from) d = Math.min(d, (P[i].x - x) ** 2 + (P[i].z - z) ** 2); return Math.sqrt(d) }
+const [RX, RY, RZ] = ['x', 'y', 'z'].map(k => Float64Array.from(P, p => p[k])), near = (x, z, from = 0) => { let d = 1e9; for (let i = 0; i < N; i += 4) if (RY[i] >= from) { const q = (RX[i] - x) ** 2 + (RZ[i] - z) ** 2; if (q < d) d = q } return Math.sqrt(d) }
 const SHORE = 246, downtown = (x, z) => ((x + 10) / 270) ** 2 + ((z + 185) / 125) ** 2 < 1, park = (x, z) => z > 128 || (x < -125 && z > -75) || Math.hypot(x - 18, z) < 48 || (x > 215 && z > -110 && z < 30)
 // ground painted as one big picture: blocks, streets, crossings, lawns, a ball field
 const X0 = -460, Z0 = -400, GW = 920, GH = SHORE - Z0, BL = 60, streetX = k => -450 + k * BL, streetZ = k => -390 + k * BL
@@ -116,7 +116,7 @@ inst(box(1.9, .8, 4.3), mat('#fff'), parked.map(([x, z, r, c]) => [x, .35, z, 1,
 
 // ---------- parks and plaza
 const [bnx, bnz] = [18, 0]; mesh(cyl(24, 24, .4, 48), mat('#f3e3d8'), bnx, -.12, bnz); mesh(cyl(17, 17, .5, 48), mat('#e6cfc2'), bnx, -.1, bnz); spots.push([bnx, bnz, 25])
-{ const b = mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshStandardMaterial({ metalness: 1, roughness: .04, envMap: sky, color: '#eef4ff' }), bnx, 6, bnz); b.scale.set(12.5, 6, 7.5) }
+{ const b = mesh(new THREE.SphereGeometry(1, 48, 32), LOW ? new THREE.MeshBasicMaterial({ envMap: sky, color: '#eef4ff' }) : new THREE.MeshStandardMaterial({ metalness: 1, roughness: .04, envMap: sky, color: '#eef4ff' }), bnx, 6, bnz); b.scale.set(12.5, 6, 7.5) }
 const fx = -20, fz = 182; for (const [r, y, c] of [[14, .3, '#f3d0c0'], [8, 1.6, '#f7dccf'], [4, 3, '#f3d0c0']]) { mesh(cyl(r, r + .6, y * 1.2, 36), mat(c), fx, y * .4, fz); mesh(cyl(r - .8, r - .8, .1, 36), water, fx, y + .08, fz) } spots.push([fx, fz, 17])
 const jets = [[0, 11], ...Array.from({ length: 10 }, (_, k) => [k + 1, 5])].map(([k, h]) => { const a = k * .628, r = k ? 9.5 : 0; const m = mesh(new THREE.ConeGeometry(k ? .5 : 1, h, 7, 1, true), new THREE.MeshBasicMaterial({ color: '#e9fbff', transparent: true, opacity: .75 }), fx + Math.cos(a) * r, 0, fz + Math.sin(a) * r, scene, false); m.userData = { h, y: k ? 1.2 : 3.2, k }; return m })
 const trees = [], pines = [], bushes = [], ok = (x, z, m) => near(x, z) > m && riverDist(x, z) > 11.5 && nearL(x, z) > 4 && spots.every(s => Math.hypot(s[0] - x, s[1] - z) > s[2] + 1) && Math.hypot(x + 228, z - 0) > 36 && !(x > -114 && x < -38 && z > 168 && z < 202)

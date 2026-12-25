@@ -1,12 +1,12 @@
 // Rain: falling drops, a wet road, spray behind the wheels. On the mountain the same things make it snow.
-import { THREE, scene, sun, LIGHT, NOISE } from './kit.js'
+import { THREE, LOW, scene, sun, LIGHT, NOISE } from './kit.js'
 import { look as lens, pass, tex, run } from './look.js'
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, v3 = (...a) => new THREE.Vector3(...a), now = () => performance.now() / 1000 % 3600
 const DICE = 'vec3 dice(uvec3 v) { v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; return vec3(v >> 8u) / 16777216.; }'
 
 // ---------- falling drops, and what the back wheels throw up: one draw call. A box of drops hangs around every camera and wraps, so nothing is worked out per drop out here
-const NEAR = v3(13, 10, 13), FAR = v3(46, 26, 46), FALL = v3(1.6, -11, .9), CREW = 8, MIST = 70
-const air = new THREE.Mesh(new THREE.InstancedBufferGeometry(), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, defines: { DROPS: calm ? 1800 : 8000, CLOSE: 3 }, uniforms: { eye: { value: v3() }, look: { value: v3() }, off: { value: v3() }, go: { value: v3() }, roof: { value: null }, up: { value: new THREE.Matrix4() }, res: { value: new THREE.Vector2() }, time: { value: 0 }, at: { value: Array.from({ length: CREW }, () => new THREE.Vector4()) }, way: { value: Array.from({ length: CREW }, () => v3()) } },
+const NEAR = v3(13, 10, 13), FAR = v3(46, 26, 46), FALL = v3(1.6, -11, .9), CREW = 8, MIST = LOW ? 25 : 70
+const air = new THREE.Mesh(new THREE.InstancedBufferGeometry(), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, defines: { DROPS: calm ? 1800 : LOW ? 3000 : 8000, CLOSE: 3 }, uniforms: { eye: { value: v3() }, look: { value: v3() }, off: { value: v3() }, go: { value: v3() }, roof: { value: null }, up: { value: new THREE.Matrix4() }, res: { value: new THREE.Vector2() }, time: { value: 0 }, at: { value: Array.from({ length: CREW }, () => new THREE.Vector4()) }, way: { value: Array.from({ length: CREW }, () => v3()) } },
   vertexShader: `uniform vec3 eye, look, off, go, way[${CREW}]; uniform vec4 at[${CREW}]; uniform highp sampler2DShadow roof; uniform mat4 up; uniform vec2 res; uniform float time; varying vec4 k;
 ${DICE}
 bool dry(vec3 p) { vec4 q = up * vec4(p, 1.); return all(lessThan(abs(q.xyz - .5), vec3(.5))) && texture(roof, q.xyz) < .5; } // something is above it
@@ -31,7 +31,9 @@ void main() { int i = gl_InstanceID; vec3 h = dice(uvec3(i, 3, 5)); gl_Position 
 #else
     (1. - k.x * k.x) * smoothstep(0., .3, k.y) * smoothstep(1., .55, k.y);
 #endif
-    gl_FragColor = vec4(TINT, a * k.z); }` }))
+    gl_FragColor = vec4(TINT, a * k.z);
+#include <colorspace_fragment>
+}` }))
 air.geometry.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)).setIndex([0, 1, 2, 0, 2, 3]); air.geometry.instanceCount = air.material.defines.DROPS + CREW * MIST; air.frustumCulled = false; air.renderOrder = 9
 let then = 0, slow = 1; const eyes = new WeakMap(), hop = v3()
 air.onBeforeRender = (_, __, cam) => { const u = air.material.uniforms, t = now(), dt = Math.min(.1, Math.max(0, t - then)); then = t; u.time.value = (u.time.value + dt * slow) % 3600; u.off.value.addScaledVector(FALL, dt * slow); for (const k of 'xyz') u.off.value[k] %= NEAR[k] * FAR[k] // both boxes fit into this a whole number of times
@@ -82,7 +84,7 @@ vec3 soak(vec3 c) { vec2 u = uv0 * cells; int i = int(floor(u.x) + (cells.y - 1.
   return mix(c * mix(1., mix(.52, .85, lawn), wetness), m.rgb, mix(.04 + .5 * F, .1 + .75 * F, k) * wetness * (1. - .9 * lawn)) + LOW * (max(0., ring.x + ring.y) * .12 * (1. - lawn) + ring.z * .8) * m.a; }
 void main(){`).replace('c += texture2D(glow', 'c = soak(c); c += texture2D(glow')
 let raw, wet; const seen = [], half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat }
-lens.soak({
+if (!LOW) lens.soak({
   build(w, h) { raw?.dispose(); wet?.dispose(); raw = tex(w >> 1, h >> 1, half); wet = tex(w >> 1, h >> 1, half); raw.scissorTest = true; g.uniforms.wet.value = wet.texture },
   saw(cam, x, y, w, h) { seen.push([cam, x, y, w, h, sun.shadow.map, sun.shadow.matrix.clone()]) },
   run(film, glow) { const u = mirror.uniforms, G = g.uniforms; u.d.value = G.d.value = film.depthTexture; u.glow.value = glow; u.time.value = G.time.value = air.material.uniforms.time.value; G.haze.value.set(scene.fog.near, scene.fog.far); G.cells.value.set(Math.round(1 / seen[0][3]), Math.round(1 / seen[0][4]))
@@ -93,6 +95,7 @@ lens.soak({
 function pour(map, P) {
   const snow = map === 'climb', tint = new THREE.Color(snow ? '#e9effb' : '#c3d2ea').toArray().map(x => x.toFixed(3)), low = new THREE.Color(LIGHT.low).toArray().map(x => x.toFixed(3))
   Object.assign(air.material.defines, { TINT: `vec3(${tint})` }, snow && { SNOW: 1, CLOSE: 9 }); g.defines = { LOW: `vec3(${low})`, ...snow && { SNOW: 1 } }; if (snow) { FALL.set(1.4, -1.9, 1); SHUTTER = .004 }
+  if (LOW && snow) THREE.ShaderChunk.opaque_fragment = THREE.ShaderChunk.opaque_fragment.replace('snow = 0.', 'snow = smoothstep(.1, .17, min(c.r, c.b))') // see kit.js. Nothing of the mountain has been drawn yet
   scene.fog.near *= .12; scene.fog.far = Math.min(4200, scene.fog.far * .6)
   if (/loop|lake|climb/.test(map)) { // one square of shadow for the whole map, it also tells where a roof is: put it overhead and make it wide enough for all of the road (Pilsen, Lake Shore and the open city carry theirs along)
     const c = new THREE.Box3().setFromPoints(P).getCenter(v3()), r = 40 + Math.max(...P.map(p => Math.hypot(p.x - c.x, p.z - c.z))); sun.target.position.copy(c); sun.position.set(...LIGHT.from).add(c); scene.add(sun.target); Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 10, far: 1500 }).updateProjectionMatrix() }

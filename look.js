@@ -1,6 +1,6 @@
 // The finishing pass. Every view is drawn into one HDR picture; then corners get darker, bright things glow, and the colors are graded.
 import * as THREE from './three.module.js'
-import { renderer } from './kit.js'
+import { renderer, cv, LOW, small } from './kit.js'
 const quad = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)), null), flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), room = new THREE.Scene(); quad.frustumCulled = false; room.add(quad)
 const pass = (frag, u) => new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: Object.fromEntries(Object.entries({ t: null, px: new THREE.Vector2(), ...u }).map(([k, value]) => [k, { value }])), vertexShader: 'varying vec2 uv0; void main(){ uv0 = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'varying vec2 uv0; uniform sampler2D t; uniform vec2 px;\n' + frag })
 const HDR = { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat } // half the memory traffic of half floats, and nothing here needs alpha
@@ -25,26 +25,30 @@ void main(){ vec3 c = texture2D(t, uv0).rgb; float a = 0.; for (int x = 0; x < 4
   float l = dot(c, vec3(.3, .55, .15)); c = mix(vec3(l), c, 1. + .08 * on); c = mix(c, c * c * (3. - 2. * c), .16 * on); c += mix(vec3(-.004, .002, .018), vec3(.016, .006, -.012), l) * on;
   gl_FragColor = vec4(c + (fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(.06711, .00584)))) - .5) / 255., 1.); }`, { ao: null, glow: null, ap: new THREE.Vector2(), on: 1 })
 
-let film, ao, mips = [], wet, W = 0, H = 0, share = 1, n = 0; const gaps = new Float32Array(90)
+let film, ao, mips = [], wet, W = 0, H = 0, share = 1, n = 0, tired = 0; const gaps = new Float32Array(90)
 function build() {
-  const s = Math.min(devicePixelRatio, 1.5, Math.sqrt(5e6 / (W * H))) * share; renderer.setPixelRatio(s); renderer.setSize(W, H, false); const w = Math.max(16, Math.round(W * s)), h = Math.max(16, Math.round(H * s))
+  const s = Math.min(devicePixelRatio, LOW ? 1 : 1.5, Math.sqrt((LOW ? 1.2e6 : 5e6) / (W * H))) * share; renderer.setPixelRatio(s); renderer.setSize(W, H, false); if (LOW) return film = { width: cv.width, height: cv.height, viewport: new THREE.Vector4() }; const w = Math.max(16, Math.round(W * s)), h = Math.max(16, Math.round(H * s))
   for (const r of [film, ao, ...mips]) r?.dispose(); film?.depthTexture?.dispose()
   film = new THREE.WebGLRenderTarget(w, h, { ...HDR, samples: 4, stencilBuffer: true, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedInt248Type) }); film.depthTexture.format = THREE.DepthStencilFormat; film.scissorTest = true
   ao = tex(w >> 1, h >> 1, { format: THREE.RedFormat }); mips = [2, 3, 4, 5].map(k => tex(Math.max(2, w >> k), Math.max(2, h >> k))); wet?.build(w, h)
 }
 const size = (w, h) => { if (w > 0 && h > 0 && (w !== W || h !== H)) { W = w; H = h; build() } }
 // one view: x, y, w, h are parts of the screen (0 to 1), counted from the bottom left
-function shoot(scene, cam, x, y, w, h) { const a = film.width, b = film.height; film.viewport.set(x * a, y * b, w * a, h * b); film.scissor.copy(film.viewport); corners.uniforms.lens.value.set(cam.near, cam.far); renderer.setRenderTarget(film); renderer.render(scene, cam); wet?.saw(cam, x, y, w, h) }
-function develop(rows, dt) {
+function shoot(scene, cam, x, y, w, h) { if (LOW) { for (const s of small) s.o.visible = renderer.shadowMap.needsUpdate || Math.hypot(s.x - cam.position.x, s.z - cam.position.z) < s.far; film.viewport.set(x * film.width, y * film.height, w * film.width, h * film.height); renderer.setViewport(x * W, y * H, w * W, h * H); renderer.setScissor(x * W, y * H, w * W, h * H); return renderer.render(scene, cam) } const a = film.width, b = film.height; film.viewport.set(x * a, y * b, w * a, h * b); film.scissor.copy(film.viewport); corners.uniforms.lens.value.set(cam.near, cam.far); renderer.setRenderTarget(film); renderer.render(scene, cam); wet?.saw(cam, x, y, w, h) }
+function finish(rows) {
   renderer.setScissorTest(false); corners.uniforms.reach.value = .74 / rows; run(corners, ao, film.depthTexture); run(bright, mips[0], film.texture)
   for (let k = 1; k < mips.length; k++) run(down, mips[k], mips[k - 1].texture)
   const keep = renderer.autoClear; renderer.autoClear = false; for (let k = mips.length - 1; k > 0; k--) run(up, mips[k - 1], mips[k].texture); renderer.autoClear = keep
   const u = grade.uniforms; u.ao.value = ao.texture; u.glow.value = mips[0].texture; u.ap.value.set(1 / ao.width, 1 / ao.height); wet?.run(film, mips[0].texture); renderer.setViewport(0, 0, W, H); run(grade, null, film.texture)
+}
+function develop(rows, dt) {
+  if (!LOW) finish(rows)
   // a slow computer gets a slightly softer picture instead of a choppy one. ponytail: it only ever goes down, a reload starts over
-  if (dt && dt < .09) { gaps[n] = dt; if (++n === 90) { n = 0; const s = [...gaps].sort((a, b) => a - b), late = gaps.filter(g => g > s[9] * 1.5).length, slow = gaps.reduce((a, b) => a + b) / 90 > 1 / 48; if (slow && share > .55) { share *= .85; build() } else if (late > 10 && share > .82) { share *= .93; build() } } } // late: frames that missed the screen's own beat, which looks like stutter
+  if (dt >= .09) tired += .03; if (dt && (LOW || dt < .09)) { gaps[n] = dt; if (++n === 90) { n = 0; const s = [...gaps].sort((a, b) => a - b), late = gaps.filter(g => g > s[9] * 1.5).length, slow = gaps.reduce((a, b) => a + b) / 90 > 1 / 48; if (slow && share > .55) { share *= .85; build() } else if (late > 10 && share > .82) { share *= .93; build() } else if (slow) tired++ } } // late: frames that missed the screen's own beat, which looks like stutter
 }
 // ahead of time, so nothing is built in the middle of a ride
-const warm = (scene, cam) => { renderer.setRenderTarget(film); renderer.compile(scene, cam); renderer.setRenderTarget(null) }
+const warm = (scene, cam) => { renderer.setRenderTarget(LOW ? null : film); renderer.compile(scene, cam); renderer.setRenderTarget(null) }
 export const look = { size, warm, shoot, develop, grade, soak: w => wet = w, // rain.js lays a wet road over the picture
-   get share() { return share }, get film() { return film } }
+   get share() { return share }, get tired() { return tired }, // rounds of frames that were slow with nothing left to take away
+   get film() { return film } }
 export { pass, tex, run }

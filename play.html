@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Brakeless controller</title>
+<html lang="en"><head><meta name="robots" content="noindex"><meta property="og:title" content="Brakeless"><meta property="og:description" content="A 3D bike race. Open it on a computer, your phone is the controller."><meta property="og:image" content="https://vibennnnn.github.io/brakeless/card-loop.jpg"><meta name="twitter:card" content="summary_large_image"><meta charset="utf-8"><title>Brakeless controller</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#25305c">
 <style>
@@ -52,7 +52,7 @@ small{font:700 clamp(13px,3.4vmin,17px)/1.2 Rubik,system-ui,sans-serif;position:
 #item svg{animation:none}#item:not(.none){box-shadow:inset 0 0 0 6px #ffc928}
 .race #sprint::after{content:'Hold, then let go for a boost';font:700 clamp(12px,3.2vmin,16px)/1.2 Rubik,system-ui,sans-serif;position:relative;padding:0 10px;text-align:center;opacity:.8}
 #item,#sprint{container-type:size}@container (max-height:200px){small,.race #sprint::after{display:none}}@container (max-height:130px){#item svg{max-height:44%}}
-.race #steer::before,.race #steer::after{content:'';position:absolute;top:50%;translate:0 -50%;width:min(15%,54px);aspect-ratio:.7;background:var(--ink);opacity:.28;clip-path:polygon(100% 0,100% 28%,45% 50%,100% 72%,100% 100%,0 50%)}.race #steer::before{left:7%}.race #steer::after{right:7%;rotate:180deg}.race #steer span{max-width:46%;text-align:center}
+:is(.race #steer,[data-do=tilt] #ride)::before,:is(.race #steer,[data-do=tilt] #ride)::after{content:'';position:absolute;top:50%;translate:0 -50%;width:min(15%,54px);aspect-ratio:.7;background:var(--ink);opacity:.28;clip-path:polygon(100% 0,100% 28%,45% 50%,100% 72%,100% 100%,0 50%)}:is(.race #steer,[data-do=tilt] #ride)::before{left:7%}:is(.race #steer,[data-do=tilt] #ride)::after{right:7%;rotate:180deg}.race #steer span{max-width:46%;text-align:center}
 /* on the ride: your place, like on the big screen */
 #place,#lap,#fin{display:none}#place b,#fin b{font:400 1em/1 'Lilita One',Rubik,sans-serif;color:#fff;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
 [data-at=ride] #place:not(:empty){display:flex;align-items:baseline;font-size:54px;line-height:.9;transform:skewX(-7deg);margin-left:6px}#place b+b{font-size:.5em;-webkit-text-stroke-width:.2em}#place i{font:700 18px Rubik,system-ui,sans-serif;margin-left:10px}
@@ -70,18 +70,53 @@ small{font:700 clamp(13px,3.4vmin,17px)/1.2 Rubik,system-ui,sans-serif;position:
 @media (orientation:landscape) and (max-height:500px){#pad[data-at=lobby]{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) minmax(0,1fr)}[data-at=lobby] #msg{grid-area:1/1}[data-at=lobby] #garage{grid-area:2/1/4/2}[data-at=lobby]:is(.motion,.tilt) #ride{grid-area:4/1;height:62px}[data-at=lobby]:not(.motion,.tilt) #garage{grid-row:2/5}[data-at=lobby] #bars{height:44px}[data-at=lobby] #pick{grid-area:1/2/3/3;align-content:stretch}[data-at=lobby] #mode{grid-area:3/2}[data-at=lobby] #start{grid-area:4/2;font-size:28px;padding:9px 22px 12px}[data-at=done] #fin{grid-auto-flow:column;column-gap:28px;justify-content:center;align-items:center}[data-at=done] #fin b{font-size:32vh}}
 /* you earned something: a note over the top of the page, taps go through it */
 #news{position:absolute;z-index:2;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));margin:auto;width:fit-content;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:14px;padding:8px 18px 8px 8px;font:400 20px/1.15 'Lilita One',Rubik,sans-serif;pointer-events:none;box-shadow:0 5px 0 #1a214566;animation:news .45s cubic-bezier(.2,1.5,.4,1)}@keyframes news{from{transform:translateY(-130%)}}#news svg{width:50px;height:50px;flex:none;padding:4px;background:#ffc928;border-radius:10px}#news svg+svg{margin-left:-6px}
-@media (orientation:portrait){#news{width:auto}[data-at=done] #news{top:calc(86px + env(safe-area-inset-top))}}@media (prefers-reduced-motion:reduce){#fin b,#news{animation:none}}
+@media (orientation:portrait){#news{width:auto}[data-at=done] #news{top:calc(48px + env(safe-area-inset-top))}}@media (prefers-reduced-motion:reduce){#fin b,#news{animation:none}}
 @media (orientation:landscape) and (max-height:500px){#shop#shop{display:grid;grid-template:auto 1fr/minmax(0,.8fr) minmax(0,1fr)}#top{grid-row:1/3;align-content:start}#shop #bike{max-height:44vh}#list{grid-row:1/3;grid-column:2}}
+/* practice: a card on top says what to do, the real controls below it do it */
+#lesson,#dots,#skip,#learn{display:none}#learn,#skip{background:rgba(255,255,255,.42);font:700 16px Rubik,system-ui,sans-serif;padding:0 12px;min-height:44px}
+[data-at=lobby] #learn{display:block;position:absolute;top:calc(9px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right))}[data-at=lobby] #msg{display:grid;align-content:center;text-wrap:balance;min-height:44px;padding:0 100px 0 2px;font-size:clamp(21px,6.9vmin,30px)}
+#pad[data-at=learn]{grid-template:auto minmax(0,1.55fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}#pad[data-at=learn].wide{grid-template:auto minmax(0,1fr)/minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr)}
+[data-at=learn] header>:not(#dots,#skip){display:none!important}[data-at=learn] #dots{display:flex;gap:7px;margin-right:auto}[data-at=learn] #skip{display:block;min-width:88px;font-size:18px}#skip.next{background:var(--ink);color:#fff}
+#dots i{width:38px;height:16px;border:3px solid var(--ink);border-radius:6px;background:rgba(26,33,69,.25);transform:skewX(-7deg);overflow:hidden}#dots s{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+#pad[data-at=learn] :is(#steer,#ride,#item,#sprint){display:none;grid-area:3/1/4/3}#pad[data-at=learn].wide :is(#steer,#ride,#item,#sprint){grid-area:2/2/3/4}
+#pad[data-at=learn]:is(.motion,.tilt):not([data-do=item]) #ride,#pad[data-at=learn]:not(.motion,.tilt,[data-do=item]) #steer{display:grid}#pad[data-do=item] #item,#pad[data-do=skid]:not(.motion) #sprint{display:flex}
+#pad[data-do=skid]:not(.motion) :is(#steer,#ride){grid-column:1/2}#pad[data-do=skid] #sprint{grid-column:2/3}#pad[data-do=skid].wide:not(.motion) :is(#steer,#ride){grid-column:2/3}#pad[data-do=skid].wide #sprint{grid-column:3/4}
+[data-do=tilt] #how,.tilt[data-do=skid] #how{display:none}[data-at=learn] #ride{gap:30px;text-wrap:balance}[data-at=learn] #bars{max-width:46%}.tilt[data-do=skid] #bars{width:76%;max-width:none}[data-at=learn] #steer span{display:none}[data-do] #item small,#pad[data-do] #sprint::after{font-size:16px;text-wrap:balance}[data-do=tilt].l :is(#steer,#ride)::before,[data-do=tilt].r :is(#steer,#ride)::after{opacity:1}
+#pad[data-at=learn] #lesson{grid-area:2/1/3/3;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#fff;border:5px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 5px 0 var(--ink)}#pad.wide #lesson{grid-area:2/1/3/2}
+#art,#tick{grid-area:1/1;min-height:0}#art{background:#a6e3ff;border-bottom:5px solid var(--ink);overflow:hidden}#art>svg{display:block;width:100%;height:100%;overflow:visible}
+#say{min-height:118px;padding:10px 14px 12px;display:grid;align-content:center;gap:4px;text-align:center;text-wrap:balance;font-weight:700}#say b{font:400 clamp(25px,8vmin,34px)/1.06 'Lilita One',Rubik,sans-serif}#say span{line-height:1.25}.wide #say{min-height:92px;padding:6px 10px 8px}.wide #say b{font-size:clamp(22px,7vmin,30px)}.wide #say span{font-size:16px}
+#say.help span{justify-self:center;background:var(--ink);color:#fff;padding:5px 14px 6px;border-radius:10px}
+#tick{place-self:center;width:min(46%,34vmin);max-height:84%;display:none;pointer-events:none}.won #tick{display:block}
+#lesson :is(.smoke,.mark,.zoom,.hot){opacity:0}.slip :is(.smoke,.mark,.hot),.won .zoom{opacity:1!important}
+.shake{animation:shake .5s ease-in-out infinite alternate}.sway{animation:sway 1.5s ease-in-out infinite alternate;transform-origin:120px 80px}.go{animation:go 1.1s ease-in-out infinite alternate}.tap{animation:tap 1.3s ease-in-out infinite;transform-origin:180px 62px}.ring{animation:ring 1.3s ease-out infinite;transform-origin:142px 80px}.smoke circle{animation:fume .8s ease-out infinite}.smoke circle+circle{animation-delay:-.27s}.smoke circle+circle+circle{animation-delay:-.54s}.won .zoom path{animation:zoom .5s linear infinite}
+@keyframes shake{from{transform:translateY(9px)}to{transform:translateY(-9px)}}@keyframes sway{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}@keyframes go{from{transform:translateX(-13px)}to{transform:translateX(13px)}}@keyframes tap{0%,30%,100%{transform:rotate(26deg)}50%,60%{transform:none}}@keyframes ring{0%,50%{transform:scale(.4);opacity:0}55%{opacity:1}100%{transform:scale(1.5);opacity:0}}@keyframes fume{from{transform:translate(34px,8px) scale(.3)}to{transform:translate(-26px,-22px) scale(1.25);opacity:0}}@keyframes zoom{from{transform:translateX(60px)}to{transform:translateX(-60px)}}
+.smoke circle{transform-box:fill-box;transform-origin:center}#wheel{transform-origin:128px 78px}@media (prefers-reduced-motion:reduce){#lesson *{animation:none!important}}
+@media (orientation:landscape) and (max-height:500px){[data-at=lobby] #learn{position:static;grid-area:1/1;justify-self:end;align-self:center}}
+/* a page without a room: a friend's ghost on a card, or what to do with the game itself */
+#join.alone{gap:12px;padding:12px 22px 42px}#join.alone h1{font-size:min(14vw,8vh,60px);margin:0 auto 2px}#join.alone::after{top:calc(100% - 16px)}#join.alone>:is(label,#go,#err){order:1}#join.ghost>:is(label,#go){display:none}
+#came{display:grid;gap:14px;color:var(--ink);font-weight:700;text-align:center}#came p{margin:0;text-wrap:balance;white-space:pre-line}#came h2,#pic b{font:400 min(9vw,36px)/1 'Lilita One',Rubik,sans-serif;color:#fff;margin:0;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}#came h2{margin-bottom:-5px}#came h2 small{display:block;font-size:1.5em;color:#ffc928;font-variant-numeric:tabular-nums}
+#pic{position:relative;height:min(27vh,48vw);border-radius:18px;border:5px solid #fff;background:var(--ink) center/cover;box-shadow:0 0 0 4px var(--ink),0 9px 0 4px var(--ink);transform:rotate(-1.6deg);margin:4px 4px 10px}#pic b{position:absolute;left:.4em;top:.36em;font-size:32px}#pic svg{position:absolute;right:-4%;bottom:-9%;height:82%}
+#pass{display:flex;gap:12px}#pass button{flex:1;padding:10px 8px 12px;background:#fff;box-shadow:0 5px 0 var(--ink)}#join.ghost #share{background:#ffc928}#pass button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}#room{font:700 16px Rubik,system-ui,sans-serif;background:none;text-decoration:underline;padding:6px}
+@media (orientation:landscape) and (max-height:500px){#join.alone{width:min(100%,780px);padding:10px 24px 26px;gap:10px 34px;grid-template:"logo code" auto "say name" auto "pass go" auto ". err" auto/1fr 1fr;align-items:center}#join.ghost{grid-template:"logo who" auto "pic say" auto "pic pass" auto "pic room" auto/1fr 1fr}#join.alone h1{grid-area:logo;font-size:44px}#came h2{font-size:28px}#pic{height:48vh}#came{display:contents}#pic{grid-area:pic}#came h2{grid-area:who}#came p{grid-area:say}#pass{grid-area:pass}#room{grid-area:room}}
+/* your own best lap as a link */
+.send{background:#fff;box-shadow:0 5px 0 var(--ink);padding:9px 24px 11px;line-height:1.1}.send small{display:block;font:700 15px Rubik,system-ui,sans-serif;font-variant-numeric:tabular-nums}.send:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}#pick{position:relative}#pick .send{position:absolute;right:10px;top:10px;justify-items:center;background:#fff;font-size:16px;padding:6px 12px 8px}#pick .send::before{content:none}#pick .send small{font-size:13px}
+/* the finish page: everything grows with the room there is, because a cup, a ghost you beat and the button can all come together */
+[data-at=done] #fin{container-type:size}#fin b{font-size:clamp(40px,34cqh - 62px,30vw)}#fin>div{display:grid;gap:clamp(5px,2cqh,10px);justify-items:center}#fin b{margin-bottom:.1em}#fin span{margin-top:0}#fin p{font-size:clamp(14px,5cqh,22px);line-height:1.3;text-wrap:balance}#fin p:empty{display:none}
+#pad.turned[data-at=done] #fin{grid-auto-flow:column;column-gap:28px;justify-content:center;align-items:center}.turned #fin b{font-size:clamp(40px,40cqh,17cqw)}.turned #fin p{font-size:clamp(14px,6.6cqh,22px)}.turned #fin .send{font-size:clamp(18px,8cqh,24px)}
+@media (orientation:landscape) and (max-height:500px){[data-at=done] #fin b{font-size:clamp(40px,40cqh,17cqw)}#fin p{font-size:clamp(14px,6.6cqh,22px)}#fin .send{font-size:clamp(18px,8cqh,24px)}}
 </style></head><body>
 <form id="join"><h1>Brakeless</h1>
+<div id="came" hidden><div id="pic"><b></b><svg viewBox="8 4 244 122" aria-hidden="true"></svg></div><h2></h2><p></p></div>
 <label id="codeRow">Room code<input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" required></label>
 <label>Your name<input id="name" maxlength="12" autocomplete="off" required></label>
-<button id="go">Get on the bike</button><div id="err" role="alert"></div></form>
+<button id="go">Get on the bike</button><div id="err" role="alert"></div>
+<div id="pass" hidden><button type="button" id="share">Share</button><button type="button" id="copy">Copy link</button></div><button type="button" id="room" hidden>Game already open? Type its code</button></form>
 <div id="pad" hidden>
- <header><div id="msg" role="status">Connecting</div><div id="place"></div><div id="lap"></div><div id="talk" role="group" aria-label="Say something"></div><button id="mode" data-l="Controls" hidden></button><button id="start" hidden>Start</button><div id="pick" hidden><button id="where" data-l="Map"></button><button id="kind" data-l="Mode"></button><button id="bots" data-l="Bots"></button></div><button id="garage" hidden><svg id="mini" viewBox="8 4 244 122" aria-hidden="true"></svg><span>Garage: skins and builds</span></button></header>
+ <header><div id="msg" role="status">Connecting</div><div id="place"></div><div id="lap"></div><div id="talk" role="group" aria-label="Say something"></div><div id="dots" role="img"></div><button id="skip">Skip</button><button id="learn">Practice</button><button id="mode" data-l="Controls" hidden></button><button id="start" hidden>Start</button><div id="pick" hidden><button id="where" data-l="Map"></button><button class="send" hidden></button><button id="kind" data-l="Mode"></button><button id="bots" data-l="Bots"></button></div><button id="garage" hidden><svg id="mini" viewBox="8 4 244 122" aria-hidden="true"></svg><span>Garage: skins and builds</span></button></header>
+ <div id="lesson"><div id="art" aria-hidden="true"></div><div id="say" role="status"><b></b><span></span></div><svg id="tick" viewBox="0 0 100 100" fill="none" stroke="#1a2145" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="#2fd0c0" stroke-width="7"/><path d="M29 52l15 15 27-31" stroke-width="20"/><path d="M29 52l15 15 27-31" stroke="#fff" stroke-width="10"/></svg></div>
  <div id="steer"><span>Drag to steer</span><div id="base" hidden></div><div id="knob" hidden></div></div>
  <div id="ride"><div id="fill"></div><svg id="bars" viewBox="0 0 200 92" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M100 24V84" stroke="#1a2145" stroke-width="17"/><path d="M24 74Q8 72 12 46Q16 24 44 24H156Q184 24 188 46Q192 72 176 74" stroke="#1a2145" stroke-width="20"/><path d="M24 74Q8 72 12 46Q16 24 44 24M156 24Q184 24 188 46Q192 72 176 74" stroke="#fff" stroke-width="10"/><circle cx="100" cy="24" r="6" fill="#ffc928"/></svg><div id="how"></div></div>
- <div id="fin"><b></b><span></span><p></p></div>
+ <div id="fin"><b></b><div><span></span><p></p><button class="send" hidden></button></div></div>
  <button id="item" class="none" aria-disabled="true"><i></i><span>No item</span></button>
  <button id="sprint"><i></i><span>Sprint</span></button>
  <div id="news" role="status" hidden></div>
@@ -134,10 +169,10 @@ let ws, me = { x: 0, y: 0, s: false, b: false }, race = false, kind = '', bots =
 
 function connect() {
   ws = new Line(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/?` + new URLSearchParams({ room: $('code').value, id, name: $('name').value }))
-  ws.onopen = () => last = ''
+  ws.onopen = () => { last = ''; bring() }
   ws.onmessage = e => state(JSON.parse(e.data))
   ws.onclose = e => {
-    if (e.code === 4001) return $('msg').textContent = 'Playing in another tab'
+    end(); if (e.code === 4001) return $('msg').textContent = 'Playing in another tab'
     const why = e.code === 4003 ? 'Room is full (8 riders)' : e.code === 4004 ? 'Room not found. Scan the code again.' : e.code === 4010 ? 'Could not connect. Try the same Wi-Fi as the game.' : ''
     if (why && !joined) { $('pad').hidden = true; $('join').hidden = false; $('codeRow').hidden = false; return $('err').textContent = why }
     $('msg').textContent = why || 'Lost connection. Reconnecting'; $('msg').hidden = false; if ($('pad').dataset.at === 'ride') $('pad').dataset.at = ''
@@ -148,8 +183,10 @@ const cap = s => s[0].toUpperCase() + s.slice(1)
 function state(m) {
   if (m.buzz) return navigator.vibrate?.(m.buzz)
   if (m.cool) return $('sprint').firstChild.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], m.cool)
-  if (m.garage) { cat = m.garage; if (m.news) earned(m.news); return }
+  if (m.garage) { cat = m.garage; if (m.news) earned(m.news); if (learn) practicing(); return }
   if (m.item !== undefined) { item(m.item, m.it); return }
+  if (m.ghost !== undefined) { own = ghostLink.unpack(m.ghost); return mine() }
+  if (m.got) return den.drop(m.got)
   joined = true; const set = !!m.start && !!m.mode; $('pick').hidden = !set; if (set) { kind = m.mode; bots = m.level; $('kind').textContent = cap(kind); $('bots').textContent = cap(bots); $('bots').hidden = kind === 'cruise'; $('where').textContent = m.map || ''; $('where').hidden = !m.map; if (m.card && m.card !== card && /^\w+$/.test(m.card)) $('where').style.setProperty('--pic', `url(./card-${card = m.card}.jpg)`) }
   ending = !!m.end; if (!ending || Date.now() - sure > 2500) $('start').textContent = ending ? 'End ride' : m.act || (m.again ? 'Race again' : 'Start'); race = !!m.race; lobby = !!m.start; loose = lobby || !!m.count; note = m.msg; showMode(); at(m); look = m.look || null; const fresh = Object.keys(cat?.won || {}).filter(k => cat.won[k]); $('garage').lastChild.textContent = fresh.length > 1 ? `${fresh.length} new things in your Garage` : fresh.length ? 'New in your Garage: ' + called(fresh[0]) : 'Garage: skins and builds'; $('garage').hidden = !(race && lobby && cat && look); if ($('garage').hidden) $('shop').hidden = true; else shop.set(cat, look)
   $('pad').classList.toggle('race', race)
@@ -161,11 +198,12 @@ function state(m) {
 }
 // which page this is: the lobby, the ride or the finish
 function at(m) {
-  $('pad').dataset.at = !race ? '' : lobby ? 'lobby' : m.did ? 'done' : m.ride ? 'ride' : ''
+  if (!race || !lobby) end(); due = race && lobby && !learned
+  $('pad').dataset.at = !race ? '' : lobby ? learn ? 'learn' : 'lobby' : m.did ? 'done' : m.ride ? 'ride' : ''
   const part = (el, t) => { const [, n, s] = /^(\d+)(.*)/.exec(t); el[0].textContent = n; if (el[1]) el[1].textContent = s }
   $('msg').hidden = !!m.ride?.place; $('lap').textContent = m.ride?.lap || ''
   if (!m.ride?.place) $('place').replaceChildren(); else { if (!$('place').firstChild) $('place').append(el('b'), el('b'), el('i')); part($('place').children, m.ride.place); $('place').lastChild.textContent = 'of ' + m.ride.of }
-  if (m.did) { const [b, s, p] = $('fin').children; p.textContent = m.did.more || ''; part([b], m.did.place); b.style.setProperty('--m', ['#ffc928', '#b9c4da', '#f0a169'][parseInt(m.did.place) - 1] || '#6a7196'); s.textContent = m.did.time }
+  if (m.did) { const b = $('fin').firstChild, [s, p] = $('fin').lastChild.children; p.textContent = [m.beat, m.did.more].filter(Boolean).join('\n'); back = !!m.beat; mine(); part([b], m.did.place); b.style.setProperty('--m', ['#ffc928', '#b9c4da', '#f0a169'][parseInt(m.did.place) - 1] || '#6a7196'); s.textContent = m.did.time }
 }
 // ---------- garage: the game screen sends what there is to pick, taps go back one at a time
 const garageUI = (() => { // The Garage: skins and parts for one bike. Phones and computers show the same one, so there is one place to change it.
@@ -222,6 +260,95 @@ for (const b of $('tabs').children) b.onclick = () => { tab = b.value; $('list')
 return { set(c, l) { cat = c; look = l; box.hidden ? sketch() : garage() }, open() { box.hidden = false; garage(); $('done').focus({ preventScroll: true }) } }
 }
 ; return garageUI })()
+const ghostLink = (() => { // A best lap as text: <map>.<letters and digits>. No server keeps anything, the whole lap is inside the link a friend gets.
+// Also pasted into the phone page, so: one export, no imports, and nothing touches the page before it is called.
+const ghostLink = (() => {
+const SITE = 'https://vibennnnn.github.io/brakeless/', HZ = 8, MAX = 1850, LONG = 1200 // HZ as in race.html. The most letters in a link, the most seconds in a ride
+// what a map is called, and the box nobody can leave on it: x, height and z in meters, from and to
+const CITY = [-3600, 2100, -30, 60, -1900, 6600], MAPS = { loop: ['Downtown', -800, 450, -40, 50, -900, 470], lake: ['Lakefront', -330, 375, -40, 60, -315, 410], climb: ['Mountain', -370, 310, -40, 190, -305, 295], city: ['Open city', ...CITY], shore: ['Lake Shore', ...CITY], west: ['Pilsen', ...CITY] }
+// what a bike can wear, and how many bits say which. The order must never change, old links count on it: new things go at the end
+const LOOK = [['paint', 6, 'pink teal mustard blue orange purple green white flag taxi carbon chrome gold oil lava night ghost holo'], ['lid', 5, 'helmet cap beanie cone dog crown pigeon bean rat trophy umbrella'], ['extra', 4, 'none pinks lights glow flag pup wings'], ['tone', 3, 'a b c d e'], ['gear', 2, 'light mid tall'], ['front', 2, 'spoke five deep'], ['rear', 2, 'spoke deep disc'], ['bars', 2, 'riser drop aero'], ['tire', 2, 'slick all grip']].map(([k, bits, all]) => [k, bits, all.split(' ')])
+const COLORS = 'ff5c93 2fd0c0 ffc928 6aa5ff ff8a3c b48aff 9ade3c ffffff a9def5 ffd84d 98a0ba cdd8e2 ffd166 d0a6ff ff7a4d a49bff d5eaff dcc8ff'.split(' ') // of the paints, for a phone that has not heard from a race yet
+
+// Yes or no, one after the other, in as few letters as the odds allow (rANS). Both ends learn the odds from what came before, so nobody has to send them.
+// With a text it reads, without one it writes, so one function can walk through a lap both ways. It has to end where it began: a cut or changed link does not come out even.
+const ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', ONE = 4096, LOW = ONE * 256
+function coder(text) {
+  const odds = {}, log = [], next = () => { const v = ABC.indexOf(text[at++]); if (v < 0) throw Error('cut off'); return v }; let x = 0, at = 0
+  if (text) { for (let i = 0; i < 5; i++) x = x * 62 + next(); if (x < LOW || x >= LOW * 62) throw Error('broken') }
+  const bit = (b, k) => {
+    const o = k ? odds[k] ??= [1, 1] : [1, 1], no = Math.max(1, Math.min(ONE - 1, Math.round(ONE * o[0] / (o[0] + o[1]))))
+    if (text) { const s = x % ONE; b = s < no ? 0 : 1; x = (b ? ONE - no : no) * Math.floor(x / ONE) + s - b * no; while (x < LOW) x = x * 62 + next() } else log.push(b ? ONE - no : no, b * no)
+    if (++o[b] + o[1 - b] > 60) { o[0] /= 2; o[1] /= 2 } return b }
+  const raw = (v, n) => { let o = 0; while (n--) o = o * 2 + bit(v / 2 ** n & 1); return o } // n plain bits
+  // small numbers are likely, so: is it zero, which side, how many digits, then the digits, of which only the first two are worth guessing
+  const num = (v, k) => { if (!bit(v ? 1 : 0, k)) return 0; const less = bit(v < 0 ? 1 : 0, k + '-'), a = Math.abs(v); let n = 0, m = 1; while (n < 15 && bit(a >> n + 1 ? 1 : 0, k + n)) n++; for (let i = n; i--;) m = m * 2 + bit(a >> i & 1, i > n - 3 && k + [n, i, i < n - 1 && m & 1]); return less ? -m : m }
+  const end = () => { if (text) { if (at !== text.length || x !== LOW) throw Error('broken'); return } let s = ''; x = LOW; const out = () => { s = ABC[x % 62] + s; x = Math.floor(x / 62) }; while (log.length) { const c = log.pop(), f = log.pop(); while (x >= f * 62 * 256) out(); x = Math.floor(x / f) * ONE + x % f + c } for (let i = 0; i < 5; i++) out(); return s }
+  return { bit, raw, num, end }
+}
+
+// A lap is a smooth curve through a few moments: K when, V where. Moments sit every few seconds, and halfway again wherever the curve would be too far off the real ride.
+function curve(K, V, n) {
+  const o = Array(n), e = K.length - 1, S = V.map((v, i) => { const h = Math.max(0, i - 1), j = Math.min(e, i + 1), a = K[i] - K[h], b = K[j] - K[i], p = a && (v - V[h]) / a, q = b && (V[j] - v) / b; return a && b ? (p * b + q * a) / (a + b) : p + q })
+  for (let i = 0; i < e; i++) { const H = K[i + 1] - K[i]; for (let j = K[i]; j <= K[i + 1]; j++) { const s = (j - K[i]) / H, u = 1 - s; o[j] = u * u * (1 + 2 * s) * V[i] + s * s * (1 + 2 * u) * V[i + 1] + H * s * u * (u * S[i] - s * S[i + 1]) } } return o
+}
+function moments(rows, n, big, q, off) { // rows: the real ride. q: positions are rounded to this many meters
+  let K = []; for (let i = 0; i < n - 1; i += big) K.push(i); K.push(n - 1)
+  for (;;) { const V = rows.map(r => K.map(k => Math.round(r[k] / q))), C = V.map(v => curve(K, v.map(x => x * q), n)), more = [0]
+    for (let i = 1; i < K.length; i++) { const a = K[i - 1], b = K[i]; let far = 0; for (let j = a; j <= b; j++) far = Math.max(far, rows.reduce((s, r, k) => s + (C[k][j] - r[j]) ** 2, 0)); if (b - a > 1 && far > off * off) more.push(a + (b - a >> 1)); more.push(b) }
+    if (more.length === K.length) return [K, V]; K = more }
+}
+const size = h => h > 11 ? 4 : h > 5 ? 3 : h > 2 ? 2 : h > 1 ? 1 : 0
+function halves(c, K, n, big, k) { const has = new Set(K), o = [0], go = (a, b) => { const m = a + (b - a >> 1); if (b - a > 1 && c.bit(has.has(m) ? 1 : 0, k + size(b - a - 1))) { go(a, m); go(m, b) } else o.push(b) }; for (let a = 0; a < n - 1; a += big) go(a, Math.min(n - 1, a + big)); return o }
+// Where next? As far and as much around the corner as last time. Only how wrong that is gets written down: first to the side, then along, because an arc does not get as far as a line.
+function ground(c, K, V) {
+  const P = [[c.raw(V && V[0][0] + 8192, 14) - 8192, c.raw(V && V[1][0] + 16384, 15) - 16384]]; let v = [0, 0]
+  for (let i = 1; i < K.length; i++) {
+    const h = K[i] - K[i - 1], H = size(h), was = P[i - 1], sp = Math.sqrt(v[0] * v[0] + v[1] * v[1]), a = Math.abs(v[1]) > Math.abs(v[0]) ? 1 : 0, d = [0, 0], w = V ? [V[0][i] - was[0], V[1][i] - was[1]] : d, side = Math.round(v[1 - a] * h)
+    const s = c.num(w[1 - a] - side, 's' + H), on = Math.round(v[a] * h - Math.sign(v[a]) * .6 * s * s / Math.max(sp * h, Math.abs(s), 1)); d[1 - a] = side + s; d[a] = on + c.num(w[a] - on, 'f' + H); P.push([was[0] + d[0], was[1] + d[1]])
+    const l = Math.sqrt(d[0] * d[0] + d[1] * d[1]); if (!sp || l < .5) { v = [d[0] / h, d[1] / h]; continue }
+    const x = d[0] / l, z = d[1] / l, turn = (v[0] * z - v[1] * x) / sp, t = v[0] * x + v[1] * z > 0 ? turn * .4 : 0, go = Math.max(0, sp + (l / h * (1 + Math.min(1, turn * turn) / 6) - sp) * 1.2) / Math.sqrt(1 + t * t); v = [(x - z * t) * go, (z + x * t) * go]
+  } return [0, 1].map(k => P.map(p => p[k]))
+}
+function height(c, K, V) { const Y = [c.raw(V && V[0] + 512, 10) - 512]; let v = 0; for (let i = 1; i < K.length; i++) { const h = K[i] - K[i - 1], up = Y[i - 1] + Math.round(v * h); Y.push(up + c.num(V && V[i] - up, 'y' + size(h))); v = (Y[i] - Y[i - 1]) / h } return Y }
+
+const tidy = n => String(n).replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu, '').trim().slice(0, 12) || 'Rider' // no letters that cannot be seen or turn the line around
+// one way through a lap, writing l or reading it: version, mode, time, name, bike, then the ride itself
+function walk(c, l) {
+  if (c.raw(1, 3) !== 1) throw Error('newer'); const mo = !!c.raw(l?.mo, 1), t = c.raw(l && Math.round(l.t * 100), 17) / 100, was = l ? tidy(l.n) : '', look = {}; if (!(t >= 5 && t <= LONG)) throw Error('time')
+  let n = ''; for (let i = 0, e = c.raw(was.length, 4); i < e; i++) { const u = was.charCodeAt(i); n += String.fromCharCode(c.raw(u, c.raw(u > 127, 1) ? 16 : 7)) }
+  for (const [k, bits, all] of LOOK) look[k] = all[c.raw(Math.max(0, all.indexOf(l?.look?.[k])), bits)] || all[0]
+  const wide = 1.5 ** c.raw(l?.loose, 2), N = Math.floor(t * HZ) + 1, row = k => Array.from({ length: N }, (_, i) => l.tape[Math.min(i, l.tape.length / 4 - 1) * 4 + k] / 10), q = .5 * wide, up = .4 * wide // the number of samples follows from the time, so a small link cannot turn into a huge lap
+  const [K0, V] = l ? moments([row(0), row(2)], N, 16, q, .47 * wide) : [], K = halves(c, K0, N, 16, 't'), [X, Z] = ground(c, K, V).map(v => curve(K, v.map(x => x * q), N)), [L0, H] = l ? moments([row(1)], N, 32, up, .3 * wide) : [], L = halves(c, L0, N, 32, 'v'), Y = curve(L, height(c, L, H && H[0]).map(x => x * up), N)
+  return { mo, n: tidy(n), t, look, X, Y, Z, text: c.end() }
+}
+function pack(map, l) { // l: { n, t, tape, look, mo }. A very long ride is drawn a bit rougher until it fits
+  try { if (Math.abs(l.tape.length / 4 - l.t * HZ) < 3) for (let loose = 0; loose < 4; loose++) { const s = map + '.' + walk(coder(), { ...l, loose }).text; if (unpack(s)) return s } } catch {} return ''
+}
+// Anybody can write anything into a link. Whatever is not a lap that fits its map comes out as null.
+function unpack(text) {
+  try {
+    if (typeof text !== 'string' || text.length > MAX) return null; const [, map, data] = /^([a-z]+)\.([0-9A-Za-z]+)$/.exec(text) || []; if (!data || !Object.hasOwn(MAPS, map)) return null
+    const { X, Y, Z, ...l } = walk(coder(data)), [, x0, x1, y0, y1, z0, z1] = MAPS[map], tape = Array(X.length * 4); let a = 0
+    for (let i = X.length; i--;) { if (!(X[i] > x0 && X[i] < x1 && Y[i] > y0 && Y[i] < y1 && Z[i] > z0 && Z[i] < z1)) return null; const b = Math.max(0, i - 1), e = Math.min(X.length - 1, i + 1), x = X[e] - X[b], z = Z[e] - Z[b]; if (x * x + z * z > .1) a = Math.atan2(x, z); [X[i] * 10, Y[i] * 10, Z[i] * 10, a * 100].forEach((v, k) => tape[i * 4 + k] = Math.round(v)) } // it looks where it goes; standing still, where it goes next
+    return { ...l, map, tape, text }
+  } catch { return null }
+}
+
+// ---------- what both pages do with it
+const say = t => `${t / 60 | 0}:${(t % 60).toFixed(2).padStart(5, '0')}`
+const url = text => (self.Line ? new URL('.', location.href).href : SITE) + (text ? '#g=' + text : '') // the copy on the web hands out its own address. From somebody's own computer it has to be the public one, friends cannot get in there
+async function copy(url) {
+  try { await navigator.clipboard.writeText(url); return true } catch {} // a plain http page has no clipboard: select the link in a field and copy it the old way
+  const f = Object.assign(document.createElement('textarea'), { value: url, readOnly: true }); f.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;font-size:16px;-webkit-user-select:text;user-select:text'; document.body.append(f); f.select(); f.setSelectionRange(0, url.length); let ok = false; try { ok = document.execCommand('copy') } catch {} f.remove(); if (!ok) prompt('Copy this link', url); return ok
+}
+async function share(text, url) { if (navigator.share) try { await navigator.share({ text, url }); return '' } catch (e) { if (e.name === 'AbortError') return '' } return await copy(url) ? 'Link copied' : '' } // what to say afterwards
+// ghosts kept in this browser, one per map, as the text they came in. In memory too, for a browser that is full or keeps nothing
+const shelf = key => { const kept = {}, drop = map => { delete kept[map]; try { delete localStorage[key + map] } catch {} }
+  return { drop, get(map) { let s = kept[map]; try { s = localStorage[key + map] || s } catch {} return unpack(s) }, put(g) { drop(g.map); kept[g.map] = g.text; try { localStorage[key + g.map] = g.text } catch {} } } }
+return { pack, unpack, say, url, copy, share, shelf, maps: Object.fromEntries(Object.entries(MAPS).map(([k, m]) => [k, m[0]])), color: k => '#' + COLORS[LOOK[0][2].indexOf(k)], LOOK, MAPS }
+})()
+; return ghostLink })()
 let cat = null, look = null, told = [], hush = 0
 const called = k => { const [part, pick] = k.split(':'), it = cat[part][pick]; return it.name || it }
 function earned(k) { // several at once share the note
@@ -231,6 +358,25 @@ const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createEl
 const shop = garageUI($('shop'), (part, pick) => tell({ ...me, part, pick }), ICON, $('mini')); $('garage').onclick = shop.open
 $('talk').append(...[['bell', 'Ring your bell'], ['haha', 'Laugh'], ['cool', 'Look cool'], ['grr', 'Angry']].map(([k, t]) => el('button', { innerHTML: ICON[k], ariaLabel: t, onpointerdown: () => tell({ ...me, part: 'say', pick: k }) })))
 
+// ---------- ghosts as links: your own best lap to send, and one a friend sent. That one stays on this phone until it joins a race, which gets it then
+const den = ghostLink.shelf('bl-ghost:'), bring = () => { for (const k in ghostLink.maps) { const g = den.get(k); if (g) tell({ ...me, ghost: g.text }) } }
+let own = null, back = false
+const pass = async (b, to) => { const s = await to, was = [...b.childNodes]; if (!s) return; b.disabled = true; b.textContent = s; setTimeout(() => { b.replaceChildren(...was); b.disabled = false }, 2000) }
+const send = (b, whose, g) => pass(b, ghostLink.share(`Race ${whose} ghost: ${ghostLink.say(g.t)} on ${ghostLink.maps[g.map]}`, ghostLink.url(g.text)))
+function mine() { for (const b of document.querySelectorAll('.send')) { b.hidden = !own; b.onclick = () => send(b, 'my', own); if (own && !b.disabled) b.replaceChildren(back && b.closest('#fin') ? 'Send yours back' : 'Send my ghost', el('small', { textContent: ghostLink.say(own.t) })) } }
+function visit() { // a page without a room: the game's plain link opened on a phone, or a friend's ghost (#g=)
+  const sent = location.hash.startsWith('#g='), g = sent ? ghostLink.unpack(location.hash.slice(3)) : null, url = ghostLink.url(g?.text), [pic, who, say] = $('came').children, [b, bike] = pic.children
+  if (g) { den.put(g); shop.set({ paint: { [g.look.paint]: { c: ghostLink.color(g.look.paint) } } }, g.look); bike.innerHTML = $('mini').innerHTML; b.textContent = ghostLink.maps[g.map]; pic.style.backgroundImage = `url(./card-${g.map}.jpg)`; who.append(`${g.n}'s ghost`, el('small', { textContent: ghostLink.say(g.t) })) }
+  say.textContent = g ? 'Open this link on a computer to race it. Your phone is the controller.' : (sent ? 'That ghost link is broken or cut off.\n' : '') + 'Brakeless runs on a computer. Open this page there first, then scan the code or type it here.'
+  $('came').hidden = $('pass').hidden = false; $('join').className = g ? 'alone ghost' : 'alone'; pic.hidden = who.hidden = $('room').hidden = !g
+  $('share').onclick = () => g ? send($('share'), g.n + "'s", g) : pass($('share'), ghostLink.share('Brakeless, a bike race. Open it on a computer, your phone is the controller.', url)); $('copy').onclick = () => pass($('copy'), ghostLink.copy(url).then(ok => ok && 'Link copied'))
+  $('room').onclick = () => { $('join').className = 'alone'; pic.hidden = who.hidden = $('room').hidden = $('pass').hidden = true; say.textContent = `${g.n}'s ghost comes along.`; $('code').focus() }
+  if (self.Line) history.replaceState(null, '', url) // now the phone's own share button hands out the link for computers too
+}
+if (!$('code').value) visit()
+onhashchange = () => { if (!$('join').hidden) location.reload() }
+addEventListener('storage', e => { if (e.key?.startsWith('bl-ghost:') && e.newValue) bring() }) // the link opened in another tab, and this one is already in a race
+
 // ---------- motion: shake to pedal, stop to skid, tilt to steer (lazy mode only uses the tilt)
 const STROKE = 3, STOP = 500, SOFT = 2.5, HARD = 15, FULL_TILT = .6   // weakest shake that counts (m/s2), ms until a skid, average shake strength for the slowest and the top speed, radians for full lock
 const askMotion = self.DeviceMotionEvent?.requestPermission, apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent), sign = apple ? -1 : 1
@@ -238,7 +384,7 @@ let typed = false, lobby = false, loose = false, motion = false, wants = store.g
 let up = null, neutral = null, peak = [0, 0, 0], strokes = [], effort = 0, tilt = 0, seen = 0
 $('join').oninput = () => { typed = true; if (apple && askMotion) $('go').textContent = 'Next' }
 async function startMotion() {
-  try { if (askMotion && await askMotion.call(DeviceMotionEvent) !== 'granted') return } catch { return }
+  try { if (askMotion && await askMotion.call(DeviceMotionEvent) !== 'granted') return } catch { return } finally { asked = performance.now() + 800 }
   addEventListener('devicemotion', onMotion)
   stayAwake()
 }
@@ -273,12 +419,14 @@ function power(now) {
 // ---------- a sideways ride stays sideways: when the phone flips the page upright, the controls turn back under your thumbs
 // (iPhones do not let a web page lock the screen). Runs every frame, because page size and angle change at different moments. With the phone's own rotation lock on, gravity tells which way it is held.
 const pageAngle = () => ((screen.orientation?.angle ?? self.orientation ?? 0) + 360) % 360
-let side = null, turned = 0, card = ''
+let side = null, turned = 0, card = '', same = 0
 function hold() {
-  const wide = innerWidth > innerHeight, now = race && !lobby, a = pageAngle()
-  if (loose || side === null) side = neutral ? (Math.round(Math.atan2(neutral[0] * sign, neutral[1] * sign) / Math.PI * 2) * 90 + 360) % 360 : wide && a % 180 ? a : null
+  const wide = innerWidth > innerHeight, now = race && (!lobby || !!learn), a = pageAngle(), t = performance.now()
+  const to = neutral ? (Math.round(Math.atan2(neutral[0] * sign, neutral[1] * sign) / Math.PI * 2) * 90 + 360) % 360 : wide && a % 180 ? a : null
+  if (to === side || to === a || to === null) same = t // practicing: when the phone is turned over, first give it the chance to turn the page by itself
+  if (side === null || (learn ? t - same > 600 || same === t : loose)) side = to
   turned = !now || side === null ? 0 : wide === !!(a % 180) ? (side - a + 360) % 360 : turned
-  $('pad').classList.toggle('turned', turned % 180 !== 0); $('pad').classList.toggle('ccw', turned === 270); $('pad').classList.toggle('over', turned === 180)
+  $('pad').classList.toggle('turned', turned % 180 !== 0); $('pad').classList.toggle('ccw', turned === 270); $('pad').classList.toggle('over', turned === 180); $('pad').classList.toggle('wide', !!learn && wide === !(turned % 180))
 }
 // Without sensor data (permission refused, or the plain Wi-Fi link) lazy mode falls back to the drag pad.
 const byMotion = () => race && motion && wants, byTilt = () => race && motion && !wants
@@ -289,7 +437,7 @@ function showMode() {
   if (shown !== now) { shown = now; me = { x: 0, y: 0, s: false, b: false }; for (const c of ['motion', 'tilt']) $('pad').classList.toggle(c, c === now) }
 }
 $('mode').onclick = () => { wants = !wants; store.set('bl-thumbs', wants ? '0' : '1'); showMode() }
-$('pad').addEventListener('pointerdown', e => { if (byMotion() && !e.target.closest('header button')) { me.b = true; flush() } })
+$('pad').addEventListener('pointerdown', e => { if (byMotion() && !e.target.closest('header button,#fin button')) { me.b = true; flush() } })
 for (const t of ['pointerup', 'pointercancel']) $('pad').addEventListener(t, () => { if (byMotion()) { me.b = false; flush() } })
 
 $('join').onsubmit = e => {
@@ -307,7 +455,7 @@ $('start').onclick = () => {
   tell({ ...me, go: true, end: ending })
 }
 const next = (l, v) => l[(l.indexOf(v) + 1) % l.length]
-$('kind').onclick = () => tell({ ...me, mode: next(['cruise', 'race', 'knockout', 'cup'], kind) })
+$('kind').onclick = () => tell({ ...me, mode: next(['cruise', 'race', 'knockout', ...['city', 'shore', 'west'].includes(card) ? ['alleycat'] : [], 'cup'], kind) })
 $('bots').onclick = () => tell({ ...me, level: next(['easy', 'medium', 'hard'], bots) })
 
 $('where').onclick = () => { $('where').textContent = 'Loading'; tell({ ...me, map: 'next' }) }
@@ -332,15 +480,87 @@ $('item').onpointerup = $('item').onpointercancel = $('item').onpointerleave = (
 document.addEventListener('contextmenu', e => e.preventDefault())
 // No zooming: Safari ignores user-scalable=no, and two thumbs on the controls look like a pinch to it.
 for (const t of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false })
-for (const t of ['touchstart', 'touchmove', 'touchend']) document.addEventListener(t, e => { if (e.cancelable && (e.touches.length > 1 || $('pad').contains(e.target) && !e.target.closest('header button'))) e.preventDefault() }, { passive: false })
+for (const t of ['touchstart', 'touchmove', 'touchend']) document.addEventListener(t, e => { if (e.cancelable && (e.touches.length > 1 || $('pad').contains(e.target) && !e.target.closest('header button,#fin button'))) e.preventDefault() }, { passive: false })
 function flush() {
   if (byMotion()) {
     const p = power(performance.now())
     me = { x: +tilt.toFixed(2), y: 0, s: false, b: me.b, p, mo: true }
-    $('fill').style.transform = `scaleY(${p / 1.1})`; $('bars').style.transform = `rotate(${tilt * 40}deg)`; $('how').textContent = p ? `Speed ${Math.round(p / 1.1 * 20) * 5}%` : lobby ? 'Give it a shake. Harder is faster' : 'Skidding'
+    $('fill').style.transform = `scaleY(${p / 1.1})`; $('bars').style.transform = `rotate(${tilt * 40}deg)`; $('how').textContent = p ? `Speed ${Math.round(p / 1.1 * 20) * 5}%` : lobby && !slip ? 'Give it a shake. Harder is faster' : 'Skidding'
   }
   if (byTilt()) { me.x = +tilt.toFixed(2); $('fill').style.transform = 'scaleY(0)'; $('bars').style.transform = `rotate(${tilt * 40}deg)`; $('how').textContent = 'Tilt the phone, the bars follow' }
   const s = JSON.stringify(me); if (s !== last && ws?.readyState === 1) { ws.send(s); last = s }
 }
-(function loop() { hold(); flush(); requestAnimationFrame(loop) })()
+// ---------- practice: a card says what to do, the real controls below it do it, and your bike on the big screen moves along
+const STEPS = { // for each way to steer: what to learn, the words for it, and help for whoever needs longer
+  motion: [['pedal', 'Shake to pedal', 'Hold the phone sideways in both hands.', 'Harder, up and down'], ['tilt', 'Tilt to steer', 'Left, then right, like handlebars.', 'Lower one end, then the other'],
+    ['skid', ['Shake to get going', 'Tilt and stop shaking', 'Shake again for a boost'], 'A skid needs some speed.', 'Tilt first, then stop shaking'], ['item', 'Tap anywhere to use your item', 'Ride through a box to get one.', 'One tap on the screen']],
+  tilt: [['tilt', 'Tilt to steer', 'Hold it sideways. The bike pedals itself.', 'Lower one end, then the other'],
+    ['skid', ['Let go, then tilt first', 'Tilt and hold Skid', 'Let go for a boost'], 'A skid needs some speed.', 'Stay tilted while you hold Skid'], ['item', 'Tap your item to use it', 'Ride through a box to get one.', 'Tap the big white card']],
+  '': [['tilt', 'Drag left or right to steer', 'The bike pedals itself.', 'Put a thumb on the pad and slide it'],
+    ['skid', ['Let go, then steer first', 'Drag to a side and hold Skid', 'Let go of Skid for a boost'], 'A skid needs some speed.', 'One thumb steers, the other holds Skid'], ['item', 'Tap your item to use it', 'Ride through a box to get one.', 'Tap the big white card']]
+}
+const GOT = { pedal: ['Good legs', 'Your bike on the big screen moves with you.'], tilt: ['Smooth', 'Your bike leans with you.'], skid: ['Boost', 'Do that in every corner.'], item: ['Ready to ride', 'That is all there is to it.'] }
+const edge = (d, c, w = 6) => `<path d="${d}" stroke-width="${w + 9}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/>`, road = `<path d="M22-22a11 11 0 0 1 4-21 16 16 0 0 1 30-2 12 12 0 0 1 4 23zM176-36a9 9 0 0 1 3-17 13 13 0 0 1 24-2 10 10 0 0 1 3 19z" fill="#d9f4ff" stroke="none"/><path d="M-330 104${Array.from({ length: 30 }, (_, k) => `V${92 - k * 37 % 5 * 13}h${k % 3 * 5 + 14}V104h4`).join('')}z" fill="#7fc9ee" stroke="none"/><path d="M-330 104h900v400h-900z" fill="#8a93b8"/>`
+const thumb = (d, k) => `<g class="${k}">${edge(d, '#ffc928', 14)}</g>`, wheel = '<path d="M120 68v20M100 87q-9-1-7-12 2-7 11-7h32q9 0 11 7 2 11-7 12" stroke="#fff" stroke-width="5.5"/>'
+// two hands on a phone, over the road
+const hands = (k, screen, l, r) => road + `<path d="M116 116h8l3 12h-14zM110 138h20l8 30h-36z" fill="#fff" stroke="none"/><g class="${k}">${edge('M26 190L62 96M214 190L178 96', 'var(--c)', 23)}<path d="M43 70a16 16 0 0 1 32 0v22a16 16 0 0 1-32 0zM165 70a16 16 0 0 1 32 0v22a16 16 0 0 1-32 0z" fill="#ffc928"/><path d="M44 75h13M44 89h13M183 75h13M183 89h13" stroke-width="3.6"/><rect x="58" y="42" width="124" height="70" rx="14" fill="#fff"/><rect x="80" y="52" width="80" height="50" rx="6" fill="var(--c)" stroke-width="4"/>${screen}${thumb(l || 'M66 60L80 76', l && 'go')}${thumb(r || 'M174 60L160 76', r && 'tap')}</g>`
+const ART = {
+  pedal: hands('shake', wheel) + edge('M20 40v52M20 40l-10 11M20 40l10 11M20 92l-10-11M20 92l10-11M220 40v52M220 40l-10 11M220 40l10 11M220 92l-10-11M220 92l10-11', '#ffc928'),
+  tilt: hands('sway', wheel) + edge('M54 30Q120-14 186 30M54 30l1-17M54 30l17-4M186 30l-1-17M186 30l-17-4', '#ffc928'),
+  drag: hands('', '<path d="M94 68l-8 9 8 9M146 68l8 9-8 9" stroke="#fff" stroke-width="5"/>', 'M70 62L116 78'),
+  skid: road + `<path class="mark" d="M-330 128h458" stroke-width="9"/><g class="zoom">${edge('M66 44H-40M52 74H-80M62 104H-30', '#fff', 5)}</g>${edge('M128 78L186 -8M128 78L236 84L186 -8', 'var(--c)', 11)}<circle cx="236" cy="84" r="15" fill="#fff"/><g id="wheel"><circle cx="128" cy="78" r="46" fill="#dff4ff" stroke-width="15"/><circle cx="128" cy="78" r="35.5" stroke="#fff" stroke-width="6"/><path d="M128 47v62M97 78h62M106 56l44 44M150 56l-44 44" stroke-width="2.6"/><path d="M128 42.500a35.500 35.500 0 0 1 25 10.500" stroke="var(--c)" stroke-width="6"/></g><circle cx="128" cy="78" r="8" fill="#ffc928"/><circle id="hot" class="hot" cx="128" cy="78" r="46" stroke-width="7" pathLength="1" transform="rotate(90 128 78)"/><g class="smoke" fill="#fff"><circle cx="78" cy="116" r="14"/><circle cx="78" cy="116" r="14"/><circle cx="78" cy="116" r="14"/></g>`,
+  item: hands('', `<rect x="96" y="56" width="42" height="42" rx="7" fill="#fff" stroke-width="3.6"/>${ICON.coffee.replace('<svg ', '<svg x="101" y="60" width="32" height="34" ')}<circle class="ring" cx="134" cy="80" r="14" stroke="#fff" stroke-width="4"/>`, 0, 'M172 60L136 79')
+}
+const still = matchMedia('(prefers-reduced-motion:reduce)')
+let learn = null, step = 0, due = false, asked = Infinity, tick = 0, slip = false, learned = store.get('bl-learned') === '1'
+const practicing = () => tell({ ...me, part: 'learn', pick: learn ? 'on' : '' }), say = (title, words, help) => { [title, words].forEach((t, k) => { const e = $('say').children[k]; if (e.textContent !== t) e.textContent = t }); $('say').classList.toggle('help', !!help) }
+const letGo = () => { $('steer').onpointerup({ pointerId: sid }); me.b = false; sprint(false)() } // nothing stays held down when the page changes under a thumb
+function begin() {
+  const list = STEPS[shown], [what] = list[step]; learn = { kind: shown, what, t: performance.now(), n: 0, l: 0, r: 0, far: 0, v: shown === 'motion' ? 0 : 1, charge: 0, drift: 0, a: 0, side }; letGo(); practicing()
+  Object.assign($('pad').dataset, { at: 'learn', do: what }); $('pad').classList.remove('l', 'r'); $('lesson').classList.remove('won', 'slip'); $('skip').textContent = 'Skip'; $('skip').classList.remove('next')
+  $('art').innerHTML = `<svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMax" fill="none" stroke="#1a2145" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">${ART[what === 'tilt' && !shown ? 'drag' : what]}</svg>`; item(what === 'item' && 'Coffee', 'coffee')
+  $('dots').ariaLabel = `Step ${step + 1} of ${list.length}`; $('dots').replaceChildren(...list.map((_, k) => { const s = el('s'); if (k < step) s.style.transform = 'none'; return el('i', {}, s) }))
+  if (!still.matches) $('lesson').animate([{ transform: 'translateX(60%) rotate(4deg)', opacity: 0 }, {}], { duration: 320, easing: 'cubic-bezier(.2,1.2,.4,1)' })
+}
+// finished or skipped counts as learned. Cut off by a start does not: the rest comes in the next lobby
+function end(done) {
+  due = false; if (!learn) return; learn = null; slip = false; if (done) { learned = true; store.set('bl-learned', '1'); step = 0 }
+  letGo(); practicing(); item(); loose ||= lobby; delete $('pad').dataset.do; $('pad').dataset.at = 'lobby'; $('pad').style.pointerEvents = 'none'; setTimeout(() => $('pad').style.pointerEvents = '', 600) // "tap anywhere" must not hit Start
+}
+const further = () => ++step < STEPS[shown].length ? begin() : end(true)
+$('learn').onclick = () => { step = 0; begin() }; $('skip').onclick = () => { if (performance.now() - learn?.t > 500) learn.slow ? further() : end(true) } // the second half of a double tap is not meant
+$('pad').addEventListener('pointerdown', e => { if (learn && e.target.closest(byMotion() ? '#pad' : '#item') && !e.target.closest('header button')) learn.tap = true })
+// how far you are, 0 to 1. The same rules as in the race
+const DO = {
+  pedal: (s, dt) => s.n += me.p ? dt / 2 : 0,
+  tilt(s, dt) {
+    if (s.side !== side) { s.side = side; s.l = s.r = 0 } // turning the phone over is not steering
+    if (me.x < -.5) s.l += dt; if (me.x > .5) s.r += dt; $('pad').classList.toggle('l', s.l >= .25); $('pad').classList.toggle('r', s.r >= .25); return (Math.min(.25, s.l) + Math.min(.25, s.r)) * 2
+  },
+  skid(s, dt) {
+    const mo = byMotion(), stop = mo ? !me.p : me.s, k = dt * 1.5 // the ride runs one and a half times as fast as the clock
+    if (!stop && s.charge > .7) return 1
+    slip = stop && s.v > .2; if (slip && !s.drift && Math.abs(me.x) > .25) s.drift = Math.sign(me.x)
+    if (!stop) { s.drift = s.charge = 0; s.v += ((mo ? me.p : 1) - s.v) * (1 - Math.exp(-k * 1.1)) } else if (slip) s.v *= Math.exp(-k * (s.drift ? .32 : .7))
+    if (s.drift) s.charge += k * (.6 + .5 * Math.max(0, me.x * s.drift)); const n = s.charge > .7 ? 2 : stop && (slip || s.drift) || s.v > .35 ? 1 : 0
+    s.title = STEPS[s.kind][step][1][n]; s.words = n && 'The longer you skid, the bigger the boost.'; s.clear = n !== 1; $('lesson').classList.toggle('slip', stop && (slip || !!s.drift)); $('hot').style.stroke = s.charge > 1.7 ? '#ff3f86' : s.charge > .7 ? '#ffb01f' : '#fff'; $('hot').style.strokeDasharray = Math.min(1, s.charge / 1.7) + ' 1'; return n * .35
+  },
+  item: s => +!!s.tap
+}
+function teach() {
+  const now = performance.now(), dt = Math.min(.1, (now - tick) / 1000); tick = now
+  if (!learn) { if (due && (motion || now > asked) && $('shop').hidden) begin(); return }
+  if (learn.kind !== shown) { step = 0; return begin() } // the sensors woke up late
+  const s = learn, [what, title, words, help] = STEPS[shown][step]
+  // the grip may change, but one wild tilt is no new grip. Sideways is how it should be, so that one is harder to leave
+  s.far = Math.abs(tilt) === 1 ? s.far + dt : 0; loose = what === 'pedal' || s.far > (side % 180 ? 1.5 : .4)
+  if (what === 'skid' && !still.matches) $('wheel').style.transform = `rotate(${s.a += dt * 540 * (s.won ? 2 : $('lesson').classList.contains('slip') ? 0 : Math.max(.12, s.v))}deg)`
+  if (what === 'tilt' && shown && !still.matches && (s.mine ||= Math.abs(tilt) > .2)) { const g = $('art').querySelector('.sway'); g.style.animation = 'none'; g.style.transform = `rotate(${tilt * 26}deg)` } // first it shows you, then it follows you
+  if (s.won) { if (now > s.won) further(); return }
+  const q = Math.min(1, DO[what](s, dt)); $('dots').children[step].firstChild.style.transform = `scaleX(${q})`
+  if (q === 1) { s.won = now + 1300; slip = false; $('lesson').classList.remove('slip'); $('lesson').classList.add('won'); say(...GOT[what]); navigator.vibrate?.(60); if (what === 'item') item(); if (!still.matches) $('tick').animate([{ transform: 'scale(.2) rotate(-40deg)' }, {}], { duration: 420, easing: 'cubic-bezier(.2,1.6,.4,1)' }); return }
+  if (!s.slow && now - s.t > 8000) { s.slow = true; $('skip').textContent = 'Next'; $('skip').classList.add('next') }
+  const h = s.slow && !s.clear; say(s.title || title, h ? help : s.words || words, h) // no help where the title says it all
+}
+(function loop() { hold(); flush(); teach(); requestAnimationFrame(loop) })()
 }</script></body></html>

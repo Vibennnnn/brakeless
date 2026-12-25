@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Brakeless race</title>
+<html lang="en"><head><meta name="robots" content="noindex"><meta property="og:title" content="Brakeless"><meta property="og:description" content="A 3D bike race. Open it on a computer, your phone is the controller."><meta property="og:image" content="https://vibennnnn.github.io/brakeless/card-loop.jpg"><meta name="twitter:card" content="summary_large_image"><meta charset="utf-8"><title>Brakeless race</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@500;700&display=swap');
@@ -26,10 +26,10 @@ aside{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) au
 #maps{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(6px,.75vw,14px)}
 #maps button{width:clamp(88px,min(12.6vw,24vh),420px);aspect-ratio:16/9.4;border-radius:12px;background:#1a2145 center/cover;color:#fff;font-size:clamp(14px,min(1.8vw,3.2vh),54px);display:grid;place-items:end start;padding:.3em .5em;border:4px solid #1a2145;-webkit-text-stroke:.2em #1a2145;paint-order:stroke fill;transition:transform .16s,box-shadow .16s;filter:saturate(.75) brightness(.82)}
 #maps button:hover{filter:none}#maps button[aria-pressed=true]{filter:none;border-color:#fff;transform:scale(1.05) rotate(-1.6deg);box-shadow:0 5px 0 #1a2145;z-index:1}
-#setup{display:grid;gap:clamp(5px,1vh,11px)}.seg{display:flex;gap:6px;align-items:center;max-width:max(680px,44vw)}.seg::before{content:attr(data-l);flex:0 0 3.1em;font-weight:700;font-size:clamp(13px,min(1.25vw,2.2vh),34px)}.seg button{flex:1;font-size:clamp(13px,min(1.5vw,2.7vh),44px);padding:.36em .3em .4em;border-radius:10px;background:#ffb3cd}.seg button:hover{background:#ffd3e1}.seg button[aria-pressed=true]{background:#1a2145;color:#fff}
+#setup{display:grid;gap:clamp(5px,1vh,11px)}.seg{display:flex;gap:6px;align-items:center;max-width:max(680px,44vw)}.seg::before{content:attr(data-l);flex:0 0 3.1em;font-weight:700;font-size:clamp(13px,min(1.25vw,2.2vh),34px)}.seg button{flex:1;font-size:clamp(13px,min(1.5vw,2.7vh),44px);padding:.36em .3em .4em;border-radius:10px;background:#ffb3cd}#modes button{flex:auto}.seg button:hover{background:#ffd3e1}.seg button[aria-pressed=true]{background:#1a2145;color:#fff}
 #about{font-weight:700;font-size:clamp(12px,1.15vw,30px);min-height:1.4em}
 #start{font-size:clamp(28px,4vw,72px);padding:.24em .75em .3em;border-radius:.3em;background:#ffc928;box-shadow:0 .13em 0 #1a2145;transform:skewX(-7deg);transition:transform .1s,box-shadow .1s}#start:hover{background:#ffd95e}#start:active{transform:skewX(-7deg) translateY(.09em);box-shadow:0 .04em 0 #1a2145}
-#more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-size:clamp(12px,.95vw,22px)}#more button{font:700 1em Rubik,system-ui,sans-serif;background:none;padding:0;text-decoration:underline}
+#more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:clamp(12px,.95vw,22px)}#more button{font:700 1em Rubik,system-ui,sans-serif;background:none;padding:0;text-decoration:underline}#pal{order:1}#heavy{background:#ffc928;padding:.15em .8em;transform:skewX(-7deg)}
 #load{position:fixed;inset:0;z-index:9;background:#ff5c93;display:grid;place-content:center;justify-items:center;gap:22px;font-weight:700;font-size:20px;transition:opacity .45s}#load.gone{opacity:0;pointer-events:none}#load svg{width:clamp(90px,16vh,170px);animation:roll 1.1s linear infinite}@keyframes roll{to{transform:rotate(1turn)}}
 #load{gap:clamp(12px,2.6vh,26px);text-align:center}#load .logo{font-size:clamp(34px,5vw,84px)}#trip{position:relative;width:min(78vw,86vh,900px);aspect-ratio:16/9;border-radius:22px;border:6px solid #fff;background:#1a2145 center/cover;box-shadow:0 0 0 5px #1a2145,0 14px 0 5px #1a2145;transform:rotate(-1.6deg);margin-bottom:8px}#trip b{position:absolute;left:.4em;bottom:.22em;font:400 clamp(38px,6.4vw,104px)/1 'Lilita One',Rubik,sans-serif;color:#fff;-webkit-text-stroke:.14em #1a2145;paint-order:stroke fill}#trip+svg{display:none}#trip svg{position:absolute;right:-5%;bottom:-12%}#trip:not([hidden])~svg{display:none}
 #tip{background:#1a2145;color:#fff;border-radius:10px;padding:8px 18px 9px;transform:skewX(-7deg);font-size:clamp(14px,1.3vw,20px)}#tip:empty{display:none}#wait,#tip{max-width:88vw}
@@ -51,11 +51,15 @@ kbd{font:700 .95em/1 Rubik,system-ui,sans-serif;display:inline-block;background:
 .meter{left:50%;bottom:3.4cqh;translate:-50%;width:max(150px,min(46cqw,56cqmin));display:grid;grid-template-columns:auto 1fr;gap:0 .5em;align-items:end;font-size:max(13px,2.4cqmin);transform:skewX(-8deg);font-weight:700}
 .meter b{font-size:2.5em;line-height:.8;min-width:2.1em;text-align:right;-webkit-text-stroke:.16em #1a2145;paint-order:stroke fill}.meter{grid-template-columns:auto auto 1fr}.meter span{margin-left:-.25em;-webkit-text-stroke:.24em #1a2145;paint-order:stroke fill}.meter i{display:block;height:1.35em;border-radius:.35em;background:#1a2145c4;border:.2em solid #1a2145;position:relative;overflow:hidden}
 .meter s{position:absolute;inset:0;background:linear-gradient(90deg,#2fd0c0,#8fe36a 45%,#ffc928 75%,#ff5c93);clip-path:inset(0 var(--off,100%) 0 0)}.meter[data-k=a] s{background:#fff}.meter[data-k=b] s{background:#ffb01f}.meter[data-k=c] s{background:#ff3f86}.meter i::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - .16em),#1a2145 calc(10% - .16em) 10%)}
-.big{inset:0;display:grid;place-items:center;padding-bottom:30cqh;text-align:center;font-size:max(30px,13cqmin);line-height:1;-webkit-text-stroke:.13em #1a2145;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #1a2145)}.big.num{font-size:max(60px,34cqmin);color:#ffc928}.big{align-content:center;row-gap:.12em}.big small{font:700 .3em/1.2 Rubik,system-ui,sans-serif;-webkit-text-stroke:.2em #1a2145}.big small:empty{display:none}
+.big{inset:0;display:grid;place-items:center;padding-bottom:30cqh;text-align:center;font-size:max(30px,13cqmin);line-height:1;-webkit-text-stroke:.13em #1a2145;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #1a2145)}.big.num{font-size:max(60px,34cqmin);color:#ffc928}.big.long{font-size:max(24px,9cqmin)}.big{align-content:center;row-gap:.12em}.big small{font:700 .3em/1.2 Rubik,system-ui,sans-serif;-webkit-text-stroke:.2em #1a2145}.big small:empty{display:none}
 .lamps{left:50%;top:11cqh;translate:-50%;display:flex;gap:max(6px,1.5cqmin);padding:max(7px,1.6cqmin);background:#1a2145;border-radius:99px;transition:translate .45s cubic-bezier(.6,-.3,.7,.6),visibility .45s;font-size:max(22px,8.4cqmin)}.lamps i{width:1em;height:1em;border-radius:50%;background:#39426f;box-shadow:inset 0 .1em .12em #0006}
 .lamps[data-n="1"] i:first-child,.lamps[data-n="2"] i:not(:last-child),.lamps[data-n="3"] i{background:#ff3f5a;box-shadow:0 0 .5em #ff3f5a}.lamps[data-n=go] i{background:#5cf08a;box-shadow:0 0 .6em #5cf08a}.lamps[data-n=off]{translate:-50% -32cqh;visibility:hidden}
 .many .lap{font-size:max(13px,4.4cqmin)}.many .card{width:max(52px,19cqmin)}.many .best{display:none}.many .card{right:auto;left:50%;translate:-50%;top:2cqh}.many .left .pos{right:auto;left:3.2cqw}
-#map{position:absolute;left:2vw;bottom:2.4vh;width:min(23vw,250px);pointer-events:none;filter:drop-shadow(0 4px 0 #1a214566)}.many #map{left:50%;top:50%;bottom:auto;translate:-50% -50%;width:min(12vw,150px)}
+.stops{list-style:none;margin:0;padding:0;right:2.6cqw;top:calc(3.4cqh + max(66px,17cqmin)*1.18 + 2.7em);display:grid;justify-items:end;gap:3px;font-size:max(13px,2.3cqmin);font-weight:700;line-height:1.6}.stops li{display:flex;align-items:center;gap:.5em;background:#1a2145b8;border-radius:.34em;padding:.06em .6em .06em .4em;transform:skewX(-8deg);transform-origin:right;white-space:nowrap;font-variant-numeric:tabular-nums}.stops em{font-style:normal;opacity:.85}.stops em:empty{display:none}.stops b,#plan b{width:1.45em;height:1.45em;border-radius:50%;background:var(--c);display:grid;place-content:center;font-size:.92em;line-height:1;color:#fff;-webkit-text-stroke:.24em #1a2145;paint-order:stroke fill;flex:none}.stops .on{background:#fff;color:#1a2145}.stops .got span{opacity:.55;text-decoration:line-through}.stops .got b{color:transparent;-webkit-text-stroke:0}.stops .got b::after{content:'';grid-area:1/1;place-self:center;width:.26em;height:.56em;border:solid #1a2145;border-width:0 .19em .19em 0;transform:translateY(-.06em) rotate(42deg)}
+.many .stops{right:auto;left:2.6cqw;top:calc(3cqh + max(13px,4.4cqmin)*1.72 + .5em);display:flex;font-size:max(13px,3.7cqmin)}.many .low :is(.tl,.stops){translate:min(6vw,75px)}.many .stops li{padding:.14em;border-radius:1em;transform:none}.many .stops :is(span,em){display:none}
+#plan{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:#1a214566;z-index:1}#plan[hidden]{display:none}#plan>div{position:relative;box-sizing:border-box;width:min(92cqw,138cqh);height:min(86cqh,74cqw);padding:3cqmin;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.4cqmin;background:#fdf6e3 repeating-linear-gradient(#0000 0 calc(2em - 1px),#1a21451a calc(2em - 1px) 2em);color:#1a2145;font-size:max(13px,2.5cqmin);border-radius:.5em;transform:rotate(-1deg);box-shadow:0 .5em 0 #1a2145,0 1.6em 3em #0006}#plan canvas{width:100%;height:100%;min-height:0;border:.22em solid #1a2145;border-radius:.6em;box-sizing:border-box;transform:rotate(.5deg)}
+#plan>div::before,#plan>div::after{content:'';position:absolute;top:-1em;left:16%;width:7.5em;height:2.1em;background:#ffc928d9;transform:rotate(-4deg);clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}#plan>div::after{left:auto;right:9%;background:#ff5c93d9;transform:rotate(3deg)}#plan section{display:grid;grid-template-rows:auto auto 1fr auto;min-width:0}#plan h2{font:400 2.9em/1.1 'Lilita One',Rubik,sans-serif;margin:.1em 0 0}#plan p{margin:0;font-weight:700;opacity:.8}#plan ol{list-style:none;margin:0;padding:0;display:grid;align-content:space-evenly}#plan li{display:flex;align-items:center;gap:.6em;font:400 1.5em/1.1 'Lilita One',Rubik,sans-serif;min-width:0}#plan li small{display:block;font:700 .62em/1.35 Rubik,system-ui,sans-serif;opacity:.72}#plan li b{font-size:1.15em}#plan section>i{display:block;height:.7em;border-radius:1em;border:.16em solid #1a2145;overflow:hidden}#plan s{display:block;height:100%;background:#ff5c93;transform-origin:left}
+#map{position:absolute;left:2vw;bottom:2.4vh;width:min(23vw,250px);pointer-events:none;filter:drop-shadow(0 4px 0 #1a214566)}.many #map{left:50%;top:50%;bottom:auto;translate:-50% -50%;width:min(12vw,150px)}.many:not(:has(.view:not(.left))) #map{left:auto;right:2vw;translate:0 -50%}
 #end{position:absolute;right:16px;bottom:16px;font-size:20px;padding:9px 18px;background:#1a2145;color:#fff;border-radius:12px}
 #over{position:absolute;inset:0 5vw 0 auto;margin:auto 0;width:clamp(300px,37vw,680px);height:fit-content;display:grid;gap:5px;color:#fff;background:#1a2145;border-radius:20px;padding-bottom:14px;overflow:hidden;box-shadow:0 9px 0 #1a214580;animation:board .4s cubic-bezier(.2,1.2,.4,1)}#over>:not(b){margin-inline:16px}@keyframes board{from{transform:translateX(60px);opacity:0}}
 #over>b{margin-bottom:9px}
@@ -72,39 +76,53 @@ kbd{font:700 .95em/1 Rubik,system-ui,sans-serif;display:inline-block;background:
 #maps button[data-n]{position:relative}#maps button[data-n]::after{content:attr(data-n);position:absolute;top:.28em;right:.3em;width:1.45em;height:1.45em;border-radius:50%;display:grid;place-content:center;background:#ffc928;color:#1a2145;-webkit-text-stroke:0;line-height:1;box-shadow:0 0 0 .13em #1a2145}#maps.cup button:not([data-n]),#maps button.done{filter:saturate(.4) brightness(.5)}#maps button:disabled{cursor:default}#start.long{font-size:clamp(20px,2.5vw,46px)}
 #over.cup{width:clamp(300px,39vw,700px)}#over.cup div{grid-template-columns:2.2em .5em minmax(0,1fr) auto 2.2em;font-size:clamp(14px,min(2.5vh,1.7vw),21px)}#over.cup div>:last-child{text-align:right;font:400 1.15em/1 'Lilita One',Rubik,sans-serif;color:#ffc928}#over.cup div.me>:last-child{color:inherit}#over.cup p{text-wrap:balance}
 #over.fame{width:clamp(236px,25vw,440px);right:2.4vw}#over.fame div{grid-template-columns:2em .4em minmax(0,1fr) auto}#over.fame div>:nth-child(4){display:none}#over.fame div{font-size:clamp(13px,min(2.5vh,1.45vw),21px)}#over.fame nav button{font-size:clamp(14px,min(2.6vh,1.55vw),26px);padding-inline:4px;white-space:nowrap}
+/* a friend's ghost: on the loading card, in the lobby, the gap to it while riding, and sending your own */
+#trip span{position:absolute;left:.9em;top:.8em;background:#ffc928;border-radius:.4em;padding:.28em .85em .32em;font-size:clamp(15px,2vw,34px);line-height:1.2;transform:skewX(-7deg);box-shadow:0 .16em 0 #1a2145}#trip span:empty{display:none}
+@media (max-height:800px){#about:not(.now):has(+#rival:not([hidden])){display:none}}#rival{background:#1a2145;color:#fff;font-weight:700;text-wrap:balance;font-size:clamp(12px,1.15vw,30px);border-radius:.45em;padding:.3em .9em;width:fit-content;transform:skewX(-7deg)}#rival button,#about button{font:700 1em Rubik,system-ui,sans-serif;background:none;color:inherit;padding:0;margin-left:.6em;text-decoration:underline}
+.duel{display:flex;font-weight:700;background:#1a2145b8;border-radius:.4em;transform:skewX(-8deg);overflow:hidden;font-variant-numeric:tabular-nums;white-space:nowrap}.duel>*{padding:.16em .7em}.duel b{background:#2fd0c0;color:#1a2145;min-width:3.6em;text-align:center}.duel.late b{background:#ff5c93}.duel b:empty{display:none}.many .duel{font-size:max(12px,3.4cqmin)}
+#over p{white-space:pre-line;text-wrap:balance}#over p button{display:block;margin:.35em auto .1em;background:#1a2145;color:#fff;border-radius:9px;font-size:1.15em;padding:.3em 1em .4em}
 #pal b{user-select:all;-webkit-user-select:all}.guest :is(#maps,.seg,#start,#pal,#end,#more a){display:none!important}
 @media (prefers-reduced-motion:reduce){.fast .rush,#over,#over div{animation:none}}
 </style></head><body>
-<div id="load"><div class="logo">Brakeless</div><div id="trip" hidden><b></b></div><svg viewBox="0 0 100 100" fill="none" stroke="#1a2145" stroke-width="2"><circle cx="50" cy="50" r="44" stroke-width="9"/><circle cx="50" cy="50" r="38" stroke="#fff" stroke-width="3"/><path d="M50 50L88.0 50.0"/><path d="M50 50L82.9 69.0"/><path d="M50 50L69.0 82.9"/><path d="M50 50L50.0 88.0"/><path d="M50 50L31.0 82.9"/><path d="M50 50L17.1 69.0"/><path d="M50 50L12.0 50.0"/><path d="M50 50L17.1 31.0"/><path d="M50 50L31.0 17.1"/><path d="M50 50L50.0 12.0"/><path d="M50 50L69.0 17.1"/><path d="M50 50L82.9 31.0"/><circle cx="50" cy="50" r="7" fill="#ffc928" stroke-width="4"/></svg><div id="wait">Pumping up the tires</div><div id="tip"></div></div>
+<div id="load"><div class="logo">Brakeless</div><div id="trip" hidden><b></b><span></span></div><svg viewBox="0 0 100 100" fill="none" stroke="#1a2145" stroke-width="2"><circle cx="50" cy="50" r="44" stroke-width="9"/><circle cx="50" cy="50" r="38" stroke="#fff" stroke-width="3"/><path d="M50 50L88.0 50.0"/><path d="M50 50L82.9 69.0"/><path d="M50 50L69.0 82.9"/><path d="M50 50L50.0 88.0"/><path d="M50 50L31.0 82.9"/><path d="M50 50L17.1 69.0"/><path d="M50 50L12.0 50.0"/><path d="M50 50L17.1 31.0"/><path d="M50 50L31.0 17.1"/><path d="M50 50L50.0 12.0"/><path d="M50 50L69.0 17.1"/><path d="M50 50L82.9 31.0"/><circle cx="50" cy="50" r="7" fill="#ffc928" stroke-width="4"/></svg><div id="wait">Pumping up the tires</div><div id="tip"></div></div>
 <script data-early>{ // the map you picked shows up at once, long before the rest has loaded
+  const guest = /\/screen(\.html)?$/.test(location.pathname), away = !guest && /iPhone|iPod|Android.*Mobile/.test(navigator.userAgent); if (away) { location.replace('play' + location.hash); document.write('<!--') } // a phone is the controller, so off to its own page. The open comment keeps the rest of this one from loading
   window.MAPS = { loop: 'Downtown', lake: 'Lakefront', climb: 'Mountain', city: 'Open city', shore: 'Lake Shore', west: 'Pilsen' }
-  const TIPS = ['The longer you skid, the bigger the boost when you let go.', 'Tuck in right behind a rider, then swing out for a slingshot.', 'Nothing can hit you while a tailwind blows.', 'Drop a pothole when someone is right behind you.', 'Your best lap comes back as a ghost to race against.', 'Grass is slow. Stay on the road.', 'Use your item button on a ramp to do a trick. Land it for a boost.', 'Steer while you start a trick for a 360 instead of a backflip.', 'Pigeons hate bells. Ring yours to scare them off.', 'No bike build is just better. Pick one that fits how you ride.', 'Some skins have to be earned. The Garage says how.', 'Downtown has a shortcut: the alley off Wabash. Touch a wall in there and you get a flat tire.', 'Skids run longer in the rain. Grippy tires hold best.']
+  const TIPS = ['The longer you skid, the bigger the boost when you let go.', 'In an Alleycat, the nearest stop first is rarely the best order.', 'Tuck in right behind a rider, then swing out for a slingshot.', 'Nothing can hit you while a tailwind blows.', 'Drop a pothole when someone is right behind you.', 'Your best lap comes back as a ghost to race against. Your phone can send it to a friend.', 'Grass is slow. Stay on the road.', 'Use your item button on a ramp to do a trick. Land it for a boost.', 'Steer while you start a trick for a 360 instead of a backflip.', 'Pigeons hate bells. Ring yours to scare them off.', 'No bike build is just better. Pick one that fits how you ride.', 'Some skins have to be earned. The Garage says how.', 'Downtown has a shortcut: the alley off Wabash. Touch a wall in there and you get a flat tire.', 'Skids run longer in the rain. Grippy tires hold best.']
   document.getElementById('tip').textContent = TIPS[Math.random() * TIPS.length | 0]
   try { const c = JSON.parse(sessionStorage.blCup); if (c.go && Object.hasOwn(MAPS, c.maps[c.n])) { window.GO = c; document.querySelector('#load .logo').textContent = `Race ${c.n + 1} of 4` } } catch {} // a cup on its way to the next map
-  if (window.GO || !/\/screen(\.html)?$/.test(location.pathname)) { let k = 'loop'; try { k = window.GO ? GO.maps[GO.n] : Object.hasOwn(MAPS, localStorage.blMap) ? localStorage.blMap : k } catch {}
-    const t = document.getElementById('trip'), w = document.querySelector('#load>svg'); t.style.backgroundImage = `url(./card-${k}.jpg)`; t.firstChild.textContent = MAPS[k]; t.append(w); t.hidden = false }
+  if (window.GO || !guest && !away) { let k = 'loop', g = null; try { k = window.GO ? GO.maps[GO.n] : Object.hasOwn(MAPS, localStorage.blMap) ? localStorage.blMap : k; g = !sessionStorage.blCup && /^#g=(([a-z]+)\..*)/.exec(location.hash) } catch {}
+    const t = document.getElementById('trip'), w = document.querySelector('#load>svg'), show = k => { t.style.backgroundImage = `url(./card-${k}.jpg)`; t.firstChild.textContent = MAPS[k] }; show(k); t.append(w); t.hidden = false
+    if (g && Object.hasOwn(MAPS, g[2])) { show(g[2]); import('./ghost.js').then(({ ghostLink: l }) => { const o = l.unpack(g[1]); if (o) t.children[1].textContent = `${o.n}'s ghost, ${l.say(o.t)}`; else show(k) }) } } // a friend's ghost: its map right away, then who it is
 }</script>
-<main><canvas id="cv"></canvas><div id="views"></div><canvas id="map" width="460" height="380"></canvas><div id="over" hidden></div><div id="free"><div class="wins" role="status"></div></div><button id="end" hidden>End ride</button><div id="rest" role="dialog" aria-label="Paused" hidden><div><b>Paused</b><button id="on">Keep riding</button><button id="redo">Start over</button><button id="quit">Back to the lobby</button><p id="keys"></p></div></div><div id="late" role="status" hidden>Waiting for the other computer</div></main>
+<main><canvas id="cv"></canvas><div id="views"></div><canvas id="map" width="460" height="380"></canvas><div id="over" hidden></div><div id="plan" hidden></div><div id="free"><div class="wins" role="status"></div></div><button id="end" hidden>End ride</button><div id="rest" role="dialog" aria-label="Paused" hidden><div><b>Paused</b><button id="on">Keep riding</button><button id="redo">Start over</button><button id="quit">Back to the lobby</button><p id="keys"></p></div></div><div id="late" role="status" hidden>Waiting for the other computer</div></main>
 <aside><div id="intro"><h1 class="logo">Brakeless</h1><ul id="how2"></ul></div>
 <div id="scan"><b>Scan to ride</b><div id="qr"></div><p><span id="how"></span><span id="open"><br><span id="url"></span></span></p><button id="net" hidden>Try another link</button></div>
-<div id="deck"><div id="maps" role="group" aria-label="Map"></div><div id="setup"><div class="seg" id="modes" data-l="Mode" role="group" aria-label="Mode"></div><div class="seg" id="levels" data-l="Bots" role="group" aria-label="Bots"></div><div class="seg" id="times" data-l="Light" role="group" aria-label="Time of day"></div><p id="about"></p></div><div id="go"><button id="mine">Your bike</button><button id="start">Start</button></div>
-<div id="more"><span id="hint">No phone? <kbd>A</kbd><kbd>D</kbd> steer, <kbd>S</kbd> skid, <kbd>E</kbd> item or trick, <kbd>1</kbd> bell, <kbd>Esc</kbd> pause</span><span id="pal" hidden>Friend on another computer? They open <b></b> <button></button> <span></span></span><button id="loud"></button></div></div></aside><div id="shop" role="dialog" aria-label="Garage" hidden></div>
+<div id="deck"><div id="maps" role="group" aria-label="Map"></div><div id="setup"><div class="seg" id="modes" data-l="Mode" role="group" aria-label="Mode"></div><div class="seg" id="levels" data-l="Bots" role="group" aria-label="Bots"></div><div class="seg" id="times" data-l="Light" role="group" aria-label="Time of day"></div><p id="about"></p><p id="rival" hidden><span role="status"></span> <button>Remove</button></p></div><div id="go"><button id="mine">Your bike</button><button id="start">Start</button></div>
+<div id="more"><span id="hint">No phone? <kbd>A</kbd><kbd>D</kbd> steer, <kbd>S</kbd> skid, <kbd>E</kbd> item or trick, <kbd>1</kbd> bell, <kbd>Esc</kbd> pause</span><span id="pal" hidden>Second computer: <b></b> <button></button> <span></span></span><span id="heavy" hidden>This computer is working hard. Low graphics run smoother. <button>Use low</button></span><button id="loud"></button><button id="gfx"></button></div></div></aside><div id="shop" role="dialog" aria-label="Garage" hidden></div>
 <script src="./peerjs.min.js"></script><script src="./qrcode.js"></script><script src="./net.js"></script><script type="module">
-import { THREE, $, V, clamp, rnd, wrap, smooth, INK, HALF, cv, renderer, scene, sun, sky, TIMES, TIME, NIGHT, RAIN, DARK, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track } from './kit.js'
+import { THREE, $, V, clamp, rnd, wrap, smooth, INK, HALF, cv, renderer, GFX, LOW, scene, sun, sky, TIMES, TIME, NIGHT, RAIN, DARK, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track, settle as still } from './kit.js'
 // ---------- maps: each one is a file that builds its world and hands over the road
 import { look as lens } from './look.js'
 import { ICON } from './icons.js'
 import { ready, wake, flip, beep, whoosh, hear } from './sound.js'
 import { garageUI } from './garage.js'
 import { POINTS, RACES, route, table, seat, stand } from './cup.js'
+import * as cat from './cat.js'
 import { replay } from './replay.js'
-import { near as fade, PAINT, PLAIN, LOCK, TALL, catalog, fix, surprise, change, tune, makeBike, pedal, flap, cast } from './bikes.js'
+import { ghostLink } from './ghost.js'
+import { near as fade, PAINT, PLAIN, LOCK, TALL, catalog, fix, surprise, change, tune, makeBike, pedal, flap, cast, label } from './bikes.js'
 // A second computer opens /screen?CODE. It runs no race of its own: it draws the one it hears about, for the riders who scanned its code.
 const GUEST = /\/screen$/.test(location.pathname), LINE = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/?`
 let ws, MINE = '', mail = [], onmail = m => m.t !== 'snap' && mail.push(m), screens = 0, news = []
 const shout = (...e) => screens && news.length < 40 && news.push(e), here = r => r.id && (r.via || '') === MINE // here: rides on this screen
 const retime = m => { if (!Object.hasOwn(TIMES, m.time) || m.time === TIME) return false; try { sessionStorage.blTime = m.time; if (sessionStorage.blTime !== m.time) return false } catch { return false } location.reload(); return true } // the light is built in, so another time of day means loading again
 let map = 'loop', hello = () => {}; try { map = Object.hasOwn(MAPS, localStorage.blMap) ? localStorage.blMap : map } catch {} if (window.GO) map = GO.maps[GO.n]
+// A friend's ghost comes in the address (#g=) or along with a phone. One waits on every map until somebody takes it down, the newest one wins.
+const den = ghostLink.shelf('blGhost:'); let rival = null, caller = null // rival: the one on this map. caller: the last one that came, and whose place it took
+const bring = g => { const old = g && den.get(g.map); caller = { ...g, old: old && old.text !== g.text ? old.n : '' }; if (g) den.put(g); return g }
+const knock = (stay = false) => { if (GUEST || !location.hash.startsWith('#g=')) return; const g = bring(ghostLink.unpack(location.hash.slice(3))); history.replaceState(null, '', location.pathname + location.search); if (g && !stay) try { if (!sessionStorage.blCup) { localStorage.blMode = 'race'; return localStorage.blMap = g.map } } catch {} } // gives back the map to go to. A cup that is on goes first
+map = knock() || map
 if (GUEST) {
   document.body.classList.add('guest'); let was = ''; try { was = sessionStorage.blScreen || '' } catch {}
   const over = t => { $('late').textContent = $('wait').textContent = t; $('late').hidden = false; onmail = () => {} }
@@ -116,6 +134,7 @@ if (GUEST) {
 $('wait').textContent = { loop: 'Building downtown Chicago', lake: 'Opening the lakefront', climb: 'Shoveling the mountain', city: 'Building all of Chicago, this one takes a bit', shore: 'Sweeping Lake Shore Drive', west: 'Opening up Pilsen' }[map]
 $('how2').innerHTML = [['shake', 'Shake to pedal, harder is faster'], ['tilt', 'Tilt to steer'], ['skid', 'Stop shaking to skid, pedal out for a boost']].map(([k, t]) => `<li>${ICON[k]}${t}</li>`).join('')
 const { N, P, DS, at, bank, lim, GAPS, gap, open, bend, Tn, Rt, head, slope, hy, pads, boxes, animate, splash = .1, grade, traffic = [], drive = () => {}, clearRoad = drive, fell = 'Splash', stage, ...extra } = await import(/^(shore|west)$/.test(map) ? './map-city.js?ride=' + map : `./map-${map}.js`), [G0, G1] = GAPS[0] || [], { alley } = extra, ways = [{ P, Rt, Tn, head, lim, slope, hy, open, gap, bend }, alley && { ...alley.way, lim }], gate = alley?.gate || [], deep = typeof splash === 'function' ? splash : () => splash, roam = extra.world // deep: below this height you fell in. roam: only the open map has it, there you ride anywhere and P is every street
+if (LOW) still(scene, animate, roam?.arches)
 const storm = RAIN && (await import('./rain.js')).pour(map, P); if (map === 'climb') TIMES.rain = 'Snow' // by day none of it is even loaded
 
 // ---------- numbers to tune
@@ -124,9 +143,9 @@ const LAPS = roam ? 1 : 2, GOAL = roam ? roam.goal : LAPS * N, FIELD = 8, SPEED 
 const BOTS = ['Freewheel', 'Coaster', 'Kickstand', 'Slow Leak', 'Chain Drop', 'Loose Bolt', 'Skidmark', 'Tailgate']
 const SHAKE_MAX = 1.1, LAZY_CUT = .8, LAZY = LAZY_CUT * SHAKE_MAX // lazy mode pedals for you, at 80% of the fastest shaking
 const SKID = .7, SKID_TURN = .32 // how fast a motion skid eats speed, straight and in a corner
-const MODES = { cruise: ['Cruise', roam ? `Ride anywhere in the city. Find all ${roam.SIGHTS.length} landmarks.` : 'An easy group ride. No laps, no places, ride until you end it.'], race: ['Race', roam ? `From ${roam.ride.a} to ${roam.ride.b}, any streets you like.` : `${LAPS} laps, first one home wins.`], knockout: ['Knockout', 'Every 25 seconds, last place is out.'], cup: ['Cup', `${RACES} maps in a row. Points for every race, a podium at the end.`] }
+const MODES = { cruise: ['Cruise', roam ? `Ride anywhere in the city. Find all ${roam.SIGHTS.length} landmarks.` : 'An easy group ride. No laps, no places, ride until you end it.'], race: ['Race', roam ? `From ${roam.ride.a} to ${roam.ride.b}, any streets you like.` : `${LAPS} laps, first one home wins.`], knockout: ['Knockout', 'Every 25 seconds, last place is out.'], alleycat: ['Alleycat', 'Five stops, any order, any streets. First to get all five wins.'], cup: ['Cup', `${RACES} maps in a row. Points for every race, a podium at the end.`] }
 const LEVELS = { // bot speed (1 = steady pedaling, 1.1 = the fastest shaking), how much they wait for you or chase you, how often they boost out of a corner
-  easy: { name: 'Easy', skill: [.93, 1], band: [.93, 1.07], drift: 0, trick: .2 }, medium: { name: 'Medium', skill: [.98, 1.05], band: [.95, 1.06], drift: .4, trick: .45 }, hard: { name: 'Hard', skill: [1.22, 1.3], band: [.985, 1.06], drift: .9, trick: .8 } }
+  easy: { name: 'Easy', skill: [.93, 1], band: [.93, 1.07], drift: 0, trick: .2, care: 0, stray: 800 }, medium: { name: 'Medium', skill: [.98, 1.05], band: [.95, 1.06], drift: .4, trick: .45, care: .4, stray: 800 }, hard: { name: 'Hard', skill: [1.22, 1.3], band: [.985, 1.06], drift: .9, trick: .8, care: 1, stray: 400 } } // care, stray: Alleycat, how far ahead they think about the order of the stops, and by how many meters their feeling is off
 const TRICK = .5, TRICKS = [, 'Backflip', '360', '360'], LIPS = roam ? [] : [...GAPS.map(g => at(g[0] - 1)), ...extra.KICKS] // how long one trick takes, what they are called (the 360 goes left or right), and where the road throws you up
 const WAKE = 1.5, TOW = .07 // seconds behind somebody until the slingshot is ready, and how much faster it is back there
 const CHILL = { skill: [.8, .9], band: [.6, 1.45], drift: 0, trick: .5 }, CUT = 25
@@ -143,13 +162,15 @@ const PN = 700, KIND = { smoke: 0, spark: 1, paper: 2, drop: 3, wind: 4 }, pp = 
 for (const [k, a, n] of [['position', pp, 3], ['color', pc, 3], ['pk', pk, 4]]) pg.setAttribute(k, new THREE.BufferAttribute(a, n))
 const dots = new THREE.Points(pg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { tall: { value: 700 } },
   vertexShader: `attribute vec3 color; attribute vec4 pk; uniform float tall; varying vec3 c; varying vec4 k; varying vec2 way; void main(){ c = color; k = pk; vec4 p = modelViewMatrix * vec4(position, 1.); float grow = pk.z < .5 ? .5 + 1.5 * sqrt(pk.x) : pk.z < 1.5 ? 1. - .7 * pk.x : 1.; gl_Position = projectionMatrix * p; gl_PointSize = min(pk.y * grow * tall / max(.1, -p.z), tall * .3); k.w = pk.w * step(.9, -p.z); way = normalize(gl_Position.xy / gl_Position.w * vec2(projectionMatrix[1][1] / projectionMatrix[0][0], 1.) + vec2(1e-4, .05)); }`,
-  fragmentShader: `varying vec3 c; varying vec4 k; varying vec2 way; void main(){ vec2 p = gl_PointCoord * 2. - 1.; float r = length(p), a; vec3 o = c; if (k.w <= 0.) discard;
+  fragmentShader: `varying vec3 c; varying vec4 k; varying vec2 way; void main(){ vec2 p = gl_PointCoord * 2. - 1.; float r = length(p), a, solid = 1.; vec3 o = c; if (k.w <= 0.) discard;
     if (k.z < .5) { float b = r * (1.18 + .13 * sin(atan(p.y, p.x) * 5. + k.w * 40.) + .05 * sin(atan(p.y, p.x) * 11. - k.w * 70.)); a = smoothstep(1., .35, b) * .5 * (1. - k.x) * min(1., k.x * 9.); o *= mix(.72, 1.04, smoothstep(.7, -.7, p.y)); }
-    else if (k.z < 1.5) { float s = max(0., 1. - r), x = max(0., 1. - abs(p.x) * 5.) * s + max(0., 1. - abs(p.y) * 5.) * s; a = clamp(s * s * 1.5 + x, 0., 1.) * (1. - k.x * k.x); gl_FragColor = vec4(mix(o, vec3(1.), s * s) * a * 2.6, a * .35); return; }
+    else if (k.z < 1.5) { float s = max(0., 1. - r), x = max(0., 1. - abs(p.x) * 5.) * s + max(0., 1. - abs(p.y) * 5.) * s; a = clamp(s * s * 1.5 + x, 0., 1.) * (1. - k.x * k.x); o = mix(o, vec3(1.), s * s) * 2.6; solid = .35; }
     else if (k.z < 2.5) { float t = k.w * 40. + k.x * (9. + k.w * 9.), q = cos(t * 1.7); p = mat2(cos(t), -sin(t), sin(t), cos(t)) * p; if (abs(p.x) > .62 || abs(p.y) > .4 * abs(q) + .06) discard; a = 1. - smoothstep(.8, 1., k.x); o *= .75 + .35 * q; }
     else if (k.z > 3.5) { vec2 q = vec2(p.x, -p.y), e = vec2(dot(q, way), dot(q, vec2(-way.y, way.x))); a = smoothstep(.035, .0, abs(e.y)) * smoothstep(1., .1, abs(e.x)) * .55 * sin(k.x * 3.14); }
     else { a = smoothstep(1., .6, r) * .85 * (1. - k.x * k.x); o *= mix(1.25, .8, smoothstep(-.6, .6, p.y)); }
-    gl_FragColor = vec4(o * a, a); }` })); dots.frustumCulled = false; dots.renderOrder = 5; scene.add(dots); let pi = 0; const tmpC = new THREE.Color()
+    gl_FragColor = vec4(o, a);
+#include <colorspace_fragment>
+    gl_FragColor = vec4(gl_FragColor.rgb, solid) * gl_FragColor.a; }` })); dots.frustumCulled = false; dots.renderOrder = 5; scene.add(dots); let pi = 0; const tmpC = new THREE.Color()
 const ro = x => Math.round(x * 100) / 100 || 0
 function puff(p, color, n, sp, upv = 3, kind = 'smoke', size) { if (!reel.own) { if (screens) shout('p', ro(p.x), ro(p.y), ro(p.z), color, n, sp, upv, kind, size); if (reel.on) return } tmpC.set(color); while (n--) { const k = pi++ % PN, q = pv[k]; pp.set([p.x, p.y + .2, p.z], k * 3); pc.set([tmpC.r, tmpC.g, tmpC.b], k * 3); q.v.set(rnd(-sp, sp), rnd(0, upv), rnd(-sp, sp)); q.kind = KIND[kind]; q.life = q.t = [rnd(.5, .95), rnd(.25, .5), rnd(1.1, 2), rnd(.5, .9), rnd(.2, .35)][q.kind]; pk.set([0, (size || [.95, .5, .3, .24, 1.5][q.kind]) * rnd(.7, 1.3), q.kind, rnd(.05, 1)], k * 4) } }
 function float(dt) {
@@ -168,12 +189,12 @@ let phase = 'lobby', clock = 0, time = 0, racers = [], drops = [], shots = [], f
 let mode = 'race', level = 'medium'; try { mode = Object.hasOwn(MODES, localStorage.blMode) ? localStorage.blMode : mode; level = Object.hasOwn(LEVELS, localStorage.blLevel) ? localStorage.blLevel : level } catch {}
 // The cup is kept beside the mode, because every race in it is a plain race: { n: races done, maps, riders: [{ id, name, look, pts, place }], go: on its way to the next map }. Every map is a new page, so it waits in sessionStorage.
 const freshCup = first => ({ n: 0, maps: route(Object.keys(MAPS), first), riders: [] }), running = () => cup?.n > 0 && cup.n < RACES, ended = () => phase === 'results' || phase === 'podium'
-let cup = mode === 'cup' ? freshCup(map) : null, turn = null, fame = null; try { cup = JSON.parse(sessionStorage.blCup) } catch {} if (GUEST) cup = null; if (cup || mode === 'cup') mode = 'race'
+let cup = mode === 'cup' ? freshCup(map) : null, turn = null, fame = null; try { cup = JSON.parse(sessionStorage.blCup) } catch {} if (GUEST) cup = null; if (cup || mode === 'cup' || mode === 'alleycat' && !roam) mode = 'race' // Alleycat needs streets, on a track it waits until you are back in the city
 const keepCup = () => { try { if (cup?.n || cup?.go) sessionStorage.blCup = JSON.stringify(cup); else delete sessionStorage.blCup } catch {} }
 const bots = () => mode === 'cruise' ? CHILL : LEVELS[level], alive = () => racers.filter(r => !r.gone)
 const players = new Map() // id -> { id, name, look, color, in }
 const TEXT = { coffee: 'Coffee', pothole: 'Pothole', bottle: 'Bottle', tailwind: 'Tailwind', flat: 'Flat tire', birds: 'Pigeons', magnet: 'Magnet', trick: 'Trick' }
-function clearField() { racers.forEach(r => r.m.free()); [...drops, ...shots].forEach(d => scene.remove(d.m)); racers = []; drops = []; shots = []; finishers = 0; time = flatAt = 0; boxes.forEach(b => b.off = 0) }
+function clearField() { if (hunt) { hunt = null; signs.show(false); arches(false) } racers.forEach(r => r.m.free()); [...drops, ...shots].forEach(d => scene.remove(d.m)); racers = []; drops = []; shots = []; finishers = 0; time = flatAt = 0; boxes.forEach(b => b.off = 0) }
 const freePaint = ps => { const all = Object.keys(PAINT).slice(0, 8), l = all.filter(k => !ps.some(p => p.look.paint === k)); return [...l, ...all] } // plain colors nobody has yet
 let fieldN = Math.random() * 1e9 | 0 // which field of riders this is, so nobody draws an old one
 const rare = () => level === 'hard' && mode !== 'cruise' && Math.random() < .2 ? Object.fromEntries([pick(Object.keys(LOCK)).split(':')]) : {} // now and then a bot shows what there is to earn
@@ -185,9 +206,23 @@ function field(ps) {
 }
 function line(all) { // put them on the grid
   clearField(); racers = all.map((o, k) => { const g = roam?.grid(k), i = g ? g.i : at(-5 - k * 4), l = k % 2 ? 3 : -3, a = g ? g.yaw : head[i]
-    return { ...o, in: o.last || { x: 0, s: false, b: false }, m: makeBike(o.name, o.look), color: PAINT[o.look.paint].c, tune: tune(o.bot ? PLAIN : o.look), pos: g ? V(g.x, 0, g.z) : V(P[i].x + Rt[i].x * l, P[i].y, P[i].z + Rt[i].z * l), i, sl: 0, sh: 0, gy: 0, km: 0, still: 0, slow: 1, found: new Set(), prog: -5 - k * 4, lat: l, yaw: a, mv: a, v: 0, vy: 0, air: false, boost: 0, spin: 0, safe: 0, dead: 0, drift: 0, charge: 0, item: null, held: false, lane: rnd(-4, 4), skill: rnd(...bots().skill), alt: 0, cuts: 0, corner: 0, think: 0, cam: null, done: 0, lean: 0, st: 0, flat: 0, birds: 0, pull: 0, draft: 0, tow: null, lap: -1, laps: [], trick: 0, want: 0, did: [], tricks: 0, say: 0, sayT: -1e4 } })
+    return { ...o, in: o.last || { x: 0, s: false, b: false }, m: makeBike(o.name, o.look), color: PAINT[o.look.paint].c, tune: tune(o.bot ? PLAIN : o.look), pos: g ? V(g.x, 0, g.z) : V(P[i].x + Rt[i].x * l, P[i].y, P[i].z + Rt[i].z * l), i, sl: 0, sh: 0, gy: 0, km: 0, still: 0, slow: 1, found: new Set(), prog: -5 - k * 4, lat: l, yaw: a, mv: a, v: 0, vy: 0, air: false, boost: 0, spin: 0, safe: 0, dead: 0, drift: 0, charge: 0, item: null, held: false, lane: rnd(-4, 4), skill: rnd(...bots().skill), alt: 0, cuts: 0, corner: 0, think: 0, cam: null, done: 0, lean: 0, st: 0, flat: 0, birds: 0, pull: 0, draft: 0, tow: null, lap: -1, laps: [], trick: 0, want: 0, did: [], tricks: 0, say: 0, sayT: -1e4, aim: -1, onto: -1 } })
 }
 const order = () => [...racers].sort((a, b) => a.gone || b.gone ? (a.gone ? a.place : 0) - (b.gone ? b.place : 0) : a.done && b.done ? a.done - b.done : a.done ? -1 : b.done ? 1 : b.prog - a.prog)
+// Alleycat. hunt is this race: { five: which landmarks, g: their gates, left: street meters to each of them from everywhere, ways: the best way through any of them }
+const GATES = roam && cat.gates(roam, roam.SIGHTS); let hunt = null, far = null, last5 = [], signs = null
+function send(five) {
+  const g = five.map(k => ({ ...GATES[k], s: roam.SIGHTS[k] })), left = g.map(o => roam.left(roam.reach(o.i), o.i)); hunt = { five, g, left, ways: cat.ways(left.map(l => g.map(o => l[o.i]))) }; signs.set(g); arches(true)
+}
+// the city's own arches: the one at the start gets another name, the one at the end is gone
+const arches = on => roam.arches.forEach((a, k) => { if (k) { a.visible = !on; for (const p of a.posts) p[2] = on ? -9 : .5; return } const m = a.children[2].material[4]; m.old ||= m.map; m.map = on ? m.cat ||= words('ALLEYCAT', INK, '#fff') : m.old })
+const missing = r => { let m = 0; for (let k = 0; k < cat.STOPS; k++) if (!r.found.has(hunt.g[k].s)) m |= 1 << k; return m } // as bits
+function punch(r, k) { // one more stop
+  const g = r.gate = hunt.g[k]; r.found.add(g.s); const n = r.found.size, end = n === cat.STOPS; if (r.aim === k) { r.aim = r.onto; r.turn = 1e9 } else if (r.bot || r.auto) r.path = null
+  if (racers.some(q => !q.bot && Math.hypot(q.pos.x - g.x, q.pos.z - g.z) < 200)) for (const s of [-.8, 0, .8]) for (const c of [cat.TINT[k], '#ffffff', '#ffc928']) puff({ x: g.x + Math.cos(g.a) * g.w * s, y: s ? 6 : 3, z: g.z - Math.sin(g.a) * g.w * s }, c, 22, 9, 12, 'paper', .55)
+  if (end) { r.done = time; r.place = ++finishers } if (r.bot) return; if (!end) r.flash = { t: time, text: g.n, sub: `${n} of ${cat.STOPS}` }
+  const f = [523, 587, 659, 784, 880][n - 1]; sound(r, f, .14, 'triangle', .16); setTimeout(() => sound(r, f * 1.5, .4, 'triangle', .16), 120); if (end) sound(r, 520, .6, 'triangle', .12, 1040); tell(r, { buzz: end ? 300 : 120 }); status(); for (const v of views) if (v.r === r) v.hud.tick = 0
+}
 const holds = r => ({ item: r.item ? TEXT[r.item] : '', it: r.item }), setItem = (r, it) => { r.item = it; r.use = rnd(1.5, 6); r.hop || tell(r, holds(r)) }
 function spin(r) { if (r.safe > 0 || r.dead || r.spin > 0 || r.done) return; r.spin = 1.1; r.safe = 2.6; r.boost = r.drift = r.charge = 0; r.did = []; if (r.bot) speak(r, 'grr'); sound(r, 300, .4, 'sawtooth', .07, 80); tell(r, { buzz: 250 }) }
 function useItem(r) {
@@ -244,28 +279,59 @@ function draft(r, dt, live) {
 
 // ---------- lap times and ghosts: the best lap of every rider is kept, by map, and apart for shaking and lazy mode
 const HZ = 8; let bests = {}; try { bests = JSON.parse(localStorage.blBest) || {} } catch {}
-const board = mo => bests[map + (mo ? ':shake' : ':lazy')] ||= {}, top = mo => Object.values(board(mo)).sort((a, b) => a.t - b.t)
+const board = mo => bests[map + (mo ? ':shake' : ':lazy')] ||= {}, top = mo => Object.values(board(mo)).sort((a, b) => a.t - b.t), record = (mo, name) => { const all = board(mo), k = 'n:' + name.toLowerCase(); return Object.hasOwn(all, k) ? all[k] : null }
+addEventListener('storage', e => { try { if (e.key === 'blBest') bests = JSON.parse(e.newValue) || {} } catch {} if (e.key?.startsWith('blGhost:') && phase === 'lobby') { settle(); gossip() } }) // a link opens in a new tab, so the game may well be open twice
 function lapWatch(r) {
   const lap = Math.floor(r.prog / (GOAL / LAPS)), mo = !!r.in.mo
   if (lap > r.lap) {
-    if (r.lap >= 0 && r.tape) { const t = time - r.t0, l = { n: r.name, t: +t.toFixed(2), tape: r.tape }, all = board(mo || r.mo0), k = 'n:' + r.name.toLowerCase(), old = Object.hasOwn(all, k) && all[k]; r.laps.push(t); if (r.ghost && r.ghost !== r.best && t < r.ghost.t) earn(r, 'paint:ghost') // not the lap just ridden
+    if (r.lap >= 0 && r.tape) { const t = time - r.t0, l = { n: r.name, t: +t.toFixed(2), tape: r.tape, look: r.look }, all = board(mo || r.mo0), k = 'n:' + r.name.toLowerCase(), old = Object.hasOwn(all, k) && all[k]; r.laps.push(t); if (r.ghost && r.ghost !== r.best && t < r.ghost.t) { if (r.ghost === rival || r.ghost.n !== r.name) r.duel = r.ghost; earn(r, 'paint:ghost') } // not the lap just ridden
       if (!old || t < old.t) { r.best = l; delete all[k]; all[k] = l; const slow = top(mo || r.mo0).slice(12); for (const j in all) if (slow.includes(all[j])) delete all[j]; try { localStorage.blBest = JSON.stringify(bests) } catch {} r.flash = { t: time, text: `Best ${roam ? 'time' : 'lap'} ${fmt(t)}` }; sound(r, 660, .5, 'triangle', .12, 1320) }
       if (lap === LAPS - 1) { r.flash = { t: time, text: 'Final lap', sub: r.flash?.t === time ? `${fmt(t)}, your best lap yet` : `Last lap took ${fmt(t)}` }; for (const f of [523, 784]) sound(r, f, .45, 'square', .05) } }
-    r.lap = lap; r.t0 = time; r.tape = []; r.mo0 = mo; const all = board(mo), k = 'n:' + r.name.toLowerCase(); r.ghost = lap < LAPS && (Object.hasOwn(all, k) && all[k] || top(mo)[0]) || null
+    r.lap = lap; r.t0 = time; r.tape = []; r.mo0 = mo; const b = record(mo, r.name); r.ghost = lap < LAPS && (rival && !(b?.t <= rival.t) ? rival : b || top(mo)[0]) || null; if (lap >= LAPS) status() // a friend's ghost first, until your own best is faster
   }
   if (r.tape && time - r.t0 >= r.tape.length / 4 / HZ) r.tape.push(Math.round(r.pos.x * 10), Math.round(r.pos.y * 10), Math.round(r.pos.z * 10), Math.round(r.yaw * 100))
 }
-// the ghost is one see-through shape, moved to the right place for each rider's part of the screen
-const ghost = (() => {
-  const m = makeBike('', PLAIN), pos = [], nor = [], v = V(0, 0, 0), n3 = new THREE.Matrix3(); pedal(m, 1.2); m.g.updateMatrixWorld(true)
-  m.b.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, a = g.attributes.position, n = g.attributes.normal; n3.getNormalMatrix(o.matrixWorld); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); pos.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(n3).normalize(); nor.push(v.x, v.y, v.z) } })
-  m.free(); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3))
-  const o = mesh(g, mat('#e6f4ff', { emissive: '#4f86c9', transparent: true, opacity: .5 }), 0, 0, 0, scene, false); o.receiveShadow = false; o.frustumCulled = false; o.visible = false; return o
-})()
+// a ghost is one see-through shape, moved to the right place for each rider's part of the screen. The usual one is pale blue, a friend's wears its own colors and its name
+function phantom(name, look, own) {
+  const m = makeBike(name, look, true), pos = [], nor = [], col = [], c = new THREE.Color(PAINT[look.paint].c), v = V(0, 0, 0), n3 = new THREE.Matrix3(); pedal(m, 1.2); m.g.updateMatrixWorld(true)
+  m.b.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, a = g.attributes.position, n = g.attributes.normal, k = ![o.material].flat()[0].map && g.attributes.color; n3.getNormalMatrix(o.matrixWorld); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); pos.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(n3).normalize(); nor.push(v.x, v.y, v.z); k ? col.push(k.getX(i), k.getY(i), k.getZ(i)) : col.push(c.r, c.g, c.b) } }) // painted patterns become their plain color
+  m.free(); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); if (own) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3))
+  const o = mesh(g, mat(own ? '#ffffff' : '#e6f4ff', { emissive: own ? '#1c3a66' : '#4f86c9', vertexColors: !!own, transparent: true, opacity: .5 }), 0, 0, 0, scene, false); o.receiveShadow = false; o.frustumCulled = false; o.visible = false; if (own) o.add(m.tag); return { g: o, tag: m.tag, free() { scene.remove(o); g.dispose(); o.material.dispose(); m.free() } }
+}
+const pale = phantom('', PLAIN).g
+function settle() { // whose ghost waits on this map
+  const g = GUEST ? null : den.get(map); if (g?.text === rival?.text) return; rival?.m.free()
+  rival = g && { ...g, m: phantom(g.n, fix(g.look), true) }; if (rival) lens.warm(scene, views[0].cam)
+}
 function haunt(r) {
-  const g = r && r.ghost, f = g ? (time - r.t0) * HZ : 0, i = Math.floor(f), T = g && g.tape; ghost.visible = !!g && phase === 'race' && !r.done && i * 4 + 7 < T.length; if (!ghost.visible) return
+  const g = r && r.ghost, f = g ? (time - r.t0) * HZ : 0, i = Math.floor(f), T = g && g.tape, on = !!g && phase === 'race' && !r.done && i * 4 + 7 < T.length, ghost = g && g === rival ? rival.m.g : pale; pale.visible = on && ghost === pale; if (rival) rival.m.g.visible = on && ghost !== pale; if (!on) return
   const e = f - i, at4 = k => T[i * 4 + k] + (T[i * 4 + 4 + k] - T[i * 4 + k]) * e, a = T[i * 4 + 3] / 100; ghost.position.set(at4(0) / 10, at4(1) / 10, at4(2) / 10); ghost.rotation.y = a + wrap(T[i * 4 + 7] / 100 - a) * e; ghost.material.opacity = clamp((ghost.position.distanceTo(r.pos) - 1) / 8, .12, .55)
 }
+// seconds behind the ghost, less than 0 is ahead of it: when was it where you are now? Along the road, so it is worked out how far the ghost had come at each of its moments, but only as far as somebody got
+const WAY = Symbol() // not a name, so it is not saved with the lap
+function late(r) {
+  const g = r.ghost, T = g.tape, w = g[WAY] ||= [], to = r.prog - r.lap * GOAL / LAPS
+  while (w.length * 4 < T.length && !(w.at(-1) >= to)) { const k = w.length * 4, x = T[k] / 10, z = T[k + 2] / 10, was = w.at(-1) || 0; let on = 0
+    if (roam) { const left = roam.rem[roam.near(x, z, T[k + 3] / 100)] / DS; on = left < 1e5 ? GOAL + 6 - left - was : 0 }
+    else { let d = 1e9; for (const l of ways) if (l) for (let j = -25; j <= 25; j++) { const p = l.P[at(was + j)], e = (p.x - x) ** 2 + (p.z - z) ** 2; if (e < d) { d = e; on = j } } }
+    w.push(was + Math.max(0, on)) }
+  const i = w.findIndex(v => v >= to); return i < 0 ? null : time - r.t0 - (i && i - (w[i] - to) / (w[i] - w[i - 1])) / HZ
+}
+const margin = r => { const d = Math.max(.01, r.duel.t - Math.min(...r.laps)); return d.toFixed(d < .1 ? 2 : 1) } // seconds a rider beat a ghost by
+// a rider's best lap here as a link, for the way they pedal now, or else the other one. Their phone hears of it once, and again when it gets better
+function offer(p) {
+  const mo = record(p.mo, p.name) ? p.mo : !p.mo, l = mode === 'race' ? record(mo, p.name) : null
+  if (l !== p.sent) { p.sent = l; p.link = l ? ghostLink.pack(map, { ...l, mo, look: l.look || p.look }) : ''; tell(p, { ghost: p.link }) } return p.link
+}
+const sender = text => Object.assign(document.createElement('button'), { textContent: text, async onclick() { const p = players.get('kb'); if (!p || !await ghostLink.copy(ghostLink.url(offer(p)))) return; this.textContent = 'Link copied'; setTimeout(() => this.textContent = text, 2000) } }), sendKey = sender('Send my ghost')
+function gossip() { // what the lobby says about ghosts, and a way to send your own for whoever rides with the keys
+  const kb = players.get('kb'), fun = mode === 'race' && !running(), c = caller, on = fun && rival, ps = [...players.values()], beat = ps.length && ps.every(p => record(p.mo, p.name)?.t <= rival?.t)
+  if (!fun || !kb || !offer(kb)) sendKey.remove(); else if (!sendKey.isConnected) $('about').append(sendKey)
+  const text = [c && !c.n && 'That ghost link is broken or cut off.', c?.n && !(on && c.map === map) && `${c.n}'s ghost is waiting ${c.map === map ? 'in Race mode' : `on ${MAPS[c.map]}`}${c.old && `, instead of ${c.old}'s`}.`, on && `${beat ? ps.length > 1 ? 'Everybody beat' : 'You beat' : 'Racing'} ${rival.n}'s ghost, ${fmt(rival.t)}${rival.mo ? '' : ', lazy mode'}${c?.old && c.map === map ? `, instead of ${c.old}'s` : ''}`].filter(Boolean).join(' ')
+  const [say, off] = $('rival').children; put(say, text); $('rival').hidden = !text; off.hidden = !on
+}
+$('rival').lastChild.onclick = () => { den.drop(map); if (caller?.map === map) caller = null; settle(); gossip() }
+onhashchange = () => { const to = knock(phase !== 'lobby'); if (phase !== 'lobby') return; if (to && to !== map) return location.reload(); if (to) choose('race'); settle(); gossip() } // a link pasted over the address of a game that is already open
 
 function ride(r, dt, lead) {
   if (alley?.pick(r)) { r.flash = { t: time, text: 'Clean alley' }; sound(r, 660, .3, 'triangle', .1, 1320); earn(r, 'lid:rat') } const { P, Rt, Tn, head, lim, slope, hy, open, gap } = ways[r.alt]
@@ -366,21 +432,28 @@ function roll2(r, dt, auto, hold) {
     if (into > -.02) { if (!r.wall) { r.v *= 1 - Math.max(0, into) * .55; if (into > .3) { puff(r.pos, '#ffcf6b', 14, 5, 4, 'spark'); sound(r, 160, .1, 'square', .05, 60); tell(r, { buzz: 40 }) } }
       r.wall = .2; r.side = Math.sign(nx * Math.cos(r.yaw) - nz * Math.sin(r.yaw)) || 1; r.mv += wrap(f2 - r.mv) * k; if (out(r.yaw) > 0) r.yaw += wrap(f2 - r.yaw) * k } }
   const x = r.pos.x, z = r.pos.z, i = roam.near(x, z, r.mv), was = r.air, wet = !D && roam.wet(x, z), gy = D ? D.y : 0; r.i = i; r.lat = (x - P[i].x) * Rt[i].x + (z - P[i].z) * Rt[i].z; r.km += r.v * dt / 1000
-  const left = roam.rem[i] / DS; if (left < 1e5 && !r.done) r.prog = GOAL + 6 - left
+  const left = hunt ? cat.rest(hunt.ways, hunt.left, i, missing(r)) / DS : roam.rem[i] / DS - 6; if (left < 1e5 && !r.done) r.prog = GOAL - left
   r.vy -= GRAV * dt; r.pos.y += r.vy * dt; if (D) { r.sl = D.slope; r.sh = Math.atan2(D.ux, D.uz) } else r.sl = 0; r.kick = D?.ramp; const rise = r.sl * r.v * Math.cos(r.mv - r.sh), edge = r.vy - rise > 3 // the ramp ends here: fly on
   if (!wet && r.pos.y <= gy + (was || edge ? 0 : .3) && r.pos.y > gy - 1.6) { if (was) land(r); r.pos.y = gy; r.air = false; r.vy = rise }
   else { lift(r); if (r.pos.y < deep(0)) { r.dead = 1.3; r.vy = 0; puff(r.pos, '#d9f6ff', 60, 5, 11, 'drop'); sound(r, 500, .5, 'triangle', .12, 60); tell(r, { buzz: 300 }) } } r.gy = wet ? -9 : gy
-  if (Math.hypot(x - r.sx, z - r.sz) < 5 && !hold && phase === 'race' && (auto || r.in.p || !r.in.mo)) { if ((r.still += dt) > 5) rescue(r) } else { r.still = 0; r.sx = x; r.sz = z } // wedged in a corner
-  if (!r.bot && phase === 'race') for (const s of roam.SIGHTS) if (!r.found.has(s) && Math.hypot(s.x - x, s.z - z) < s.r) { r.found.add(s); if (mode === 'cruise') { r.flash = { t: time, text: s.n }; sound(r, 620, .4, 'triangle', .1, 1240) } }
+  const near = Math.hypot(x - r.sx, z - r.sz); if (near < (auto ? 45 : 5) && !hold && phase === 'race' && (auto || r.in.p || !r.in.mo)) { if ((r.still += dt) > (auto ? 5 + near / 9 : 5)) rescue(r) } else { r.still = 0; r.sx = x; r.sz = z } // wedged in a corner, or a bot going round and round in a courtyard
+  if (hunt) { if (phase === 'race' && !r.done && r.gy < 3) hunt.g.forEach((g, k) => r.found.has(g.s) || Math.hypot(g.x - x, g.z - z) < g.r && punch(r, k)) } // not from an expressway above it
+  else if (!r.bot && phase === 'race') for (const s of roam.SIGHTS) if (!r.found.has(s) && Math.hypot(s.x - x, s.z - z) < s.r) { r.found.add(s); if (mode === 'cruise') { r.flash = { t: time, text: s.n }; sound(r, 620, .4, 'triangle', .1, 1240) } }
   pickUp(r, dt, i)
 }
 const anywhere = () => { const s = pick(roam.SIGHTS); return roam.near(s.x, s.z) }
+function tour(r, cost) { // Alleycat: to the next stop, through its gate, and on to the one after it
+  const m = missing(r), B = bots(), love = r.love ||= hunt.g.map(() => rnd(-B.stray, B.stray)), next = (i, m) => cat.next(hunt.ways, hunt.left, i, m, B.care, k => love[k]), k = m >> r.aim & 1 ? r.aim : m >> r.onto & 1 ? r.onto : next(r.i, m), g = hunt.g[k], on = m ^ 1 << k; r.aim = k; r.onto = on ? next(g.i, on) : -1
+  const to = on ? hunt.g[r.onto].i : anywhere(), a = roam.route(r.i, g.i, cost), e = roam.edges[roam.E[g.i]], p = a.at(-1), q = a.at(-6) || [r.pos.x, r.pos.z], ahead = (p[0] - q[0]) * Tn[g.i].x + (p[1] - q[1]) * Tn[g.i].z > 0 ? e.first + e.count - 1 : e.first; let b = roam.route(g.i, to, cost); r.turn = a.length
+  if (b.length > 5 && (b[5][0] - b[0][0]) * (p[0] - q[0]) + (b[5][1] - b[0][1]) * (p[1] - q[1]) < 0) { const c = [...roam.route(g.i, ahead), ...roam.route(ahead, to, f => f === e ? 40 : cost(f)).slice(1)]; if (c.length < b.length + 60) b = c } // turning around under the gate takes time: rather around the block, if that is not much longer
+  return [...a, ...b.slice(1)]
+}
 function roamThink(r, dt, lead) { // bots pick their own streets, then follow them corner by corner
   const boss = mode === 'cruise' && racers.find(q => q.id && q !== r && !q.gone); r.fresh = (r.fresh || 0) - dt
   const a0 = head[roam.finish] - r.yaw, off = wrap(Math.cos(a0) < 0 ? a0 + Math.PI : a0); if (mode === 'race' && roam.rem[r.i] < 44 && Math.abs(off) < .8) { r.in.x = clamp(-off * 2.6, -1, 1); r.slow = 1; return } // the last stretch: straight over the painted line, no braking and no turning around in front of it
-  if (!r.path || r.k > r.path.length - 16 || boss && r.fresh < 0 && Math.hypot(boss.pos.x - r.pos.x, boss.pos.z - r.pos.z) > 45 || r.lost > 3) {
+  if (!r.path || r.k > r.path.length - 16 || boss && r.fresh < 0 && Math.hypot(boss.pos.x - r.pos.x, boss.pos.z - r.pos.z) > 45 || r.lost > 3 || hunt && r.k > r.turn + 9 && missing(r) >> r.aim & 1) { // the last one: missed the gate
     const luck = new Map(), to = boss ? roam.near(boss.pos.x + Math.sin(boss.mv) * 70 + rnd(-50, 50), boss.pos.z + Math.cos(boss.mv) * 70 + rnd(-50, 50)) : r.done || r.prog >= GOAL || mode === 'cruise' ? anywhere() : roam.finish
-    r.path = roam.route(r.i, to, e => { const w = luck.get(e) ?? rnd(.92, 1.3); luck.set(e, w); return e.c === 5 ? 3 : w * (e.c === 1 ? 1.15 : e.c < 4 ? .95 : 1.05) }); r.k = 0; r.fresh = rnd(4, 7); r.lost = 0; if (r.path.length < 20) { r.path = null; r.in.x = 0; r.slow = .5; if (r.fresh > 6) r.i = anywhere(); return } }
+    const cost = e => { const w = luck.get(e) ?? rnd(.92, 1.3); luck.set(e, w); return e.c === 5 ? 3 : w * (e.c === 1 ? 1.15 : e.c < 4 ? .95 : 1.05) }; r.path = hunt && !r.done ? tour(r, cost) : roam.route(r.i, to, cost); r.k = 0; r.fresh = rnd(4, 7); r.lost = 0; if (r.path.length < 20) { r.path = null; r.in.x = 0; r.slow = .5; if (r.fresh > 6) r.i = anywhere(); return } }
   const p = r.path, dist = k => (p[k][0] - r.pos.x) ** 2 + (p[k][1] - r.pos.z) ** 2; let b = dist(r.k); for (let k = r.k + 1; k < Math.min(p.length, r.k + 9); k++) { const d = dist(k); if (d < b) { b = d; r.k = k } } r.lost = b > 400 ? (r.lost || 0) + dt : 0
   const way = (a, b) => { a = p[Math.min(p.length - 1, a)]; b = p[Math.min(p.length - 1, b)]; return Math.atan2(b[0] - a[0], b[1] - a[1]) }, now = way(r.k, r.k + 3), then = way(r.k + 15, r.k + 19), sharp = Math.abs(wrap(then - now)), room = Math.max(1, lim[r.i] - 2.6), q = p[Math.min(p.length - 1, r.k + (sharp > .5 ? 7 : 12))]
   if ((r.think -= dt) < 0) { r.think = rnd(2, 5); r.lane = rnd(-1, 1) * room }
@@ -401,7 +474,7 @@ function step(dt) {
   if (phase === 'lobby' && cup?.go && cup.maps[cup.n] === map) { // on the next map: off we go as soon as everybody is back, or without them
     const late = cup.who.filter(([id]) => !players.has(id)); if ((late.length || screens < cup.screens) && (clock -= dt / RATE) > 0) { if (clock < 9) put($('wait'), `Waiting for ${late.map(p => p[1]).join(', ') || 'the other computer'}`) } else return start()
   }
-  if (phase === 'count') { const c = Math.ceil(clock); clock -= dt / RATE; if (clock <= 0) { phase = 'race'; ding(990, .5, 'square', .08); status() } else if (Math.ceil(clock) < c) ding(495, .15, 'square', .07); return }
+  if (phase === 'count') { const c = Math.ceil(clock); clock -= dt / RATE; if (clock <= 0) { phase = 'race'; ding(990, .5, 'square', .08); status() } else if (Math.ceil(clock) < c && c < 5) ding(495, .15, 'square', .07); else if (hunt && c > 4 && clock <= 4) status(); if (hunt) { const b = racers.find(r => r.bot && !r.path); if (b) roamThink(b, 0) } return } // Alleycat bots work out their way now, one at a time, so nothing stutters at the start
   if (phase === 'race') time += dt / RATE
   if (phase === 'results' && !reel.on && (clock -= dt / RATE) <= 0) return cup ? onward() : lobby()
   const o = order(); o.forEach((r, k) => r.rank = r.place || k + 1)
@@ -416,21 +489,21 @@ function step(dt) {
   drops = drops.filter(d => { d.t -= dt; for (const r of live) if (d.t < 44.5 && (roam || r.alt || d.alt ? Math.hypot(r.pos.x - d.m.position.x, r.pos.z - d.m.position.z) < 1.9 : Math.abs(at(r.i - d.i + 50) - 50) < 3 && Math.abs(r.lat - d.l) < 1.8) && !r.air && !r.dead && !r.safe) { spin(r); d.t = 0 } if (d.t <= 0) scene.remove(d.m); return d.t > 0 })
   shots = shots.filter(s => { s.t -= dt; const t = s.to?.gone ? null : s.to, i = at(s.prog), off = i > alley?.from && i < alley.to; if (t && s.alt !== t.alt) off ? s.fly = true : s.alt = t.alt; s.prog += (s.flat ? 66 : 52) * dt / (s.alt && i > alley.c0 && i < alley.c1 ? alley.short : DS); if (roam || s.fly) fly(s, t, dt); const close = t ? t.prog - s.prog : 99; s.l += clamp((close < 40 && t ? t.lat : 0) - s.l, -12 * dt, 12 * dt); if (!roam && !s.fly) place(s.m, s.prog, s.l, s.flat ? 2.4 : 1, s.alt); s.m.rotation.y += time * 9; if (t && close < 2) { if (!t.dead) { (s.flat ? puncture : spin)(t); if (s.from.bot && !t.bot) speak(s.from, 'haha') } s.t = 0 } if (s.t <= 0) scene.remove(s.m); return s.t > 0 })
   if (phase === 'race' && mode === 'knockout' && time >= cut) knockOut()
-  if (phase === 'race' && mode !== 'cruise') { const h = racers.filter(r => !r.bot); if (h.length ? h.every(r => r.done) : true) finish(); else if (mode === 'race' && h.some(r => r.done) && time - Math.min(...h.filter(r => r.done).map(r => r.done)) > 60) finish() }
+  if (phase === 'race' && mode !== 'cruise') { const h = racers.filter(r => !r.bot); alone = h.length ? 0 : alone + dt; if (h.length ? h.every(r => r.done) : alone > 15) finish(); else if (mode !== 'knockout' && h.some(r => r.done) && time - Math.min(...h.filter(r => r.done).map(r => r.done)) > 60) finish() }
 }
 function knockOut() {
   const o = order().filter(r => !r.gone), r = o.at(-1); cut += CUT; r.place = o.length; r.done = time; r.gone = true; r.m.g.visible = r.m.blob.visible = false; puff(r.pos, r.color, 40, 6, 9, 'paper'); ding(240, .4, 'sawtooth', .06, 90); tell(r, { buzz: 300 })
   if (o.length === 2) { o[0].place = 1; o[0].done = time } status()
 }
 function start() {
-  if (phase !== 'lobby') return; $('load').classList.add('gone'); if (!players.size) { if (cup?.go) { cup.go = false; lobby() } pop($('scan'), 'rotate(-4deg) scale(1.1)', 450); return $('about').textContent = 'Scan the code with your phone first, or press A or D to ride with the keyboard.' }
-  if (cup && cup.maps[cup.n] !== map) return travel(); const shaking = [...players.values()].some(p => p.mo) || cup?.go && cup.mo; clearRoad(); pace = shaking || mode === 'cruise' ? 1 : LAZY_CUT; cut = CUT // bots ease off if everyone is lazy
-  const ps = [...players.values()].slice(0, FIELD); cup?.riders.length ? sameField(ps) : field(ps); if (cup) { cup.go = false; score() } phase = 'count'; clock = 3.6; step(0); layout(); status(); racers.forEach(r => tell(r, { item: '' }))
+  if (phase !== 'lobby') return; $('load').classList.add('gone'); if (!players.size) { if (cup?.go) { cup.go = false; lobby() } pop($('scan'), 'rotate(-4deg) scale(1.1)', 450); return notice('Scan the code with your phone first, or press A or D to ride with the keyboard.') }
+  if (cup && cup.maps[cup.n] !== map) return travel(); if (!caller?.n) caller = null; const shaking = [...players.values()].some(p => p.mo) || cup?.go && cup.mo; clearRoad(); pace = shaking || mode === 'cruise' ? 1 : LAZY_CUT; cut = CUT // bots ease off if everyone is lazy
+  const ps = [...players.values()].slice(0, FIELD); cup?.riders.length ? sameField(ps) : field(ps); if (cup) { cup.go = false; score() } if (mode === 'alleycat') send(last5 = cat.draw(far ||= cat.spread(roam, GATES, roam.start), last5)); phase = 'count'; clock = hunt ? 11 : 3.6; step(0); layout(); status(); racers.forEach(r => tell(r, { item: '' }))
 }
 function finish() {
   if (cup && racers.every(r => r.bot)) return lobby() // everybody left: this race waits for them
-  phase = 'results'; clock = 10; const o = order(); o.forEach((r, k) => { r.place ||= k + 1; if (!r.done && mode === 'race') r.left = Math.max(10, Math.round((GOAL - r.prog) * DS / 10) * 10) })
-  const quick = racers.filter(r => r.laps.length && !r.bot).sort((a, b) => Math.min(...a.laps) - Math.min(...b.laps))[0]; foot = quick ? `${quick.name}'s ${roam ? 'time' : 'best lap'}: ${fmt(Math.min(...quick.laps))}${quick.best ? (top(quick.mo0)[0] === quick.best ? ', the new record here' : ', a new personal best') : ''}` : ''
+  phase = 'results'; clock = 10; const o = order(); if (hunt) o.sort((a, b) => !a.done && !b.done ? b.found.size - a.found.size : 0); o.forEach((r, k) => { r.place ||= k + 1; if (!r.done && mode === 'race') r.left = Math.max(10, Math.round((GOAL - r.prog) * DS / 10) * 10) })
+  const quick = racers.filter(r => r.laps.length && !r.bot).sort((a, b) => Math.min(...a.laps) - Math.min(...b.laps))[0], won = racers.filter(r => r.duel && !r.bot).sort((a, b) => margin(b) - margin(a))[0]; foot = (won ? `${players.size > 1 ? won.name : 'You'} beat ${won.duel.n}'s ghost by ${margin(won)} s\n` : '') + (quick ? `${quick.name}'s ${roam ? 'time' : 'best lap'}: ${fmt(Math.min(...quick.laps))}${quick.best ? (top(quick.mo0)[0] === quick.best ? ', the new record here' : ', a new personal best') : ''}` : '')
   if (cup) { cup.n++; score(); clock = boardTime() } results(); status(); const first = racers.find(r => r.place === 1); if (level === 'hard') earn(first, 'paint:holo'); if (RAIN) earn(first, 'lid:umbrella')
 }
 // ---------- the cup: the same eight riders on four maps, a board that adds up, a podium
@@ -492,31 +565,39 @@ let foot = '' // the line under the results
 function results() {
   const o = [...racers].sort((a, b) => a.place - b.place); layout()
   const b = document.createElement('b'); b.textContent = `${o[0].name} wins${LEVELS[level].name === 'Easy' ? '' : ' on ' + level}`
-  $('over').replaceChildren(b, ...o.map((r, k) => { const d = document.createElement('div'); if (!r.bot) d.className = 'me'; d.style.setProperty('--n', k); if (k < 3) d.style.setProperty('--m', MEDAL[k]); d.append(...[k + 1, null, r.name, r.done ? fmt(r.done) : r.left ? `${r.left} m to go` : 'Still riding'].map(x => { const s = document.createElement(x === null ? 'i' : 'span'); x === null ? s.style.background = r.color : s.textContent = x; return s })); return d }))
-  $('over').className = ''; if (foot) $('over').append(Object.assign(document.createElement('p'), { textContent: foot })); if (!GUEST) { const n = document.createElement('nav'); n.append(Object.assign(document.createElement('button'), { textContent: 'Race again', onclick: again }), Object.assign(document.createElement('button'), { id: 'back', textContent: 'Lobby', onclick: lobby })); $('over').append(n) } $('over').hidden = false; if (cup) prize(o)
+  $('over').replaceChildren(b, ...o.map((r, k) => { const d = document.createElement('div'); if (!r.bot) d.className = 'me'; d.style.setProperty('--n', k); if (k < 3) d.style.setProperty('--m', MEDAL[k]); d.append(...[k + 1, null, r.name, r.done ? fmt(r.done) : hunt ? `${r.found.size} of ${cat.STOPS} stops` : r.left ? `${miles(r.left)} to go` : 'Still riding'].map(x => { const s = document.createElement(x === null ? 'i' : 'span'); x === null ? s.style.background = r.color : s.textContent = x; return s })); return d }))
+  $('over').className = ''; if (foot) $('over').append(Object.assign(document.createElement('p'), { textContent: foot })); const kb = !GUEST && players.get('kb'), me = kb && racers.find(r => r.id === 'kb'); if (foot && me && offer(kb)) $('over').lastChild.append(sender(me.duel ? 'Send yours back' : 'Send my ghost')); if (!GUEST) { const n = document.createElement('nav'); n.append(Object.assign(document.createElement('button'), { textContent: 'Race again', onclick: again }), Object.assign(document.createElement('button'), { id: 'back', textContent: 'Lobby', onclick: lobby })); $('over').append(n) } $('over').hidden = false; if (cup) prize(o)
 }
 const fmt = t => `${t / 60 | 0}:${(t % 60).toFixed(2).padStart(5, '0')}`
-function choose(m, l) { if (phase !== 'lobby' || cup?.go) return; if (Object.hasOwn(MODES, m)) { cup = m === 'cup' ? cup || freshCup(map) : null; mode = cup ? 'race' : m; keepCup() } if (Object.hasOwn(LEVELS, l)) level = l; try { localStorage.blMode = cup ? 'cup' : mode; localStorage.blLevel = level } catch {} showChoice(); status() }
+function choose(m, l) { if (phase !== 'lobby' || cup?.go) return; if (Object.hasOwn(MODES, m)) { cup = m === 'cup' ? cup || freshCup(map) : null; mode = cup ? 'race' : m; keepCup() } if (Object.hasOwn(LEVELS, l)) level = l; try { if (m) localStorage.blMode = cup ? 'cup' : mode; localStorage.blLevel = level } catch {} if (mode === 'alleycat' && !roam) return go('city'); showChoice(); status() }
 function go(k) { if (k === map || phase !== 'lobby' || cup?.go) return; try { localStorage.blMap = k } catch {} location.reload() }
 function showChoice() {
   const on = running(), next = on ? cup.maps[cup.n] : map
   for (const [id, all, now, pick] of [['maps', MAPS, next, go], ['modes', MODES, cup ? 'cup' : mode, k => choose(k)], ['levels', LEVELS, level, k => choose('', k)], ['times', TIMES, TIME, k => { if (k === TIME || phase !== 'lobby') return; try { localStorage.blTime = k } catch {} location.reload() }]]) { if (!$(id).children.length) $(id).append(...Object.entries(all).map(([k, v]) => Object.assign(document.createElement('button'), { textContent: v.name || (Array.isArray(v) ? v[0] : v), value: k, onclick: () => pick(k), style: id === 'maps' ? `background-image:url(./card-${k}.jpg)` : '' }))); for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === now) }
   $('maps').className = cup ? 'cup' : ''; for (const b of $('maps').children) { const k = cup ? cup.maps.indexOf(b.value) : -1; if (k < 0) delete b.dataset.n; else b.dataset.n = k + 1; b.disabled = on; b.className = on && k >= 0 && k < cup.n ? 'done' : '' } // the order of the cup
   $('start').textContent = on ? `Race ${cup.n + 1} of ${RACES}` : 'Start'; $('start').className = on ? 'long' : ''
-  $('levels').hidden = mode === 'cruise'; $('about').textContent = on ? `Next: ${MAPS[next]}. Another mode ends the cup.` : cup ? MODES.cup[1] : MODES[mode][1] + (mode === 'race' ? [true, false].map(mo => { const b = top(mo)[0]; return b ? ` Best ${mo ? 'shaking' : 'lazy'} ${roam ? 'ride' : 'lap'}: ${b.n} ${fmt(b.t)}.` : '' }).join('') : '') + (storm ? storm.note : '')
+  $('levels').hidden = mode === 'cruise'; $('about').className = ''; $('about').textContent = on ? `Next: ${MAPS[next]}. Another mode ends the cup.` : cup ? MODES.cup[1] : MODES[mode][1] + (mode === 'race' ? [true, false].map(mo => { const b = top(mo)[0]; return b ? ` Best ${mo ? 'shaking' : 'lazy'} ${roam ? 'ride' : 'lap'}: ${b.n} ${fmt(b.t)}.` : '' }).join('') : '') + (storm ? storm.note : ''); gossip()
 }
-function lobby() { pause(false); phase = 'lobby'; if (cup && !cup.go && !running()) cup = freshCup(map); keepCup(); field([]); $('over').hidden = true; layout(); showChoice(); status() }
+function lobby() { pause(false); phase = 'lobby'; tired(); if (cup && !cup.go && !running()) cup = freshCup(map); keepCup(); field([]); $('over').hidden = true; layout(); settle(); showChoice(); status() }
 
 // ---------- the lobby: everyone's bike on show while they pick skins and parts
-const parked = new Map() // id -> { m, key, turn }
+const parked = new Map() // id -> { m, key, turn, v, lean, slide }
+let trying // the word over whoever tries out the controls
 function show(dt) {
   const ps = phase === 'lobby' ? [...players.values()] : []
   for (const [id, s] of parked) if (!ps.some(p => p.id === id)) { s.m.free(); parked.delete(id) }
   if (stage.road && phase === 'lobby') for (const r of racers) r.m.g.visible = r.m.blob.visible = !ps.length // nobody rides through the lineup
   ps.forEach((p, k) => {
-    const key = p.name + JSON.stringify(p.look); let s = parked.get(p.id); if (s?.key !== key) { const m = makeBike(p.name, p.look); s?.m.free(); parked.set(p.id, s = { m, key, turn: 1 }); pedal(m, 1.2) }
+    const key = p.name + JSON.stringify(p.look); let s = parked.get(p.id); if (s?.key !== key) { const m = makeBike(p.name, p.look); s?.m.free(); parked.set(p.id, s = { m, key, turn: 1, v: 0, lean: 0, slide: 0 }); pedal(m, 1.2) }
     s.turn *= Math.exp(-dt * 2.6); const l = (k - (ps.length - 1) / 2) * (ps.length > 4 ? 2.3 : 2.9), x = stage.x + Math.cos(stage.a) * l, z = stage.z - Math.sin(stage.a) * l; if (s.turn > .97) puff({ x, y: stage.y + 1, z }, p.color, 5, 3, 3, 'spark')
     s.m.g.position.set(x, stage.y, z); s.m.g.rotation.y = stage.a + .95 + Math.sin(performance.now() / 1700 + k) * .16 + s.turn * Math.PI * 2; cast(s.m, x, stage.y, z); s.m.blob.position.set(x, stage.y + .04, z); s.m.blob.rotation.y = s.m.g.rotation.y; s.m.tag.scale.set(1.7, .425, 1); s.m.tag.position.y = 3 + (TALL[p.look.lid] || 0); flap(s.m, dt, 6, s.turn > .3 ? 1 : 0)
+    // your bike does what your phone does, by the rules of the race
+    const q = p.in || {}, slip = (q.mo ? !q.p : q.s) && (q.s || s.v > 5), drift = slip && Math.abs(q.x) > .25 ? Math.sign(q.x) : 0, e = w => 1 - Math.exp(-dt * w), a = s.m.g.rotation.y, w = a - s.slide
+    s.v = slip ? s.v * Math.exp(-dt * (drift ? SKID_TURN : SKID)) : s.v + ((q.p || 0) * SPEED - s.v) * e(2); if (!slip && s.v > .1) pedal(s.m, s.v * dt)
+    s.lean += ((drift * .62 || clamp(q.x || 0, -1, 1) * .38) - s.lean) * e(9); s.m.b.rotation.z = s.lean; s.slide += ((drift * .35 || (slip ? Math.sin(performance.now() / 111) * .16 : 0)) - s.slide) * e(12)
+    for (const o of [s.m.g, s.m.blob]) { o.rotation.y = w; o.position.x += (Math.sin(a) - Math.sin(w)) * .85; o.position.z += (Math.cos(a) - Math.cos(w)) * .85 } // the front wheel stays where it is
+    if (slip && Math.random() < dt * 45) { const n = screens, d = rnd(.9, 2.1); screens = 0; puff({ x: s.m.g.position.x - Math.sin(w) * d, y: stage.y, z: s.m.g.position.z - Math.cos(w) * d }, '#d9dcec', 1, .7, 3.4, 'smoke', 1.4); screens = n } // so the smoke stays here too. It trails behind the wheel and rises, or the rider and the menu hide it
+    if (p.learn && !s.word) s.m.g.add(s.word = (trying ||= label('Practicing', '#fff')).clone()); if (s.word) { s.word.visible = p.learn; s.word.scale.set(1.36, .34, 1); s.word.position.y = s.m.tag.position.y + .35 }
   })
 }
 
@@ -527,9 +608,9 @@ function layout() {
   if (fame && fame.g.visible !== (phase === 'podium')) { fame.g.visible = !fame.g.visible; renderer.shadowMap.needsUpdate = true } const live = phase === 'lobby' || ended() ? [] : racers.filter(here), n = Math.max(1, live.length), c = n < 3 ? 1 : n < 5 ? 2 : n < 7 ? 3 : 4, rows = Math.ceil(n / c)
   document.body.classList.toggle('racing', phase !== 'lobby'); document.body.classList.toggle('many', n > 1)
   views = Array.from({ length: c * rows }, (_, k) => ({ r: live[k] || null, x: k % c / c, y: (k / c | 0) / rows, w: 1 / c, h: 1 / rows, cam: new THREE.PerspectiveCamera(68, 1, roam ? .5 : .3, extra.far || 1500) }))
-  $('views').replaceChildren(...views.map(v => { const d = document.createElement('div'); d.className = v.x ? 'view' : 'view left'; Object.assign(d.style, { left: v.x * 100 + '%', top: v.y * 100 + '%', width: v.w * 100 + '%', height: v.h * 100 + '%' }); if (!v.r) return d
-    d.innerHTML = `<i class="rush"></i><div class="tl"><div class="lap"><b></b><span></span></div><div class="best"></div><ol class="tower"></ol></div><div class="card${v.r.id === 'kb' ? ' kb' : ''}"><i>${ICON.none}</i><b></b><small><kbd>E</kbd></small></div><div class="pos"><b></b><span></span></div><div class="meter"><b></b><span>mph</span><i><s></s></i></div><div class="big"><span></span><small></small></div><div class="lamps" data-n="off"><i></i><i></i><i></i></div><div class="wins" role="status"></div>`
-    const q = c => d.querySelector(c); v.hud = { d, lap: q('.lap b'), time: q('.lap span'), best: q('.best'), tower: q('.tower'), card: q('.card'), pos: q('.pos'), meter: q('.meter'), big: q('.big'), lamps: q('.lamps'), wins: q('.wins'), next: 0 }; return d }))
+  $('views').replaceChildren(...views.map(v => { const d = document.createElement('div'); d.className = v.x ? v.y && c === 2 ? 'view low' : 'view' : 'view left'; Object.assign(d.style, { left: v.x * 100 + '%', top: v.y * 100 + '%', width: v.w * 100 + '%', height: v.h * 100 + '%' }); if (!v.r) return d
+    d.innerHTML = `<i class="rush"></i><div class="tl"><div class="lap"><b></b><span></span></div><div class="best"></div><div class="duel" hidden><span></span><b></b></div><ol class="tower"></ol></div><div class="card${v.r.id === 'kb' ? ' kb' : ''}"><i>${ICON.none}</i><b></b><small><kbd>E</kbd></small></div>${hunt ? `<ol class="stops">${hunt.g.map((g, k) => `<li style="--c:${cat.TINT[k]}"><b>${k + 1}</b><span>${g.n}</span><em></em></li>`).join('')}</ol>` : ''}<div class="pos"><b></b><span></span></div><div class="meter"><b></b><span>mph</span><i><s></s></i></div><div class="big"><span></span><small></small></div><div class="lamps" data-n="off"><i></i><i></i><i></i></div><div class="wins" role="status"></div>`
+    const q = c => d.querySelector(c); v.hud = { d, lap: q('.lap b'), time: q('.lap span'), best: q('.best'), duel: q('.duel'), tower: q('.tower'), card: q('.card'), pos: q('.pos'), meter: q('.meter'), big: q('.big'), lamps: q('.lamps'), wins: q('.wins'), stops: q('.stops'), next: 0, tick: 0 }; return d }))
   $('map').hidden = !live.length; $('end').hidden = phase === 'lobby' || mode !== 'cruise'; cheer()
 }
 const fit = () => { const m = cv.parentElement; W = m.clientWidth; H = m.clientHeight; lens.size(W, H) }; fit(); new ResizeObserver(fit).observe(cv.parentElement)
@@ -540,7 +621,7 @@ function look(v, dt) {
   if (phase === 'podium') return honorLook(v.cam); const c = v.cam, r = v.r && !v.r.gone ? v.r : phase !== 'lobby' && order()[0]
   if (!r && players.size) { const n = players.size, d = 4.9 + n * 2.05, a = stage.a + Math.sin(performance.now() / 5200) * .1; c.fov = 48; c.position.set(stage.x + Math.sin(a) * d, stage.y + 1.9 + n * .12, stage.z + Math.cos(a) * d); c.lookAt(stage.x, stage.y + 1.45 + n * .1, stage.z); c.setViewOffset(W, H, 0, H * .11, W, H); return }
   if (!r) { c.fov = 68; const F = roam ? roam.tour : P, M = F.length, on = roam ? i => clamp(i, 0, M - 1) : at, q = performance.now() / 1000 * 26 % M, sm = (d, h) => { tmp.set(0, 0, 0); for (let k = -4; k <= 4; k++) { const f = q + d + k * 7, a = F[on(Math.floor(f))], b = F[on(Math.floor(f) + 1)], e = f - Math.floor(f); tmp.x += (a.x + (b.x - a.x) * e) / 9; tmp.y += (a.y + (b.y - a.y) * e) / 9; tmp.z += (a.z + (b.z - a.z) * e) / 9 } tmp.y += h; return tmp }; c.position.copy(sm(0, roam ? 26 : 19)); c.lookAt(sm(75, 3)); return }
-  if (phase === 'results') { const a = r.yaw + .55 + (10 - clock) * .07; c.fov = 46; const x = r.pos.x + Math.sin(a) * 6.4, z = r.pos.z + Math.cos(a) * 6.4; c.position.set(x, Math.max(r.pos.y, (roam && roam.deck(x, z, r.pos.y)?.y) || 0) + 1.7, z); c.lookAt(r.pos.x, r.pos.y + 1.35, r.pos.z); c.setViewOffset(W, H, W * .2, 0, W, H); return } // the winner's lap of honor
+  if (phase === 'results') { const a = r.yaw + .55 + (10 - clock) * .07; c.fov = 46; const x = r.pos.x + Math.sin(a) * 6.4, z = r.pos.z + Math.cos(a) * 6.4, up = roam && (roam.hit(x, z, 1.8) || traffic.some(c => Math.hypot(c.x - x, c.z - z) < c.h + 1.2)) ? 3 : 1.7; v.up ??= 1.7; v.up += (up - v.up) * Math.min(1, dt * (up > v.up ? 9 : 1.5)); c.position.set(x, Math.max(r.pos.y, (roam && roam.deck(x, z, r.pos.y)?.y) || 0) + v.up, z); c.lookAt(r.pos.x, r.pos.y + 1.35, r.pos.z); c.setViewOffset(W, H, W * .2, 0, W, H); return } // the winner's lap of honor, over the parked cars where there are any
   const k = r.cam ||= { a: r.yaw, t: r.yaw, y: r.pos.y, f: 66, r: 0 }, e = q => 1 - Math.exp(-dt * q)
   k.t += wrap((r.spin ? r.mv : r.yaw + wrap(r.mv - r.yaw) * .5) - k.t) * e(r.wall ? 5 : 14); k.a += wrap(k.t - k.a) * e(r.wall ? 5 : 10); k.y += (r.pos.y - (r.sink || 0) - k.y) * e(r.dead ? 1 : 9); k.f += (62 + 9 * clamp(r.v / SPEED, 0, 1.1) + (r.boost ? 13 : 0) - k.f) * e(3.5); k.r += (calm ? 0 : (r.air ? 0 : r.lean * .075) - k.r) * e(4)
   const swing = phase === 'count' && !calm ? smooth((clock - .7) / 2.6) : 0, A = k.a + swing * 2.3
@@ -553,7 +634,8 @@ const MEDAL = ['#ffc928', '#dfe6f2', '#f0a169']
 const reel = replay({ P, Rt, at, hy, lim, gap, open, slope, head, DS, GOAL, RATE, roam, traffic, boxes, puff, fmt, suffix }) // the last seconds again in slow motion, before the results
 function hud(v) {
   const r = v.r, h = v.hud; if (!r) return; const wrong = !roam && Math.cos(r.mv - ways[r.alt].head[r.i]) < -.4, go = phase === 'race', rank = r.rank || FIELD, cruise = mode === 'cruise'
-  put(h.lap, lapText(r)); put(h.time, mode === 'knockout' ? `Next out in ${Math.max(0, Math.ceil(cut - time))}` : fmt(r.done || time)); put(h.best, roam ? spot(r) : r.ghost ? `Best lap ${fmt(r.ghost.t)}${r.ghost.n === r.name ? '' : ' ' + r.ghost.n}` : '')
+  put(h.lap, lapText(r)); put(h.time, mode === 'knockout' ? `Next out in ${Math.max(0, Math.ceil(cut - time))}` : fmt(r.done || time)); put(h.best, roam ? spot(r) : '')
+  const g = go && !r.done && r.ghost; if (h.duel.hidden !== !g) h.duel.hidden = !g; if (g && performance.now() > h.tick) { h.tick = performance.now() + 250; const s = late(r); put(h.duel.children[0], `${g !== rival && g.n === r.name ? roam ? 'Best time' : 'Best lap' : g.n} ${fmt(g.t)}`); if (s !== null) { put(h.duel.children[1], (s < 0 ? '−' : '+') + Math.abs(s).toFixed(1)); h.duel.className = s > 0 ? 'duel late' : 'duel' } }
   h.pos.hidden = cruise; const was = +h.pos.children[0].textContent; if (put(h.pos.children[0], String(rank))) { if (was && go) h.pos.children[0].animate([{ color: rank < was ? '#5cf08a' : '#ff5a6e' }, { color: rank < was ? '#5cf08a' : '#ff5a6e', offset: .5 }, {}], 900); put(h.pos.children[1], `${suffix(rank).slice(1)}\n/${FIELD}`); h.pos.style.setProperty('--c', MEDAL[rank - 1] || '#fff'); pop(h.pos, 'skewX(-8deg) scale(1.35)') }
   const it = go && !r.done && jump(r) ? 'trick' : r.item; if (h.item !== it) { h.item = it; h.card.children[0].innerHTML = ICON[it || 'none']; h.card.children[1].textContent = it ? TEXT[it] : ''; h.card.classList.toggle('full', !!it); if (it) pop(h.card, 'rotate(-14deg) scale(.5)', 380) }
   // the bar: how hard you shake, or how fast you go when it pedals for you. In a skid it is the boost you are saving up
@@ -561,13 +643,27 @@ function hud(v) {
   put(h.meter.children[0], String(Math.round(r.v * RATE * 2.237))); h.d.classList.toggle('fast', r.boost > 0)
   const say = phase === 'count' ? String(clock > 3 ? '' : Math.ceil(clock)) : go && r.in.mo && !r.in.p && r.v < 4 && !r.dead && !r.done && !r.gone && own && (GUEST ? pad && r.name === nameOf() : r.id === 'kb') ? 'Tap W' : go && time < .9 ? 'Go' : go && r.gone ? 'Out' : go && r.flash && time - r.flash.t < 2.2 ? r.flash.text : go && r.done ? suffix(r.place) + ' place' : r.dead ? fell : r.flat > 4 ? 'Flat tire' : r.birds > 4.5 ? 'Pigeons' : shots.some(s => s.flat && s.to === r && r.prog - s.prog < 150) ? 'Incoming' : wrong && go ? 'Wrong way' : mode === 'knockout' && go && cut - time < 5 && r.rank === alive().length ? 'Last place' : ''
   v.said = !!say; put(h.big.children[1], say && (r.flash && say === r.flash.text ? r.flash.sub : go && r.done && !r.gone && fmt(r.done)) || ''); const lit = phase === 'count' ? String(clamp(4 - Math.ceil(clock), 0, 3)) : go && time < 1.1 ? 'go' : 'off'; if (h.lamps.dataset.n !== lit) h.lamps.dataset.n = lit
-  if (put(h.big.children[0], say) && say) { h.big.classList.toggle('num', say.length < 3); pop(h.big, 'scale(1.7)', 320) }
+  if (put(h.big.children[0], say) && say) { h.big.classList.toggle('num', say.length < 3); h.big.classList.toggle('long', say.length > 13); pop(h.big, 'scale(1.7)', 320) }
   if (!cruise && views.length === 1 && performance.now() > h.next) { h.next = performance.now() + 250; tower(h.tower, r) }
+  if (hunt && performance.now() > h.tick) { h.tick = performance.now() + 500; ticks(h.stops, r) }
+}
+const miles = m => m < 300 ? `${Math.round(m * .328) * 10} ft` : `${(m / 1609).toFixed(m < 1609 ? 2 : 1)} mi`, ticks = (el, r) => hunt.g.forEach((g, k) => { const li = el.children[k], got = r.found.has(g.s), c = got ? 'got' : k === r.aim ? 'on' : '', d = hunt.left[k][r.i]; if (li.className !== c) { li.className = c; if (got) pop(li, 'scale(1.5)', 400) } if (got || d < 1e8) put(li.children[2], got ? '' : miles(d)) }) // the stops this rider has, and by street how far the others are
+let planned = false, alone = 0
+function manifest() { // the card before the start: where the five are and where you are, for as long as the clock is over four
+  const el = $('plan'), on = phase === 'count' && clock > 4 && hunt || false; if (on) el.querySelector('s')?.style.setProperty('transform', `scaleX(${clamp((clock - 4) / 7, 0, 1).toFixed(3)})`); if (on === planned) return; planned = on
+  if (!on) { if (calm || phase !== 'count') el.hidden = true; else el.animate([{}, { opacity: 0, transform: 'translateY(-60%) rotate(-7deg)' }], { duration: 380, easing: 'cubic-bezier(.6,-.2,.8,.5)' }).onfinish = () => el.hidden = !planned; return }
+  el.innerHTML = `<div><canvas></canvas><section><h2>Manifest</h2><p>Any order, any streets</p><ol>${hunt.g.map((g, k) => `<li style="--c:${cat.TINT[k]}"><b>${k + 1}</b><span>${g.n}<small>${[roam.edges[roam.E[g.i]].n, miles(hunt.left[k][roam.start])].filter(Boolean).join(', ')}</small></span></li>`).join('')}</ol><i><s></s></i></section></div>`; el.hidden = false; if (!calm) el.firstChild.animate([{ transform: 'translateY(60%) rotate(9deg)', opacity: 0 }, {}], { duration: 450, easing: 'cubic-bezier(.2,1.3,.4,1)' })
+  const q = el.querySelector('canvas'), d = Math.min(2, devicePixelRatio || 1), w = q.width = q.clientWidth * d, h = q.height = q.clientHeight * d, c = q.getContext('2d'), s = h * .115, all = [...hunt.g, { x: roam.X[roam.start], z: roam.Z[roam.start] }], xs = all.map(g => g.x), zs = all.map(g => g.z), lo = Math.min(...xs), top = Math.min(...zs), k = Math.min((w - s * 1.6) / (Math.max(...xs) - lo), (h - s * 1.9) / (Math.max(...zs) - top)), ox = w / 2 - (lo + Math.max(...xs)) / 2 * k, oy = Math.min(-(roam.Z0 + 130) * k, (h + s * .45) / 2 - (top + Math.max(...zs)) / 2 * k)
+  c.fillStyle = '#d9d2c4'; c.fillRect(0, 0, w, h); c.fillStyle = '#5eacc7'; c.fillRect(roam.X1 * k + ox - 1, 0, w, h); c.imageSmoothingQuality = 'high'; c.drawImage(atlas, roam.X0 * k + ox, roam.Z0 * k + oy, (roam.X1 - roam.X0) * k, (roam.Z1 - roam.Z0) * k)
+  const { x, z } = all[5], X = x * k + ox, Y = z * k + oy, r = s * .15; for (const [q, f] of [[r * 1.5, INK], [r * 1.2, '#fff'], [r * .8, '#ff5c93']]) { c.fillStyle = f; c.beginPath(); c.arc(X, Y, q, 0, 7); c.fill() } c.font = `700 ${s * .3}px Rubik,system-ui,sans-serif`; c.textAlign = 'center'; const tw = c.measureText('Start').width + s * .3; c.fillStyle = INK; c.beginPath(); c.roundRect(X - tw / 2, Y + r * 1.9, tw, s * .44, s * .1); c.fill(); c.fillStyle = '#fff'; c.fillText('Start', X, Y + r * 1.9 + s * .32)
+  const pins = hunt.g.map((g, i) => ({ i, x: g.x * k + ox, y: g.z * k + oy, a: 0 })), head = p => [p.x + Math.sin(p.a) * s * .63, p.y - Math.cos(p.a) * s * .63]
+  for (let n = 0; n < 40; n++) for (const p of pins) for (const q of pins) { const [x, y] = head(p), [X, Y] = head(q); if (p !== q && Math.hypot(x - X, y - Y) < s * .74) p.a = clamp(p.a + ((x - X || p.i - q.i) > 0 ? .02 : -.02), -.75, .75) } // neighbors lean apart, so every number can be read
+  for (const p of pins.sort((a, b) => a.y - b.y)) { c.save(); c.translate(p.x, p.y); c.rotate(p.a); cat.pin(c, p.i, 0, 0, s, INK); c.restore() }
 }
 const spot = r => { const n = roam.edges[roam.E[r.i]].n, a = roam.area(r.pos.x, r.pos.z); return r.gy > 2 ? 'Expressway' : [n, a].filter(Boolean).join(', ') }
 function tower(el, me) { // everybody in order, like the timing board on TV
   const o = order(); while (el.children.length < o.length) { const li = document.createElement('li'); li.append(...['b', 'i', 'span', 'span'].map(t => document.createElement(t))); el.append(li) }
-  o.forEach((r, k) => { const li = el.children[k], [n, c, name, gap] = li.children; li.className = r === me ? 'me' : ''; put(n, String(k + 1)); c.style.background = r.color; put(name, r.name); put(gap, r.gone ? 'Out' : r.done ? fmt(r.done) : k ? '+' + (Math.max(0, o[0].prog - r.prog) * DS / (SPEED * RATE)).toFixed(1) : 'Leader')
+  o.forEach((r, k) => { const li = el.children[k], [n, c, name, gap] = li.children; li.className = r === me ? 'me' : ''; put(n, String(k + 1)); c.style.background = r.color; put(name, r.name); put(gap, r.gone ? 'Out' : r.done ? fmt(r.done) : hunt ? `${r.found.size}/${cat.STOPS}` : k ? '+' + (Math.max(0, o[0].prog - r.prog) * DS / (SPEED * RATE)).toFixed(1) : 'Leader')
     if ((r.row ?? k) !== k && !calm) li.animate([{ transform: `skewX(-8deg) translateY(${(r.row - k) * 100}%)` }, {}], { duration: 300, easing: 'ease-out' }); r.row = k })
 }
 const mg = $('map').getContext('2d'), bx = P.reduce((b, p) => [Math.min(b[0], p.x), Math.min(b[1], p.z), Math.max(b[2], p.x), Math.max(b[3], p.z)], [1e9, 1e9, -1e9, -1e9]), ms = Math.min(420 / (bx[2] - bx[0]), 340 / (bx[3] - bx[1])), mx = p => [20 + (p.x - bx[0]) * ms, 20 + (p.z - bx[1]) * ms]
@@ -579,14 +675,18 @@ function roamMap() {
   c.clearRect(0, 0, 460, 380); c.save(); c.beginPath(); c.roundRect(8, 8, 444, 364, 34); c.fillStyle = '#d9d2c4'; c.fill(); c.clip(); c.translate(230, one ? 235 : 190); c.scale(k, k); c.rotate(turn); c.translate(-x, -z); c.drawImage(atlas, roam.X0, roam.Z0, roam.X1 - roam.X0, roam.Z1 - roam.Z0); c.lineJoin = c.lineCap = 'round'
   if (guide.length && mode !== 'cruise') { c.strokeStyle = '#ff5c93'; c.lineWidth = 9 / k; c.beginPath(); for (const p of guide) c.lineTo(p[0], p[1]); c.stroke() }
   const dot = (x, z, r, a, b) => { c.beginPath(); c.arc(x, z, r / k, 0, 7); c.fillStyle = a; c.strokeStyle = INK; c.lineWidth = 5 / k; c.fill(); c.stroke(); if (b) { c.beginPath(); c.arc(x, z, r * .6 / k, 0, 7); c.fillStyle = b; c.fill() } }
-  for (const s of roam.SIGHTS) dot(s.x, s.z, 9, us.some(r => r.found.has(s)) ? '#2fd0c0' : '#ffc928'); for (const r of order().reverse().sort((a, b) => !!a.id - !!b.id)) if (!r.gone) dot(r.pos.x, r.pos.z, r.id ? 16 : 8, r.id ? '#fff' : r.color, r.id && r.color)
+  if (!hunt) for (const s of roam.SIGHTS) dot(s.x, s.z, 9, us.some(r => r.found.has(s)) ? '#2fd0c0' : '#ffc928'); for (const r of order().reverse().sort((a, b) => !!a.id - !!b.id)) if (!r.gone) dot(r.pos.x, r.pos.z, r.id ? 16 : 8, r.id ? '#fff' : r.color, r.id && r.color)
   c.restore(); c.beginPath(); c.roundRect(8, 8, 444, 364, 34); c.strokeStyle = INK; c.lineWidth = 10; c.stroke()
+  if (!hunt) return; const cy = one ? 235 : 190, put = [] // a stop outside the window sits on its edge, and next to another one that is there already
+  hunt.g.forEach((g, i) => { if (us.every(r => r.found.has(g.s))) return; const a = (g.x - x) * k, b = (g.z - z) * k, X = a * Math.cos(turn) - b * Math.sin(turn), Y = a * Math.sin(turn) + b * Math.cos(turn), f = Math.min(1, 192 / Math.abs(X), (Y < 0 ? cy - 38 : 342 - cy) / Math.abs(Y)), q = { x: 230 + X * f, y: cy + Y * f }, side = Math.abs(X * f) > 191 ? 'y' : 'x', o = f < 1 && put.find(o => Math.hypot(o.x - q.x, o.y - q.y) < 40)
+    if (o) { const s = q[side] < o[side] ? -1 : 1; for (let n = 0; n < 4 && put.some(o => Math.hypot(o.x - q.x, o.y - q.y) < 40); n++) q[side] += 42 * s; q.x = clamp(q.x, 38, 422); q.y = clamp(q.y, 38, 342) } put.push(q); c.drawImage(chips, i * 64, 0, 64, 64, q.x - 24, q.y - 24, 48, 48) })
 }
+const chips = roam && paint(320, 64, c => { for (let k = 0; k < cat.STOPS; k++) cat.pin(c, k, k * 64 + 32, 84, 82, INK, false) }).image
 // the way to the finish: pink chevrons on the street, and a line on the small map
 let guide = []; const CH = 14, arrow = roam && (() => { const g = new THREE.Shape([[-1.5, -1], [0, .5], [1.5, -1], [1.5, 0], [0, 1.5], [-1.5, 0]].map(p => new THREE.Vector2(...p))), m = inst(new THREE.ShapeGeometry(g).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ff5c93', transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false }), Array(CH * 8).fill([0, -99, 0]), false); m.renderOrder = 2; return m })()
 function lead2(now) {
   const us = mode === 'cruise' || phase === 'lobby' || ended() ? [] : racers.filter(r => here(r) && !r.gone && !r.done); let n = 0
-  for (const r of us) { if (!r.way || now > r.way.t) { const p = roam.route(r.i, roam.finish); r.way = { p, t: now + 900 + us.length * 300 }; if (r === us[0]) guide = p } const p = r.way.p; let b = 1e9, k = 0; for (let j = 0; j < Math.min(60, p.length); j++) { const d = (p[j][0] - r.pos.x) ** 2 + (p[j][1] - r.pos.z) ** 2; if (d < b) { b = d; k = j } } for (let j = Math.ceil((k + 6) / 6) * 6; j < p.length - 1 && j < k + 84; j += 6) { md.position.set(p[j][0], .08, p[j][1]); md.rotation.set(0, Math.atan2(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1]), 0); md.updateMatrix(); arrow.setMatrixAt(n++, md.matrix) } }
+  for (const r of us) { if (hunt && !r.auto && !(missing(r) >> r.aim & 1)) r.way = null; if (!r.way || now > r.way.t) { if (hunt && !r.auto) r.aim = cat.next(hunt.ways, hunt.left, r.i, missing(r), 0, k => k === r.aim ? -150 : 0); const p = roam.route(r.i, hunt ? hunt.g[Math.max(0, r.aim)].i : roam.finish); r.way = { p, t: now + 900 + us.length * 300 }; if (r === us[0]) guide = p } const p = r.way.p; let b = 1e9, k = 0; for (let j = 0; j < Math.min(60, p.length); j++) { const d = (p[j][0] - r.pos.x) ** 2 + (p[j][1] - r.pos.z) ** 2; if (d < b) { b = d; k = j } } for (let j = Math.ceil((k + 6) / 6) * 6; j < p.length - 1 && j < k + 84; j += 6) { md.position.set(p[j][0], .08, p[j][1]); md.rotation.set(0, Math.atan2(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1]), 0); md.updateMatrix(); arrow.setMatrixAt(n++, md.matrix) } }
   arrow.count = n; arrow.instanceMatrix.needsUpdate = true; if (!us.length) guide = []
 }
 function minimap() {
@@ -597,6 +697,7 @@ function minimap() {
   for (const r of order().reverse().sort((a, b) => !!a.id - !!b.id)) { if (r.gone) continue; mg.fillStyle = r.id ? '#fff' : r.color; mg.strokeStyle = INK; mg.lineWidth = 5; const q = mx(r.pos); mg.beginPath(); mg.arc(...q, r.id ? 17 : 8, 0, 7); mg.fill(); mg.stroke(); if (r.id) { mg.fillStyle = r.color; mg.beginPath(); mg.arc(...q, 10, 0, 7); mg.fill() } }
 }
 // pigeons: a flock that will not leave somebody alone, right where their camera looks
+if (roam) signs = cat.signs({ THREE, scene, paint, mat, box, cyl, shape: l => shape(l), INK, NIGHT, post: roam.post })
 const FLOCK = 20, bd = new THREE.Object3D(), shape = parts => { // parts: [geometry, color]
   const pos = [], nor = [], col = []; for (const [g0, c] of parts) { const g = g0.index ? g0.toNonIndexed() : g0; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); tmpC.set(c); for (let i = 0; i < g.attributes.position.count; i++) col.push(tmpC.r, tmpC.g, tmpC.b) }
   const g = new THREE.BufferGeometry(); for (const [k, l] of [['position', pos], ['normal', nor], ['color', col]]) g.setAttribute(k, new THREE.Float32BufferAttribute(l, 3)); return g }
@@ -632,38 +733,41 @@ function draw(dt) {
   float(dt * reel.pace); dots.material.uniforms.tall.value = lens.film.height * views[0].h * (reel.on ? .5 / Math.tan(views[0].cam.fov / 114.6) : .75)
   for (const v of views) {
     look(v, dt); v.cam.aspect = v.w * W / (v.h * H); v.cam.updateProjectionMatrix()
-    haunt(v.r); v.cam.updateMatrixWorld(); const seen = []
-    for (const r of phase === 'podium' ? [] : [...racers].sort((a, b) => a.m.g.position.distanceToSquared(v.cam.position) - b.m.g.position.distanceToSquared(v.cam.position))) { const d = r.m.g.position.distanceTo(v.cam.position), t = r.m.tag, on = phase !== 'results' && !r.gone && r !== v.r && d > 8 && d < 60, z = clamp(d / 16, .8, 1.6); if (r.m.say?.visible) { r.m.say.position.y = r === v.r ? 2.35 : 2.9 + z * .4; r.m.say.scale.setScalar(1.75 * z * r.m.big) } if (!(t.visible = on)) continue; t.scale.set(3, .75, 1).multiplyScalar(z)
+    haunt(v.r); v.cam.updateMatrixWorld(); const seen = hunt ? signs.view(v.cam, views.indexOf(v), v.w * W, v.h * H, reel.on || !v.r || ended() ? 0 : missing(v.r), v.r?.aim, calm ? 0 : t) : []
+    for (const r of phase === 'podium' ? [] : [...racers, ...rival?.m.g.visible ? [rival] : []].sort((a, b) => a.m.g.position.distanceToSquared(v.cam.position) - b.m.g.position.distanceToSquared(v.cam.position))) { const d = r.m.g.position.distanceTo(v.cam.position), t = r.m.tag, on = phase !== 'results' && !r.gone && r !== v.r && d > 8 && d < 60, z = clamp(d / 16, .8, 1.6); if (r.m.say?.visible) { r.m.say.position.y = r === v.r ? 2.35 : 2.9 + z * .4; r.m.say.scale.setScalar(1.75 * z * r.m.big) } if (!(t.visible = on)) continue; t.scale.set(3, .75, 1).multiplyScalar(z)
       tmp.copy(r.m.g.position); tmp.y += 3.05; tmp.project(v.cam); const wide = 1.5 * z / d, near = Math.min(1, ...seen.map(q => Math.max(Math.abs(q.x - tmp.x) * v.cam.aspect / (wide + q.w), Math.abs(q.y - tmp.y) / (wide * .42)))); const side = wide / v.cam.aspect; t.material.opacity = v.r && views.length === 1 && tmp.y > .02 && tmp.x - side < -.5 || v.r && (tmp.y > .55 && tmp.x + side > .74 || v.said && tmp.y > -.1 && Math.abs(tmp.x) < .5) ? 0 : clamp((60 - d) / 15, 0, 1) * clamp((near - .45) * 2.5, 0, 1); seen.push({ x: tmp.x, y: tmp.y, w: wide }) }
     const me = reel.eye || (phase === 'podium' ? beam : v.r && !v.r.gone ? v.r : phase !== 'lobby' && order()[0]); fade.value = me && !ended() ? Math.min(4.4, v.cam.position.distanceTo(me.pos) - 2.4) : 0
     for (const r of racers) { const on = r.m.g.position.distanceTo(v.cam.position) > fade.value; for (const o of r.m.fx) o.visible = on }
     if (torch) { torch.intensity = reel.on || phase === 'podium' ? 5 : me ? 28 : 0; if (me) { const x = Math.sin(me.yaw), z = Math.cos(me.yaw); torch.position.set(me.pos.x + x * .8, me.pos.y + 4.2, me.pos.z + z * .8); torch.target.position.set(me.pos.x + x * 22, me.pos.y, me.pos.z + z * 22) } }
     extra.view?.(v.cam, views.indexOf(v), views.length); lens.shoot(scene, v.cam, v.x, 1 - v.y - v.h, v.w, v.h); extra.seen?.(); hud(v)
   }
+  manifest()
   lens.develop(Math.round(1 / views[0].h), dt / RATE); minimap()
 }
 
 // ---------- phones
 const tell = (r, m) => r.id && !GUEST && ws?.readyState === 1 && ws.send(JSON.stringify({ to: r.id, m }))
-const lapText = r => mode === 'cruise' && roam ? `${r.found.size}/${roam.SIGHTS.length} found` : mode === 'cruise' ? (Math.max(0, r.prog) * DS / 1000).toFixed(1) + ' km' : roam && mode === 'race' ? (Math.max(0, GOAL - r.prog) * DS / 1000).toFixed(1) + ' km to go' : mode === 'knockout' ? alive().length + ' left' : `Lap ${clamp(Math.floor(r.prog / N) + 1, 1, LAPS)}/${LAPS}`
+const lapText = r => hunt ? `${r.found.size}/${cat.STOPS} stops` : mode === 'cruise' && roam ? `${r.found.size}/${roam.SIGHTS.length} found` : mode === 'cruise' ? miles(Math.max(0, r.prog) * DS) : roam && mode === 'race' ? miles(Math.max(0, GOAL - r.prog) * DS) + ' to go' : mode === 'knockout' ? alive().length + ' left' : `Lap ${clamp(Math.floor(r.prog / N) + 1, 1, LAPS)}/${LAPS}`
 function status(small) {
   if (GUEST) return; if (screens && !small) shareAll(); const kb = players.get('kb'); if (kb && !small) { $('shop').style.setProperty('--c', kb.color); shop.set(stock(kb.name), kb.look) } if (phase !== 'lobby') $('shop').hidden = true
   $('how2').hidden = players.size > 2 // the lineup needs the room
-  for (const p of players.values()) { const r = racers.find(r => r.id === p.id)
-    tell(p, { race: true, color: p.color, look: p.look, start: phase === 'lobby', count: phase === 'count', mode, level, map: MAPS[map], card: map, end: phase !== 'lobby' && mode === 'cruise', again: phase === 'results', ride: r && phase === 'race' && !paused && !r.done && { lap: lapText(r), ...mode !== 'cruise' && { place: suffix(r.rank || FIELD), of: mode === 'knockout' ? alive().length : FIELD } }, did: r && mode !== 'cruise' && (r.done || phase === 'results') && r.place && { place: suffix(r.place), time: r.done ? fmt(r.done) : '' }, msg: paused ? 'Paused' : phase === 'lobby' ? 'Ready when you are' : !r ? 'You ride in the next race' : mode === 'cruise' ? 'Enjoy the ride' : phase === 'results' || r.done ? `You came ${suffix(r.place)}` : phase === 'count' ? 'Get ready' : 'Go', ...cup && cupTalk(r) }) }
+  if (phase === 'lobby') gossip()
+  for (const p of players.values()) { const r = racers.find(r => r.id === p.id); if (phase === 'lobby' || ended() || r?.done) offer(p)
+    tell(p, { race: true, color: p.color, look: p.look, start: phase === 'lobby', count: phase === 'count', mode, level, map: MAPS[map], card: map, end: phase !== 'lobby' && mode === 'cruise', again: phase === 'results', ride: r && phase === 'race' && !paused && !r.done && { lap: lapText(r), ...mode !== 'cruise' && { place: suffix(r.rank || FIELD), of: mode === 'knockout' ? alive().length : FIELD } }, did: r && mode !== 'cruise' && (r.done || phase === 'results') && r.place && { place: suffix(r.place), time: r.done ? fmt(r.done) : '' }, msg: paused ? 'Paused' : phase === 'lobby' ? 'Ready when you are' : !r ? 'You ride in the next race' : mode === 'cruise' ? 'Enjoy the ride' : phase === 'results' || r.done ? `You came ${suffix(r.place)}` : phase === 'count' ? hunt && clock > 4 ? 'Plan your route' : 'Get ready' : 'Go', ...cup && cupTalk(r), ...r?.duel && (r.done || phase === 'results') && phase !== 'podium' && { beat: `You beat ${r.duel.n}'s ghost by ${margin(r)} s` } }) }
 }
 // The Garage on this computer, for whoever rides with the keyboard. The 3D bike in the lobby is the preview.
 const stay = v => { try { sessionStorage.blKeys = v } catch {} } // still riding after a map change reloads the page
 const wire = m => GUEST ? pad?.readyState === 1 && pad.send(JSON.stringify(m)) : input('kb', m), shop = garageUI($('shop'), (part, pick) => wire({ part, pick }), ICON)
 let nick = '', own = false; try { nick = (localStorage.blName || '').slice(0, 12); own = localStorage.blPedal === '1' } catch {}
-const FULL = 'All 8 bikes are taken.', nameOf = () => nick || (GUEST ? 'Visitor' : 'Keyboard'), jot = (k, v) => { try { localStorage[k] = v } catch {} }
+const FULL = 'All 8 bikes are taken.', notice = t => { $('about').textContent = t; $('about').className = 'now' }, // .now: shown even where a ghost's line takes the place of the mode's
+  nameOf = () => nick || (GUEST ? 'Visitor' : 'Keyboard'), jot = (k, v) => { try { localStorage[k] = v } catch {} }
 $('list').insertAdjacentHTML('beforebegin', '<div id="who"><label>Name<input id="nick" maxlength="12" autocomplete="off" spellcheck="false"></label><div class="row two" role="group" aria-label="Pedaling"><button>Pedals itself</button><button>I pedal with W</button></div><p></p></div>')
 $('nick').value = nick; $('nick').placeholder = nameOf(); $('nick').onkeydown = e => { if (e.key === 'Enter') e.target.blur() }
 $('nick').onchange = () => { nick = $('nick').value.trim(); jot('blName', nick); if (!GUEST) return join('kb', nameOf()); pad = null; guestPad() }
 const how3 = [...$('who').querySelectorAll('button')], showLegs = () => { how3.forEach((b, k) => b.setAttribute('aria-pressed', !!k === own)); $('who').lastChild.textContent = own ? 'Tap W fast to go fast, like shaking a phone. Holding it is an easy pace. Stop to skid.' : 'You steer, skid and use items. Tapping W yourself can go faster.'; $('keys').innerHTML = [['A</kbd><kbd>D', 'steer'], ...own ? [['W', 'pedal']] : [], ['S', 'skid'], ['E', 'item or trick'], ['1</kbd> to <kbd>4', 'bell and faces'], ['Esc', 'keep riding']].map(([k, t]) => `<span><kbd>${k}</kbd> ${t}</span>`).join(' ') }
 how3.forEach((b, k) => b.onclick = () => { own = !!k; jot('blPedal', k); showLegs() }); showLegs()
 $('shop').append(Object.assign(document.createElement('button'), { id: 'sit', textContent: 'Ride with a phone instead', onclick: () => { $('shop').hidden = true; if (!GUEST) return leave('kb'); try { delete sessionStorage.blPad } catch {} pad?.close() } }))
-$('mine').onclick = () => { if (GUEST) { if (pad?.look) shop.open(); else { guestPad(); if (pad) pad.open = true } } else { if (!players.has('kb')) join('kb', nameOf()); if (players.has('kb')) shop.open(); else $('about').textContent = FULL } }
+$('mine').onclick = () => { if (GUEST) { if (pad?.look) shop.open(); else { guestPad(); if (pad) pad.open = true } } else { if (!players.has('kb')) join('kb', nameOf()); if (players.has('kb')) shop.open(); else notice(FULL) } }
 // Bikes are remembered by rider name, because every new phone link looks like a new phone.
 let saved = {}; try { saved = JSON.parse(localStorage.blBikes) || {} } catch {}
 const mine = name => { const k = 'n:' + name.toLowerCase(); return Object.hasOwn(saved, k) && fix(saved[k]) }
@@ -691,13 +795,15 @@ function dress(p, look, keep) {
 function join(id, name, via = '') {
   const r = racers.find(r => r.id === id || r.seat === id); let p = players.get(id); if (!p && players.size >= FIELD) return
   if (!p) { p = { id, name, key: 'r' + ++uid }; dress(p, r?.look || mine(name) || cup?.riders.find(q => q.id === id)?.look || { ...PLAIN, paint: freePaint([...players.values()])[0] }); players.set(id, p) } else if (p.name !== name) { p.name = name; dress(p, mine(name) || p.look, true) }
-  if (id === 'kb') { stay('1'); said = '' } p.via = via; tell(p, { garage: stock(name) }); if (r) { r.bot = false; r.id = id; r.key ||= p.key; r.tune = tune(r.look); if (r.via !== via) { r.via = via; if (phase !== 'lobby') layout() } tell(r, holds(r)) } status()
+  if (id === 'kb') { stay('1'); said = '' } p.via = via; delete p.sent; p.gifts = 0; tell(p, { garage: stock(name) }); if (r) { r.bot = false; r.id = id; r.key ||= p.key; r.tune = tune(r.look); if (r.via !== via) { r.via = via; if (phase !== 'lobby') layout() } tell(r, holds(r)) } status()
 }
 function leave(id) { if (id === 'kb') stay(''); players.delete(id); const r = racers.find(r => r.id === id); if (r) { r.bot = true; r.tape = r.ghost = null } status() }  // a bot takes over the bike
 function input(id, m) {
   const p = players.get(id), r = racers.find(r => r.id === id); if (m.part === 'say') return r && !r.bot && speak(r, m.pick)
+  if (m.ghost) { const g = p && p.gifts++ < 12 && ghostLink.unpack(m.ghost); if (!g) return; bring(g); tell(p, { got: g.map }); if (phase !== 'lobby') return; settle(); return gossip() } // a phone that opened a link brings the ghost along
+  if (m.part === 'learn') { if (p) p.learn = m.pick === 'on'; return } // trying out the controls on the phone
   if (m.part) { if (p && phase === 'lobby') { dress(p, change(p.look, m.part, m.pick), true); status() } return }
-  const inp = { x: m.x, s: m.s, b: m.b, p: clamp(m.p || 0, 0, SHAKE_MAX), mo: !!m.mo }; if (p) { p.mo = inp.mo; p.in = inp } if (r && !r.bot) r.in = inp; if (m.go) phase === 'lobby' ? start() : phase === 'results' ? reel.skip() || (cup ? onward() : again()) : phase === 'podium' ? clock < 27 && anotherCup() : m.end && mode === 'cruise' && lobby(); if ((m.mode || m.level) && !running()) choose(m.mode, m.level); if (m.map && !running()) { const all = Object.keys(MAPS); go(all[(all.indexOf(map) + 1) % all.length]) }
+  const inp = { x: m.x, s: m.s, b: m.b, p: clamp(m.p || 0, 0, SHAKE_MAX), mo: !!m.mo }; if (p) { p.mo = inp.mo; p.in = inp } if (r && !r.bot) r.in = inp; if (m.go) phase === 'lobby' ? start() : phase === 'results' ? reel.skip() || (cup ? onward() : again()) : phase === 'podium' ? clock < 27 && anotherCup() : m.end && mode === 'cruise' && lobby(); if ((m.mode || m.level) && !running() && (roam || m.mode !== 'alleycat')) choose(m.mode, m.level); if (m.map && !running()) { const all = Object.keys(MAPS); go(all[(all.indexOf(map) + 1) % all.length]) }
 }
 let links, link = 0, tunnel = ''
 function showLink() {
@@ -705,7 +811,7 @@ function showLink() {
   if (wait) { $('net').hidden = false; $('how').textContent = 'The code shows up here in about 15 seconds'; $('qr').textContent = 'Getting your phone link ready'; return }
   const l = links[link % links.length], safe = l.url.startsWith('https'); $('how').textContent = safe ? 'Works on any network' : tunnel === 'starting' ? 'Getting the shake link ready. This one is lazy mode only, on the same Wi-Fi' : 'Lazy mode only, on the same Wi-Fi'; $('qr').innerHTML = l.qr; $('url').textContent = l.url.replace(/^https?:\/\//, '') }
 function showPal() {
-  const l = links?.[0]; if (GUEST || !l) return; const url = l.url.replace('/play?', '/screen?'), [b, copy, n] = $('pal').children; $('pal').hidden = false; b.textContent = url; n.textContent = screens ? `${screens} joined` : ''; copy.textContent = 'Copy link'
+  const l = links?.[0]; if (GUEST || !l) return; const url = l.url.replace('/play?', '/screen?'), [b, copy, n] = $('pal').children; $('pal').hidden = false; const cut = url.indexOf('//') + 2; b.textContent = url.slice(cut); b.prepend(Object.assign(document.createElement('i'), { hidden: true, textContent: url.slice(0, cut) })); n.textContent = screens ? `${screens} joined` : ''; copy.textContent = 'Copy link'
   copy.onclick = async () => { try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied' } catch { getSelection().selectAllChildren(b); copy.textContent = 'Press Command C' } }
 }
 $('net').onclick = () => { link++; showLink() }
@@ -747,10 +853,10 @@ addEventListener('keydown', e => key(e, true)); addEventListener('keyup', e => k
 let uid = 0, sent = 0
 const NOW = ['bits', 'item', 'place', 'rank', 'lap', 'i', 'lat', 'sh', 'boost', 'spin', 'safe', 'dead', 'drift', 'flat', 'birds', 'wall', 'draft', 'done', 'left', 'trick', 'say', 'alt', 'pts'], GLIDE = ['v', 'vy', 'prog', 'charge', 'sl', 'gy'] // NOW: copied as they are. GLIDE: smoothed
 const BITS = ['air', 'skid', 'gone', 'bot']
-const shareAll = () => { const rider = r => ({ id: r.key, via: r.via, name: r.name, look: r.look }); ws?.readyState === 1 && ws.send(JSON.stringify({ to: '*', m: { t: 'state', n: fieldN, map, time: TIME, mode, level, phase, cup: cup && { n: cup.n, maps: cup.maps, go: cup.go }, players: [...players.values()].map(rider), racers: racers.map(rider) } })) }
+const shareAll = () => { const rider = r => ({ id: r.key, via: r.via, name: r.name, look: r.look }); ws?.readyState === 1 && ws.send(JSON.stringify({ to: '*', m: { t: 'state', n: fieldN, map, time: TIME, mode, level, five: hunt?.five, phase, cup: cup && { n: cup.n, maps: cup.maps, go: cup.go }, players: [...players.values()].map(rider), racers: racers.map(rider) } })) }
 function share(now) {
   const spot = m => [ro(m.position.x), ro(m.position.y), ro(m.position.z)], id = o => o.n ??= ++uid
-  const m = { t: 'snap', n: fieldN, at: Math.round(now), ph: phase, c: ro(clock), s: ro(time), u: cut, z: +paused, f: phase === 'results' ? foot : '',
+  const m = { t: 'snap', n: fieldN, at: Math.round(now), ph: phase, c: ro(clock), s: ro(time), u: cut, z: +paused, f: phase === 'results' ? foot : '', l: phase === 'lobby' ? [...players.values()].map(({ in: q = {}, learn }) => [ro(q.x || 0), ro(q.p || 0), +!!q.mo, +!!q.s, +!!learn]) : undefined, // l: the lineup
     r: racers.map(r => { r.bits = BITS.reduce((b, k, i) => b | !!r[k] << i, 0); return [ro(r.pos.x), ro(r.pos.y), ro(r.pos.z), ro(r.yaw), ro(r.mv), ...GLIDE.map(k => ro(r[k])), ...NOW.map(k => typeof r[k] === 'number' ? ro(r[k]) : r[k] || 0), ro(r.in.x), ro(r.in.p), r.in.mo ? 1 : 0, r.found.size && roam ? roam.SIGHTS.reduce((b, q, i) => b + (r.found.has(q) ? 2 ** i : 0), 0) : 0, r.flash && time - r.flash.t < 2.2 ? [ro(r.flash.t), r.flash.text, r.flash.sub || ''] : 0] }),
     d: drops.map(d => [id(d), ...spot(d.m)]), h: shots.map(q => [id(q), q.flat ? 1 : 0, racers.indexOf(q.from), racers.indexOf(q.to), ro(q.prog), ...spot(q.m), ro(q.m.userData.a)]),
     b: boxes.flatMap((b, i) => b.off ? [i] : []), k: traffic.map(c => 'u' in c ? ro(c.u) : c.x < -8e3 ? 0 : [ro(c.x), ro(c.y), ro(c.z), ro(c.a)]), e: news }
@@ -760,14 +866,14 @@ function share(now) {
 let snaps = [], lags = [], delay = null, heard = 0
 function hearAll(m) {
   if (m.t === 'room') { MINE = m.code; links = m.links; if (m.tunnel === 'on' && tunnel !== 'on') link = 0; tunnel = m.tunnel; $('net').hidden = links.length < 2; showLink(); try { if (sessionStorage.blPad) guestPad() } catch {} }
-  if (m.t === 'snap' && m.n === fieldN) { heard = performance.now(); snaps.push(m); lags.push(heard - m.at); if (lags.length > 90) lags.shift(); if (snaps.length > 60) snaps.splice(0, 50) }
+  if (m.t === 'snap' && m.n === fieldN) { heard = performance.now(); snaps.push(m); lags.push(heard - m.at); if (lags.length > 90) lags.shift(); if (snaps.length > 60) snaps.splice(0, 50); if (m.l) [...players.values()].forEach((p, k) => { const q = m.l[k]; if (q) { p.in = { x: q[0], p: q[1], mo: !!q[2], s: !!q[3] }; p.learn = !!q[4] } }) }
   if (m.t === 'earn') { const r = racers.find(r => r.id === m.id) || players.get(m.id); if (r && here(r)) brag(r, m.k) }
   if (m.t !== 'state') return; const next = m.cup?.go && m.cup.maps[m.cup.n]; if (next && next !== m.map) { if (next !== map) { try { sessionStorage.blCup = JSON.stringify(m.cup); sessionStorage.blTime = m.time } catch {} location.reload() } return } // off to the next map together
   if (m.map !== map && Object.hasOwn(MAPS, m.map)) { try { sessionStorage.blTime = m.time } catch {} return location.reload() } if (retime(m)) return
   if (Object.hasOwn(MODES, m.mode)) mode = m.mode; if (Object.hasOwn(LEVELS, m.level)) level = m.level; cup = m.cup; if (window.GO && !next) $('load').classList.add('gone')
   const rider = r => { const look = fix(r.look); return { id: r.id, via: r.via, name: String(r.name).slice(0, 12), look, color: PAINT[look.paint].c } }, ps = m.players.map(rider)
   players.clear(); for (const p of ps) players.set(p.id, p)
-  if (m.n !== fieldN) { fieldN = m.n; snaps = []; lags = []; delay = null; line(m.racers.map(rider)); phase = /results|podium/.test(m.phase) ? 'race' : m.phase; $('over').hidden = true; layout() }
+  if (m.n !== fieldN) { fieldN = m.n; snaps = []; lags = []; delay = null; line(m.racers.map(rider)); const f = m.five; if (roam && Array.isArray(f) && f.length === cat.STOPS && new Set(f).size === cat.STOPS && f.every(k => Number.isInteger(k) && GATES[k])) send(f); phase = /results|podium/.test(m.phase) ? 'race' : m.phase; $('over').hidden = true; layout() }
   else m.racers.forEach((o, k) => { racers[k].id = o.id; if (racers[k].via !== o.via) { racers[k].via = o.via; layout() } })
   showChoice(); $('about').textContent = `${MAPS[cup?.maps[cup.n] || map]}, ${cup ? `Cup, race ${cup.n + 1} of ${RACES}` : MODES[mode][0]}${mode === 'cruise' ? '' : ', ' + LEVELS[level].name}. The other computer picks the map, any phone can press start.${storm ? storm.note : ''}`
 }
@@ -775,13 +881,13 @@ const keep = (list, all, make) => { const now = new Map(list.map(o => [o.n, o]))
 function arrive(m) { // everything that changes at once
   cut = m.u; foot = m.f
   racers.forEach((r, k) => { const q = m.r[k]; NOW.forEach((f, j) => r[f] = q[11 + j]); const j = 11 + NOW.length; BITS.forEach((f, i) => r[f] = !!(r.bits >> i & 1)); r.item ||= null; r.in = { x: q[j], p: q[j + 1], mo: !!q[j + 2], s: false, b: false }
-    if (roam && r.found.size !== 0 + (q[j + 3] ? roam.SIGHTS.filter((_, i) => Math.floor(q[j + 3] / 2 ** i) % 2).length : 0)) r.found = new Set(roam.SIGHTS.filter((_, i) => Math.floor(q[j + 3] / 2 ** i) % 2)); if (q[j + 4]) r.flash = { t: q[j + 4][0], text: q[j + 4][1], sub: q[j + 4][2] }
+    if (roam && r.found.size !== 0 + (q[j + 3] ? roam.SIGHTS.filter((_, i) => Math.floor(q[j + 3] / 2 ** i) % 2).length : 0)) { const had = r.found; r.found = new Set(roam.SIGHTS.filter((_, i) => Math.floor(q[j + 3] / 2 ** i) % 2)); if (hunt) r.gate = hunt.g.find(g => r.found.has(g.s) && !had.has(g.s)) } if (q[j + 4]) r.flash = { t: q[j + 4][0], text: q[j + 4][1], sub: q[j + 4][2] }
     if (r.gone) r.m.g.visible = r.m.blob.visible = r.m.twin.visible = false })
   drops = keep(drops, m.d, a => { const o = { n: a[0], m: pothole() }; o.m.position.set(a[1], a[2], a[3]); return o })
   shots = keep(shots, m.h, a => ({ n: a[0], flat: !!a[1], to: racers[a[3]], m: a[1] ? tack() : can(racers[a[2]]?.color || '#fff') })); m.h.forEach((a, k) => { const q = shots[k]; q.prog = a[4]; q.m.position.set(a[5], a[6], a[7]); q.m.rotation.y = q.flat ? a[8] + time * 9 : time * 9 })
   const off = new Set(m.b); boxes.forEach((b, i) => b.off = off.has(i) ? 1 : 0)
   for (const [t, ...a] of m.e) t === 'p' ? puff({ x: a[0], y: a[1], z: a[2] }, a[3], Math.min(60, a[4]), a[5], a[6], a[7] || undefined, a[8] || undefined) : t === 'b' ? beep(...a) : racers[a[0]] && here(racers[a[0]]) && (t === 'w' ? whoosh(.9) : beep(...a.slice(1)))
-  if (m.ph !== phase) { phase = m.ph; phase === 'results' ? results() : phase === 'podium' ? podium() : layout() }
+  if (m.ph !== phase) { phase = m.ph; if (phase === 'lobby') tired(); phase === 'results' ? results() : phase === 'podium' ? podium() : layout() }
 }
 function follow(now) {
   const still = snaps.at(-1)?.z; $('late').hidden = !still && (!heard || now - heard < 1500); put($('late'), still && now - heard < 1500 ? 'Paused' : 'Waiting for the other computer'); if (!snaps.length) return
@@ -796,11 +902,16 @@ function follow(now) {
 let pad = null; const padId = 'keys' + Math.random().toString(36).slice(2) // no phone: the keys join over the same line a phone would use
 function guestPad() {
   if (pad || !MINE) return; let id = padId; try { id = sessionStorage.blPad ||= id } catch {} // the same rider after a map change
-  const p = pad = new Line(LINE + new URLSearchParams({ room: MINE, id, name: nameOf() })); p.onopen = () => { said = ''; press() }; p.onclose = e => { if (pad !== p) return; pad = null; $('shop').hidden = true; if (e.code === 4003) $('about').textContent = FULL } // a new name is a new line, the old one closes by itself
+  const p = pad = new Line(LINE + new URLSearchParams({ room: MINE, id, name: nameOf() })); p.onopen = () => { said = ''; press() }; p.onclose = e => { if (pad !== p) return; pad = null; $('shop').hidden = true; if (e.code === 4003) notice(FULL) } // a new name is a new line, the old one closes by itself
   p.onmessage = e => { const m = JSON.parse(e.data); if (m.garage) p.cat = m.garage; if (!m.look) return; p.look = fix(m.look); $('shop').style.setProperty('--c', PAINT[p.look.paint].c); shop.set(p.cat, p.look); if (!m.start) $('shop').hidden = true; else if (p.open) { p.open = false; shop.open() } }
 }
 
 // ---------- sound
+// graphics: automatic, high or low. A new choice loads the page again, so it can only be made in the lobby
+const LOOKS = ['', 'high', 'low'], draws = g => { if (phase !== 'lobby' || cup?.go) return; try { localStorage.blGfx = g } catch {} location.reload() }
+put($('gfx'), `Graphics: ${GFX || (LOW ? 'automatic (low)' : 'automatic')}`); $('gfx').onclick = () => draws(LOOKS[(LOOKS.indexOf(GFX || '') + 1) % 3]); $('heavy').lastElementChild.onclick = () => draws('low')
+// offered once per computer, after a race that stayed slow with the picture already as soft as it gets
+function tired() { let on = !LOW && lens.tired > 2; try { on &&= !localStorage.blAsked; if (on) localStorage.blAsked = 1 } catch {} $('heavy').hidden = !on; $('hint').hidden = on }
 const sound = (r, ...a) => r.id && phase !== 'lobby' && (here(r) ? reel.on || beep(...a) : shout('s', racers.indexOf(r), ...a)), ding = (...a) => { beep(...a); shout('b', ...a) }
 const loud = () => put($('loud'), ready() ? 'Sound is on' : 'Turn sound on'); $('loud').onclick = () => { flip(); setTimeout(loud, 60) }; for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { wake(); setTimeout(loud, 60) }); try { wake() } catch {} loud(); setInterval(loud, 1000)
 // how many people stand near each piece of road, counted from what the map built
@@ -813,14 +924,14 @@ let locked = 0
 function listen(dt) {
   if (phase === 'podium') return hear({ on: true, crowd: clamp((clock - 6) / 16, .12, .9) })
   const us = racers.filter(r => here(r) && !r.gone), on = phase === 'race' && !paused && us.length > 0, far = f => us.reduce((m, r) => Math.max(m, f(r)), 0); locked = on && us.some(r => (r.skid || r.drift) && !r.air) ? locked + dt / RATE : 0
-  hear({ on, v: far(r => r.v) / SPEED, air: us.every(r => r.air || r.dead), skid: locked, crowd: far(r => folks[r.i >> 3]), storm: storm && (on || phase === 'count' && !paused) && (storm.snow ? 'snow' : 'rain'), roof: us.every(r => r.i > extra.tunnel0 && r.i < extra.tunnel1), tune: on || phase === 'count' && !paused, last: mode === 'race' ? us.some(r => r.prog >= (roam ? GOAL * .8 : (LAPS - 1) * N)) : mode === 'knockout' && alive().length < 4 })
+  hear({ on, v: far(r => r.v) / SPEED, air: us.every(r => r.air || r.dead), skid: locked, crowd: far(r => folks[r.i >> 3]), storm: storm && (on || phase === 'count' && !paused) && (storm.snow ? 'snow' : 'rain'), roof: us.every(r => r.i > extra.tunnel0 && r.i < extra.tunnel1), tune: on || phase === 'count' && !paused, last: hunt ? us.some(r => r.found.size > 3) : mode === 'race' ? us.some(r => r.prog >= (roam ? GOAL * .8 : (LAPS - 1) * N)) : mode === 'knockout' && alive().length < 4 })
 }
 
 let then = performance.now(), acc = 0
-function frame(now) { const dt = Math.min(.1, (now - then) / 1000) * RATE * !paused; then = now; press(); if (GUEST) follow(now); else { acc += dt; while (acc > 1e-6) { const h = Math.min(acc, 1 / 120); step(h); acc -= h } if (screens && now - sent > 30) { sent = now; share(now) } } draw(dt); listen(dt); if (!GUEST && now > beat && phase === 'race') { beat = now + 250; const s = racers.filter(r => r.id && !r.bot).map(r => r.rank + lapText(r)).join(); if (s !== told) { told = s; status(true) } }
+function frame(now) { const dt = clamp((now - then) / 1000, 0, .1) * RATE * !paused; then = now; press(); if (GUEST) follow(now); else { acc += dt; while (acc > 1e-6) { const h = Math.min(acc, 1 / 120); step(h); acc -= h } if (screens && now - sent > 30) { sent = now; share(now) } } draw(dt); listen(dt); if (!GUEST && now > beat && phase === 'race') { beat = now + 250; const s = racers.filter(r => r.id && !r.bot).map(r => r.rank + lapText(r)).join(); if (s !== told) { told = s; status(true) } }
   const left = Math.max(1, Math.ceil(clock)); if (ended() && $('back')) put($('back'), `Lobby in ${left}`); if (phase === 'results' && cup) { if (turn && clock < boardTime() - 2) turn(); if ($('next')) put($('next'), `${cup.n < RACES ? 'Next race' : 'Podium'} in ${left}`) } requestAnimationFrame(frame) }
 let beat = 0, told = ''
-window.race = { pause, reel,  time: TIME, get sharp() { return lens.share }, net: () => ({ GUEST, MINE, screens, delay, wait: snaps.length, fieldN }), catalog, memory: () => renderer.info.memory, step, start, back: lobby, choose, folks, get bests() { return bests }, useItem, setItem, puncture, earn, get s() { return { phase, time, racers, players, drops, shots, clock, RATE, mode, level, cut, cup } }, info: { ...extra, traffic, splash, hy, map, N, DS, G0, G1, gap, open, lim, P, scene, THREE, Rt, bend, GAPS, boxes, pads, slope, head }, renderer }
+window.race = { pause, reel,  time: TIME, get rival() { return rival }, get sharp() { return lens.share }, net: () => ({ GUEST, MINE, screens, delay, wait: snaps.length, fieldN }), catalog, memory: () => renderer.info.memory, step, start, back: lobby, choose, folks, lineup: parked, get bests() { return bests }, useItem, setItem, puncture, earn, get s() { return { phase, time, racers, players, drops, shots, clock, RATE, mode, level, cut, cup, hunt } }, info: { ...extra, traffic, splash, hy, map, N, DS, G0, G1, gap, open, lim, P, scene, THREE, Rt, bend, GAPS, boxes, pads, slope, head }, renderer }
 if (GUEST) { showChoice(); layout(); onmail = hearAll; mail.forEach(hearAll); hello() } else { lobby(); connect(); try { if (sessionStorage.blKeys) join('kb', nameOf()) } catch {} if (cup?.go) clock = 10 } renderer.shadowMap.needsUpdate = true
 { const once = [pothole(), tack(), can('#fff'), ...[birdBody, birdWings].map(g => inst(g, feather, [[0, 0, 0, 1, 1, 1, 0, '#fff']], false))]; lens.warm(scene, views[0].cam); scene.remove(...once) }
 requestAnimationFrame(frame); requestAnimationFrame(() => requestAnimationFrame(() => window.GO || $('load').classList.add('gone')))

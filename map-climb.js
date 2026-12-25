@@ -28,14 +28,15 @@ const pads = [[GAPS[0][0] - 40, 0], [mid(0), 3], [mid(3), -3], [mid(near0(130, 5
 const boxes = Array.from({ length: 12 }, (_, k) => { let i = at((k + .5) * N / 12); while (!calm(i) || pads.some(p => within(i, p.i - 14, p.i + 14))) i = at(i + 5); return i }).flatMap(i => [-5, -1.7, 1.7, 5].map(l => ({ i, l, off: 0 })))
 
 // ---------- the ground: follows the road where there is one, turns into a mountain where there is not
-const near = (x, z) => { let d = 1e9, k = 0; for (let i = 0; i < N; i += 3) { const q = (P[i].x - x) ** 2 + (P[i].z - z) ** 2; if (q < d) { d = q; k = i } } return [Math.sqrt(d), k] }
+const flat = (l, k) => Float64Array.from(l, p => p[k]), RX = flat(P, 'x'), RZ = flat(P, 'z') // plain numbers: these are asked for tens of thousands of times
+const near = (x, z) => { let d = 1e9, k = 0; for (let i = 0; i < N; i += 3) { const q = (RX[i] - x) ** 2 + (RZ[i] - z) ** 2; if (q < d) { d = q; k = i } } return [Math.sqrt(d), k] }
 const bump = (x, z) => Math.sin(x * .031 + z * .017) * 5 + Math.sin(x * .013 - z * .041) * 6 + Math.sin(x * .083 + 1) * Math.sin(z * .071) * 3
 const PX = 66, PZ = -190 // the peak, inside the last loop
 const wild = (x, z) => { const r = Math.hypot(x - 20, (z + 130) * 1.1), p = Math.hypot(x - PX, z - PZ); return 128 * smooth(1 - r / 470) + 74 * Math.max(0, 1 - p / 66) + bump(x, z) * clamp(1.3 - r / 420, .12, 1) }
-const G = P.filter((_, i) => i % 7 === 0), base = P.map(p => p.y); lips.forEach((e, n) => { for (let k = 0; k < 16; k++) base[at(e - k)] -= (n ? 1.7 : 2.4) * (1 - k / 16) ** 2 })
+const G = P.filter((_, i) => i % 7 === 0), [LX, LY, LZ] = ['x', 'y', 'z'].map(k => flat(G, k)), base = P.map(p => p.y); lips.forEach((e, n) => { for (let k = 0; k < 16; k++) base[at(e - k)] -= (n ? 1.7 : 2.4) * (1 - k / 16) ** 2 })
 const gx = P[g0].x, gz = P[g0].z, crack = (x, z) => { const a = (x - gx) * Tn[g0].x + (z - gz) * Tn[g0].z, l = (x - gx) * Rt[g0].x + (z - gz) * Rt[g0].z; return 34 * smooth(1.5 - Math.abs(a + Math.sin(l * .12) * 2.2) / 6.5) * smooth(2 - Math.abs(l) / 40) }
 function ground(x, z) {
-  const [d, i] = near(x, z); let w = 0, s = 0; for (const p of G) { const q = 1 / ((p.x - x) ** 2 + (p.z - z) ** 2 + 60) ** 2; w += q; s += q * p.y }
+  const [d, i] = near(x, z); let w = 0, s = 0; for (let k = 0; k < G.length; k++) { const q = 1 / ((LX[k] - x) ** 2 + (LZ[k] - z) ** 2 + 60) ** 2; w += q; s += q * LY[k] }
   const hill = s / w + (wild(x, z) - s / w) * smooth((d - 16) / 62) + bump(x, z) * .35 * smooth((d - 14) / 20)
   return base[i] - .7 + (hill - base[i] + .7) * smooth((d - lim[i] - 3) / 13) - crack(x, z)
 }

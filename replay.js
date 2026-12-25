@@ -21,7 +21,7 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
 // Which crossing to show: the closest finish a person took part in, or else a person, or else the winner. Takes [{ t, bot }], gives the one or two to watch, the first one first.
 export function best(list) {
   const l = [...list].sort((a, b) => a.t - b.t); let duo, least = 1e9
-  for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i], gap = b.t - a.t, v = Math.round(gap * 100) - (a.bot || b.bot ? 0 : .5); if (!(a.bot && b.bot) && gap <= PHOTO && v < least) { least = v; duo = [a, b] } } // equally close: rather two people, then the better places
+  for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i], gap = b.t - a.t, v = Math.round(gap * 100) - (a.bot || b.bot ? 0 : .5); if (!(a.bot && b.bot) && gap <= PHOTO && a.at === b.at && v < least) { least = v; duo = [a, b] } } // equally close: rather two people, then the better places
   return duo || (l.length ? [l.find(c => !c.bot) || l[0]] : [])
 }
 
@@ -50,7 +50,7 @@ export function replay({ P, Rt, at, hy, lim, gap, open, slope, head, DS, GOAL, R
     T += dt; if (phase === 'race') { const off = time - T; if (Math.abs(off) > .25) { n = 0; if (film?.until > last) { film = null; list = [] } T = time } else T += off * (off > .05 ? 1 : .05) } // the race went on without pictures: a hole in the tape. On a second computer the race clock stutters a little, the bikes do not
     if (T - last > BEAT) { last = T; write(ring, n++ % RING * SIZE); if (film && T <= film.until && film.n < KEEP) write(kept, film.n++ * SIZE) }
     if (phase === 'race' || old === 'race') for (let k = 0; k < field.length; k++) { const r = field[k], ko = mode === 'knockout'; if (seen >> k & 1 || !(ko ? r.gone : r.done)) continue
-      seen |= 1 << k; if (ko) film = null; const c = { k, t: r.done, bot: r.bot }; if (n < 2 || c.t > T + .05 || c.t - ring[(n > RING ? n % RING : 0) * SIZE] < LEAST) continue // not on the tape
+      seen |= 1 << k; if (ko) film = null; const c = { k, t: r.done, bot: r.bot, at: r.gate }; if (n < 2 || c.t > T + .05 || c.t - ring[(n > RING ? n % RING : 0) * SIZE] < LEAST) continue // not on the tape
       if (ko) { const l = field.filter(r => !r.gone), w = l.length === 1 && l[0].pos.distanceTo(r.pos) < 20; keep(w ? [{ ...c, k: field.indexOf(l[0]) }, c] : [c]) } else { list.push(c); choose(best(list)) } }
     if (phase === 'results' && old === 'race') begin(mode); if (on) play(dt, cam, ratio)
   }
@@ -80,14 +80,14 @@ export function replay({ P, Rt, at, hy, lim, gap, open, slope, head, DS, GOAL, R
   function plan(ko) { // from where they cross and which way they go: a place at the side of the road with a clear view, or nothing
     const s = film.stars, t = s[0].t; where(s[0].k, t, A); const i = kept[f * SIZE + 1 + s[0].k * K + 20], y = A.y + 1; where(s[0].k, t - .12, B)
     const v = A.distanceTo(B) / .12, a0 = Math.atan2(A.x - B.x, A.z - B.z), street = head[i] + (Math.cos(head[i] - a0) < 0 ? Math.PI : 0), a = v < 4 || Math.abs(wrap(street - a0)) < .6 ? street : a0; dx = Math.sin(a); dz = Math.cos(a); ox = A.x; oz = A.z
-    const go = past(mark.x, mark.z) - .5; late = 0; if (!ko && go > -3 && go < 25 && Math.abs(side(mark.x, mark.z)) < 16) { ox += dx * go; oz += dz * go; late = Math.max(0, go / Math.max(8, v)) } c1 = t + late; c2 = s.at(-1).t + late // on the open map the clock stops a little before the painted line
+    const m = s[0].at || mark, go = past(m.x, m.z) - .5; late = 0; if (!ko && go > -3 && go < 30 && Math.abs(side(m.x, m.z)) < 16) { ox += dx * go; oz += dz * go; late = Math.max(0, go / Math.max(8, v)) } c1 = t + late; c2 = s.at(-1).t + late // on the open map the clock stops a little before the painted line, or before the gate in an Alleycat (at)
     const from = sun.position.clone().sub(sun.target.position), sunny = Math.sign(from.z * dx - from.x * dz), mid = side(P[i].x, P[i].z), want = ko ? 5 : 7 + clamp((c2 - c1) * 15 - 1.5, 0, 3), all = []
     for (const s of [sunny, -sunny]) for (const l of ko ? [5, 3.5, 7] : [7, 8, 9.5, 6, 11.5, 5]) for (const [a, go, v] of ko ? [[24, 0, 0], [16, 0, .4], [10, 0, .8]] : [[-2.2, .75, 0], [0, 0, .8]]) for (const up of [.95, 1.7]) all.push({ a, go, l: l * s, up, bad: Math.abs(l - want) * .15 + v + (s !== sunny && .6) + (up > 1 && .3) + Math.max(0, 6.5 - Math.abs(l * s - mid)) * .3 })
     spot = null; for (const p of all.sort((a, b) => a.bad - b.bad)) { if (p.bad >= (spot?.bad ?? 40)) break; watch(p, i, y); if (p.bad < (spot?.bad ?? 40)) spot = p } return spot
   }
   function watch(p, i, y) { // plays the whole shot from this place, and counts what gets in the way
     p.since = c1 - PRE; for (let q = c1 - PRE; q < c2 + POST; q += .1) { const now = q > c1 - .45 && q < c2 + .35 ? 1 : .2; stand(p, pair(q), E); const g = floor(E.x, E.z, i, .9, y); if (g === null) return p.bad = 99; E.y = g + p.up; let lost = false
-      for (const o of film.stars[1] ? [A, B] : [A]) { const X = o.x - E.x, Z = o.z - E.z, d = Math.hypot(X, Z); if (d < 4.5) p.bad += (4.5 - d) * now; for (let m = 1; m < d - 1.5; m++) { const g = floor(E.x + X * m / d, E.z + Z * m / d, i, .1, y); if (g === null || E.y + (o.y + 1.2 - E.y) * m / d < g + .1) { lost = true; break } } }
+      for (const o of film.stars[1] ? [A, B] : [A]) { const X = o.x - E.x, Z = o.z - E.z, d = Math.hypot(X, Z); if (!(d < 400)) { lost = true; break } if (d < 4.5) p.bad += (4.5 - d) * now; for (let m = 1; m < d - 1.5; m++) { const g = floor(E.x + X * m / d, E.z + Z * m / d, i, .1, y); if (g === null || E.y + (o.y + 1.2 - E.y) * m / d < g + .1) { lost = true; break } } }
       if (lost) q < c1 - .9 ? p.since = q + .1 : p.bad += now * 4 // hidden early on: the replay starts later
       field.forEach((r, k) => { if (film.stars.some(s => s.k === k) || !kept[f * SIZE + 20 + k * K]) return; where(k, q, C); const x = C.x - E.x, z = C.z - E.z, X = A.x - E.x, Z = A.z - E.z, d = Math.hypot(X, Z), l = Math.hypot(x, z); if (l < 2.3) p.bad += 1 + now; else if (l < d - 1 && x * X + z * Z > 0 && Math.abs(x * Z - z * X) / d < 1.2) p.bad += now * .6 }) } // another rider hides them
     p.bad += (p.since - c1 + PRE) * 4
