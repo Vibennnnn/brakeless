@@ -4,7 +4,7 @@ import { THREE, clamp, wrap, INK, LOW, renderer, scene, sun, LIGHT, NOISE, paint
 import { Walls, sign, sunAt } from './facade.js'
 import { LAND, plan, raise, dress, rng, mid, areaOf, square } from './buildings.js'
 import { sides, spot, bed, structure, station, coach } from './elevated.js'
-import { bash, plain, scatter, ball, clock, folk, tint, CARS, TAXI, BUSES, VANS, PAINT, tree, PROPS, poses, SHIRTS } from './things.js'
+import { bash, plain, scatter, ball, clock, folk, tint, CARS, TAXI, BUSES, VANS, PAINT, tree, HOUSE, PROPS, poses, SHIRTS } from './things.js'
 import { landmarks, mirror } from './downtown.js'
 import { network, even, pairs, X0, X1, Z0, Z1 } from './streets.js'
 const city = await (await fetch('./city.json')).json(), net = network(city), { DS, N, X, Z, TX, TZ, E, S, edges, nodes, homes, near, area, urban, curbAt, wet, house, GW, GH, R } = net
@@ -73,11 +73,12 @@ for (const [x, z, tx, tz, w, k] of net.portals) { const b = homes[k]; if (b.gone
 
 // ---------- walls along the river and the lake, bridges
 for (const [x0, z0, x1, z1] of city.w) { const W = pack(x0, z0).low, L = Math.hypot(x1 - x0, z1 - z0); if (L < .2) continue; const nx = (z1 - z0) / L, nz = -(x1 - x0) / L; W.wall([x0, z0], [x1, z1], splash - 1, .05, '#c9bfb2', 'ashlar'); const m = [(x0 + x1) / 2, (z0 + z1) / 2]; if (curbAt(...m) > .6) W.quad([x0, .22, z0], [x1, .22, z1], [x1 - nx * 1.1, .22, z1 - nz * 1.1], [x0 - nx * 1.1, .22, z0 - nz * 1.1], [0, 1, 0], '#d9d0c3'), W.wall([x1 - nx * 1.1, z1 - nz * 1.1], [x0 - nx * 1.1, z0 - nz * 1.1], 0, .22, '#d9d0c3', 'plain'), W.wall([x0, z0], [x1, z1], 0, .22, '#d9d0c3', 'plain') }
-for (const { n, x0, z0, x1, z1, w, sides } of net.bridges) { const L = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / L, uz = (z1 - z0) / L, W = pack(x0, z0).low, rust = /LAKE SHORE|ROOSEVELT|18TH|CERMAK|ASHLAND/.test(n) ? '#6d7f86' : '#9c4238', k = Math.max(2, Math.round(L / 6)), P = (d, o, y) => [x0 + ux * d - uz * o, y, z0 + uz * d + ux * o], top = j => 1.4 + 2.4 * Math.abs(2 * j / k - 1) ** 1.5
+const HOUSES = []; for (const { n, x0, z0, x1, z1, w, sides } of net.bridges) { const L = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / L, uz = (z1 - z0) / L, W = pack(x0, z0).low, rust = /LAKE SHORE|ROOSEVELT|18TH|CERMAK|ASHLAND/.test(n) ? '#6d7f86' : '#9c4238', k = Math.max(2, Math.round(L / 6)), P = (d, o, y) => [x0 + ux * d - uz * o, y, z0 + uz * d + ux * o], top = j => 1.4 + 2.4 * Math.abs(2 * j / k - 1) ** 1.5
   for (const s of sides) for (let j = 0; j < k; j++) { const a = -4 + (L + 8) * j / k, b = -4 + (L + 8) * (j + 1) / k, o = (w - .4) * s; W.beam(...P(a, o, -.75), ...P(b, o, -.75), .5, 1.5, rust); W.beam(...P(a, o, top(j)), ...P(b, o, top(j + 1)), .4, .4, rust); W.beam(...P(a, o, 0), ...P(a, o, top(j)), .28, .28, rust); W.beam(...P(a, o, 0), ...P(b, o, top(j + 1)), .2, .2, rust) }
   W.quad(P(-2, -w, -1.2), P(L + 2, -w, -1.2), P(L + 2, w, -1.2), P(-2, w, -1.2), [0, -1, 0], '#6d3029')
-  if (z0 < 1200 && !/LAKE SHORE/.test(n)) for (const [d, s] of [[-7, -1], [L + 7, 1]]) { const p = P(d, (w + 4.4) * s, 0); if (!house(p[0], p[2]) && curbAt(p[0], p[2]) > 2.6) { const a = Math.atan2(ux, uz); W.box(p[0], 0, p[2], 5, 7.4, 5, a, '#ddd0ba', 'ashlar'); W.box(p[0], 7.4, p[2], 5.8, .5, 5.8, a, '#efe6d6'); W.box(p[0], 4, p[2], 5.2, 1.9, 3.2, a, '#41566c'); W.box(p[0], 4, p[2], 3.2, 1.9, 5.2, a, '#41566c'); W.drum(p[0], 7.9, p[2], 3.6, .2, 2.8, 4, '#5f8f86') } } }
+  if (z0 < 1200 && !/LAKE SHORE/.test(n)) for (const [d, s] of [[-7, -1], [L + 7, 1]]) { const p = P(d, (w + 4.4) * s, 0); if (!house(p[0], p[2]) && curbAt(p[0], p[2]) > 2.6) { const a = Math.atan2(ux, uz); HOUSES.push([p[0], 0, p[2], 1, 1, 1, a]) } } }
 
+scatter(HOUSE, plain(), HOUSES)
 // ---------- expressways on columns
 for (const d of net.decks) for (let i = 0; i < d.q.length - 1; i++) { const [a, b] = [d.q[i], d.q[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .3) continue; const ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, y0 = d.y(d.cum[i]), y1 = d.y(d.cum[i + 1]); if (Math.max(y0, y1) < .15) continue
   const c = pack(a[0], a[1]), W = c.low, w = d.w, P = (t, o, y) => [a[0] + ux * L * t - uz * o, y0 + (y1 - y0) * t + y, a[1] + uz * L * t + ux * o]; W.quad(P(0, -w, .02), P(1, -w, .02), P(1, w, .02), P(0, w, .02), [0, 1, 0], '#6d6f79')

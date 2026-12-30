@@ -99,7 +99,7 @@ kbd{font:700 .95em/1 Rubik,system-ui,sans-serif;display:inline-block;background:
 <aside><div id="intro"><h1 class="logo">Brakeless</h1><ul id="how2"></ul></div>
 <div id="scan"><b>Scan to ride</b><div id="qr"></div><p><span id="how"></span><span id="open"><br><span id="url"></span></span></p><button id="net" hidden>Try another link</button></div>
 <div id="deck"><div id="maps" role="group" aria-label="Map"></div><div id="setup"><div class="seg" id="modes" data-l="Mode" role="group" aria-label="Mode"></div><div class="seg" id="levels" data-l="Bots" role="group" aria-label="Bots"></div><div class="seg" id="times" data-l="Light" role="group" aria-label="Time of day"></div><p id="about"></p><p id="rival" hidden><span role="status"></span> <button>Remove</button></p></div><div id="go"><button id="mine">Your bike</button><button id="start">Start</button></div>
-<div id="more"><span id="hint">No phone? <kbd>A</kbd><kbd>D</kbd> steer, <kbd>S</kbd> skid, <kbd>E</kbd> item or trick, <kbd>1</kbd> bell, <kbd>Esc</kbd> pause</span><span id="pal" hidden>Second computer: <b></b> <button></button> <span></span></span><span id="heavy" hidden>This computer is working hard. Low graphics run smoother. <button>Use low</button></span><button id="loud"></button><button id="gfx"></button></div></div></aside><div id="shop" role="dialog" aria-label="Garage" hidden></div>
+<div id="more"><span id="hint">No phone? <kbd>A</kbd><kbd>D</kbd> steer, <kbd>S</kbd> skid, <kbd>E</kbd> item or trick, <kbd>R</kbd> back on the road, <kbd>1</kbd> bell, <kbd>Esc</kbd> pause</span><span id="pal" hidden>Second computer: <b></b> <button></button> <span></span></span><span id="heavy" hidden>This computer is working hard. Low graphics run smoother. <button>Use low</button></span><button id="loud"></button><button id="gfx"></button></div></div></aside><div id="shop" role="dialog" aria-label="Garage" hidden></div>
 <script src="./peerjs.min.js"></script><script src="./qrcode.js"></script><script src="./net.js"></script><script type="module">
 import { THREE, $, V, clamp, rnd, wrap, smooth, INK, HALF, cv, renderer, GFX, LOW, scene, sun, sky, TIMES, TIME, NIGHT, RAIN, DARK, paint, words, mat, mesh, box, cyl, pick, ribbon, inst, track, settle as still } from './kit.js'
 // ---------- maps: each one is a file that builds its world and hands over the road
@@ -145,7 +145,7 @@ const SHAKE_MAX = 1.1, LAZY_CUT = .8, LAZY = LAZY_CUT * SHAKE_MAX // lazy mode p
 const SKID = .7, SKID_TURN = .32 // how fast a motion skid eats speed, straight and in a corner
 const MODES = { cruise: ['Cruise', roam ? `Ride anywhere in the city. Find all ${roam.SIGHTS.length} landmarks.` : 'An easy group ride. No laps, no places, ride until you end it.'], race: ['Race', roam ? `From ${roam.ride.a} to ${roam.ride.b}, any streets you like.` : `${LAPS} laps, first one home wins.`], knockout: ['Knockout', 'Every 25 seconds, last place is out.'], alleycat: ['Alleycat', 'Five stops, any order, any streets. First to get all five wins.'], cup: ['Cup', `${RACES} maps in a row. Points for every race, a podium at the end.`] }
 const LEVELS = { // bot speed (1 = steady pedaling, 1.1 = the fastest shaking), how much they wait for you or chase you, how often they boost out of a corner
-  easy: { name: 'Easy', skill: [.93, 1], band: [.93, 1.07], drift: 0, trick: .2, care: 0, stray: 800 }, medium: { name: 'Medium', skill: [.98, 1.05], band: [.95, 1.06], drift: .4, trick: .45, care: .4, stray: 800 }, hard: { name: 'Hard', skill: [1.22, 1.3], band: [.985, 1.06], drift: .9, trick: .8, care: 1, stray: 400 } } // care, stray: Alleycat, how far ahead they think about the order of the stops, and by how many meters their feeling is off
+  easy: { name: 'Easy', skill: [.52, .76], band: [.75, 1.2], pull: 150, drift: 0, trick: .2, care: 0, stray: 800 }, medium: { name: 'Medium', skill: [.98, 1.05], band: [.95, 1.06], drift: .4, trick: .45, care: .4, stray: 800 }, hard: { name: 'Hard', skill: [1.22, 1.3], band: [.985, 1.06], drift: .9, trick: .8, care: 1, stray: 400 } } // care, stray: Alleycat, how far ahead they think about the order of the stops, and by how many meters their feeling is off
 const TRICK = .5, TRICKS = [, 'Backflip', '360', '360'], LIPS = roam ? [] : [...GAPS.map(g => at(g[0] - 1)), ...extra.KICKS] // how long one trick takes, what they are called (the 360 goes left or right), and where the road throws you up
 const WAKE = 1.5, TOW = .07 // seconds behind somebody until the slingshot is ready, and how much faster it is back there
 const CHILL = { skill: [.8, .9], band: [.6, 1.45], drift: 0, trick: .5 }, CUT = 25
@@ -253,7 +253,7 @@ function botThink(r, dt, lead) {
   else if ((r.think -= dt) < 0) { r.think = rnd(2, 5); const q = Math.random() < bots().drift * .6 && racers.find(q => { const a = at(q.i - r.i) * DS; return !q.gone && a > 3 && a < 30 }); r.lane = q ? clamp(q.lat, -6, 6) : rnd(-5, 5) }
   const q = at(look), tight = open[q] || open[r.i] ? .3 : 1, tx = P[q].x + Rt[q].x * r.lane * tight, tz = P[q].z + Rt[q].z * r.lane * tight
   r.in.x = clamp(-wrap(Math.atan2(tx - r.pos.x, tz - r.pos.z) - r.yaw) * 2.6 + (r.birds ? Math.sin(time * 7 + r.i) * .4 : 0), -1, 1)
-  r.band = lead === null ? 1 : clamp(1 + (lead - r.prog) / (mode === 'cruise' ? 200 : 1200) * .35, ...bots().band)
+  r.band = lead === null ? 1 : clamp(1 + (lead - r.prog) / (mode === 'cruise' ? 200 : bots().pull || 1200) * .35, ...bots().band)
   if (Math.abs(bend[r.i]) > .015) r.corner += dt; else { if (r.bot && r.corner > .8 && !r.air && !r.spin && Math.random() < bots().drift) r.boost = Math.max(r.boost, .75); r.corner = 0 }
   if (r.item) { r.use -= dt; if (r.use < 0) useItem(r) }
 }
@@ -333,10 +333,16 @@ function gossip() { // what the lobby says about ghosts, and a way to send your 
 $('rival').lastChild.onclick = () => { den.drop(map); if (caller?.map === map) caller = null; settle(); gossip() }
 onhashchange = () => { const to = knock(phase !== 'lobby'); if (phase !== 'lobby') return; if (to && to !== map) return location.reload(); if (to) choose('race'); settle(); gossip() } // a link pasted over the address of a game that is already open
 
+function onto(r, i) { const { P, head } = ways[r.alt]; r.prog += i - r.i; r.i = i; r.pos.copy(P[i]); r.yaw = r.mv = head[i]; r.v = 9; r.vy = r.lat = r.dead = r.boost = r.drift = r.charge = 0; r.air = false; r.safe = 2; r.cam = null }
+// R: back to the middle of the road, facing the right way. Over a gap you go back to before it, so it never skips one
+function reset(r) {
+  if (phase !== 'race' || paused || r.done || r.gone || r.dead || time < (r.again || 0)) return; r.again = time + 3; r.spin = r.trick = r.pull = r.wall = 0; r.did = []; r.slip = null; sound(r, 520, .2, 'triangle', .09, 780); puff(r.pos, '#ffffff', 14, 3, 2)
+  if (roam) return rescue(r); const g = !r.alt && GAPS.find(([a, b]) => r.i > a - 6 && r.i < b + 8 && (r.air || r.i <= b)); onto(r, g ? Math.max(0, g[0] - 40) : r.i)
+}
 function ride(r, dt, lead) {
   if (alley?.pick(r)) { r.flash = { t: time, text: 'Clean alley' }; sound(r, 660, .3, 'triangle', .1, 1320); earn(r, 'lid:rat') } const { P, Rt, Tn, head, lim, slope, hy, open, gap } = ways[r.alt]
   if (r.dead) { r.trick = 0; r.did = []; r.vy -= GRAV * dt; r.pos.y = Math.max(deep(r.i) - 3.1, r.pos.y + r.vy * dt); if ((r.dead -= dt) <= 0) { if (roam) return rescue(r)
-    const g = GAPS.find(([a, b]) => r.i > a - 6 && r.i < b + 8), i = g ? g[1] + 8 : r.i, d = i - r.i; r.dead = 0; r.i = i; r.prog += d; r.pos.copy(P[i]); r.yaw = r.mv = head[i]; r.v = 9; r.vy = 0; r.lat = 0; r.air = false; r.safe = 2; r.boost = r.drift = r.charge = 0; r.cam = null } return }
+    const g = GAPS.find(([a, b]) => r.i > a - 6 && r.i < b + 8), i = g ? g[1] + 8 : r.i; onto(r, i) } return }
   const auto = r.bot || r.done || r.auto; if (auto) (roam ? roamThink : botThink)(r, dt, lead)
   for (const k of ['boost', 'spin', 'safe', 'flat', 'birds', 'pull', 'wall']) r[k] = Math.max(0, r[k] - dt / (k === 'boost' ? r.tune.start : 1))
   const hop = !auto && jump(r); if (hop !== !!r.hop) { r.hop = hop; tell(r, hop ? { item: TEXT.trick, it: 'trick' } : holds(r)) }
@@ -497,7 +503,7 @@ function knockOut() {
 }
 function start() {
   if (phase !== 'lobby') return; $('load').classList.add('gone'); if (!players.size) { if (cup?.go) { cup.go = false; lobby() } pop($('scan'), 'rotate(-4deg) scale(1.1)', 450); return notice('Scan the code with your phone first, or press A or D to ride with the keyboard.') }
-  if (cup && cup.maps[cup.n] !== map) return travel(); if (!caller?.n) caller = null; const shaking = [...players.values()].some(p => p.mo) || cup?.go && cup.mo; clearRoad(); pace = shaking || mode === 'cruise' ? 1 : LAZY_CUT; cut = CUT // bots ease off if everyone is lazy
+  if (cup && cup.maps[cup.n] !== map) return travel(); if (!caller?.n) caller = null; const shaking = [...players.values()].some(p => p.mo) || cup?.go && cup.mo; clearRoad(); pace = shaking || mode === 'cruise' || level === 'easy' ? 1 : LAZY_CUT; cut = CUT // bots ease off if everyone is lazy
   const ps = [...players.values()].slice(0, FIELD); cup?.riders.length ? sameField(ps) : field(ps); if (cup) { cup.go = false; score() } if (mode === 'alleycat') send(last5 = cat.draw(far ||= cat.spread(roam, GATES, roam.start), last5)); phase = 'count'; clock = hunt ? 11 : 3.6; step(0); layout(); status(); racers.forEach(r => tell(r, { item: '' }))
 }
 function finish() {
@@ -764,7 +770,7 @@ const FULL = 'All 8 bikes are taken.', notice = t => { $('about').textContent = 
 $('list').insertAdjacentHTML('beforebegin', '<div id="who"><label>Name<input id="nick" maxlength="12" autocomplete="off" spellcheck="false"></label><div class="row two" role="group" aria-label="Pedaling"><button>Pedals itself</button><button>I pedal with W</button></div><p></p></div>')
 $('nick').value = nick; $('nick').placeholder = nameOf(); $('nick').onkeydown = e => { if (e.key === 'Enter') e.target.blur() }
 $('nick').onchange = () => { nick = $('nick').value.trim(); jot('blName', nick); if (!GUEST) return join('kb', nameOf()); pad = null; guestPad() }
-const how3 = [...$('who').querySelectorAll('button')], showLegs = () => { how3.forEach((b, k) => b.setAttribute('aria-pressed', !!k === own)); $('who').lastChild.textContent = own ? 'Tap W fast to go fast, like shaking a phone. Holding it is an easy pace. Stop to skid.' : 'You steer, skid and use items. Tapping W yourself can go faster.'; $('keys').innerHTML = [['A</kbd><kbd>D', 'steer'], ...own ? [['W', 'pedal']] : [], ['S', 'skid'], ['E', 'item or trick'], ['1</kbd> to <kbd>4', 'bell and faces'], ['Esc', 'keep riding']].map(([k, t]) => `<span><kbd>${k}</kbd> ${t}</span>`).join(' ') }
+const how3 = [...$('who').querySelectorAll('button')], showLegs = () => { how3.forEach((b, k) => b.setAttribute('aria-pressed', !!k === own)); $('who').lastChild.textContent = own ? 'Hold W to ride. Tap it fast to go even faster. Stop to skid.' : 'You steer, skid and use items. Tapping W yourself can go faster.'; $('keys').innerHTML = [['A</kbd><kbd>D', 'steer'], ...own ? [['W', 'pedal']] : [], ['S', 'skid'], ['E', 'item or trick'], ['R', 'back on the road'], ['1</kbd> to <kbd>4', 'bell and faces'], ['Esc', 'keep riding']].map(([k, t]) => `<span><kbd>${k}</kbd> ${t}</span>`).join(' ') }
 how3.forEach((b, k) => b.onclick = () => { own = !!k; jot('blPedal', k); showLegs() }); showLegs()
 $('shop').append(Object.assign(document.createElement('button'), { id: 'sit', textContent: 'Ride with a phone instead', onclick: () => { $('shop').hidden = true; if (!GUEST) return leave('kb'); try { delete sessionStorage.blPad } catch {} pad?.close() } }))
 $('mine').onclick = () => { if (GUEST) { if (pad?.look) shop.open(); else { guestPad(); if (pad) pad.open = true } } else { if (!players.has('kb')) join('kb', nameOf()); if (players.has('kb')) shop.open(); else notice(FULL) } }
@@ -799,7 +805,7 @@ function join(id, name, via = '') {
 }
 function leave(id) { if (id === 'kb') stay(''); players.delete(id); const r = racers.find(r => r.id === id); if (r) { r.bot = true; r.tape = r.ghost = null } status() }  // a bot takes over the bike
 function input(id, m) {
-  const p = players.get(id), r = racers.find(r => r.id === id); if (m.part === 'say') return r && !r.bot && speak(r, m.pick)
+  const p = players.get(id), r = racers.find(r => r.id === id); if (m.part === 'say') return r && !r.bot && speak(r, m.pick); if (m.part === 'reset') return r && !r.bot && reset(r)
   if (m.ghost) { const g = p && p.gifts++ < 12 && ghostLink.unpack(m.ghost); if (!g) return; bring(g); tell(p, { got: g.map }); if (phase !== 'lobby') return; settle(); return gossip() } // a phone that opened a link brings the ghost along
   if (m.part === 'learn') { if (p) p.learn = m.pick === 'on'; return } // trying out the controls on the phone
   if (m.part) { if (p && phase === 'lobby') { dress(p, change(p.look, m.part, m.pick), true); status() } return }
@@ -834,13 +840,14 @@ addEventListener('keydown', e => { if (e.code === 'Escape' && !$('shop').hidden)
 const keys = {}, KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'Enter'], SAME = { KeyA: 'ArrowLeft', KeyD: 'ArrowRight', KeyW: 'ArrowUp', KeyS: 'Space', ArrowDown: 'Space', KeyE: 'Enter' }
 let said = '', taps = [], down = 0 // the last thing the keys said, and when W went down
 const letGo = () => { for (const k in keys) keys[k] = false }
-const legs = now => { taps = taps.filter(t => now - t < 1000); return keys.Space ? 0 : keys.ArrowUp && now - down > 250 ? .8 : now - down < 500 ? +Math.min(SHAKE_MAX, .5 + .12 * taps.length).toFixed(2) : 0 } // five taps a second is as fast as the hardest shaking
+const legs = now => { taps = taps.filter(t => now - t < 1000); return keys.Space ? 0 : keys.ArrowUp && now - down > 250 ? 1 : now - down < 500 ? +Math.min(SHAKE_MAX, .5 + .12 * taps.length).toFixed(2) : 0 } // five taps a second is as fast as the hardest shaking
 function press() { // what the keys say right now. Checked every frame, because standing still on the pedals counts too
   const m = { x: (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), s: !own && !!keys.Space, b: !!keys.Enter, p: own ? legs(performance.now()) : 0, mo: own }, s = JSON.stringify(m)
   if (s !== said && (GUEST ? pad?.readyState === 1 : players.has('kb'))) { said = s; wire(m) }
 }
 function key(e, on) {
   if (e.target.closest?.('input')) return; const code = SAME[e.code] || e.code, call = /^(?:Digit|Numpad)([1-4])$/.exec(code); if (on && (e.metaKey || e.ctrlKey)) return
+  if (code === 'KeyR') return on && !e.repeat && wire({ part: 'reset' })
   if (call) return on && !e.repeat && wire({ part: 'say', pick: SAY[call[1]] })
   if (e.target.closest?.('button,a') && !code.startsWith('Arrow') || !KEYS.includes(code)) return; e.preventDefault()
   if (on && !(GUEST ? pad : players.has('kb'))) { if (!code.startsWith('Arrow')) return; if (GUEST) guestPad(); else if (phase === 'lobby') join('kb', nameOf()) }

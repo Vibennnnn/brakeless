@@ -5,7 +5,7 @@ const SITE = 'https://vibennnnn.github.io/brakeless/', HZ = 8, MAX = 1850, LONG 
 // what a map is called, and the box nobody can leave on it: x, height and z in meters, from and to
 const CITY = [-3600, 2100, -30, 60, -1900, 6600], MAPS = { loop: ['Downtown', -800, 450, -40, 50, -900, 470], lake: ['Lakefront', -330, 375, -40, 60, -315, 410], climb: ['Mountain', -370, 310, -40, 190, -305, 295], city: ['Open city', ...CITY], shore: ['Lake Shore', ...CITY], west: ['Pilsen', ...CITY] }
 // what a bike can wear, and how many bits say which. The order must never change, old links count on it: new things go at the end
-const LOOK = [['paint', 6, 'pink teal mustard blue orange purple green white flag taxi carbon chrome gold oil lava night ghost holo'], ['lid', 5, 'helmet cap beanie cone dog crown pigeon bean rat trophy umbrella'], ['extra', 4, 'none pinks lights glow flag pup wings'], ['tone', 3, 'a b c d e'], ['gear', 2, 'light mid tall'], ['front', 2, 'spoke five deep'], ['rear', 2, 'spoke deep disc'], ['bars', 2, 'riser drop aero'], ['tire', 2, 'slick all grip']].map(([k, bits, all]) => [k, bits, all.split(' ')])
+const LOOK = [['paint', 6, 'pink teal mustard blue orange purple green white flag taxi carbon chrome gold oil lava night ghost holo'], ['lid', 5, 'helmet cap beanie cone dog crown pigeon bean rat trophy umbrella'], ['extra', 4, 'none pinks lights glow flag pup wings'], ['tone', 3, 'a b c d e'], ['gear', 2, 'light mid tall'], ['front', 2, 'spoke five deep'], ['rear', 2, 'spoke deep disc'], ['bars', 2, 'riser drop aero'], ['tire', 2, 'slick all grip'], ['frame', 5, 'wedge blade madison mast slope level thunder wave oval classic octopus']].map(([k, bits, all]) => [k, bits, all.split(' ')])
 const COLORS = 'ff5c93 2fd0c0 ffc928 6aa5ff ff8a3c b48aff 9ade3c ffffff a9def5 ffd84d 98a0ba cdd8e2 ffd166 d0a6ff ff7a4d a49bff d5eaff dcc8ff'.split(' ') // of the paints, for a phone that has not heard from a race yet
 
 // Yes or no, one after the other, in as few letters as the odds allow (rANS). Both ends learn the odds from what came before, so nobody has to send them.
@@ -51,11 +51,11 @@ function ground(c, K, V) {
 function height(c, K, V) { const Y = [c.raw(V && V[0] + 512, 10) - 512]; let v = 0; for (let i = 1; i < K.length; i++) { const h = K[i] - K[i - 1], up = Y[i - 1] + Math.round(v * h); Y.push(up + c.num(V && V[i] - up, 'y' + size(h))); v = (Y[i] - Y[i - 1]) / h } return Y }
 
 const tidy = n => String(n).replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu, '').trim().slice(0, 12) || 'Rider' // no letters that cannot be seen or turn the line around
-// one way through a lap, writing l or reading it: version, mode, time, name, bike, then the ride itself
+// one way through a lap, writing l or reading it: version (1: from before there were frames to pick, 2: with one), mode, time, name, bike, then the ride itself
 function walk(c, l) {
-  if (c.raw(1, 3) !== 1) throw Error('newer'); const mo = !!c.raw(l?.mo, 1), t = c.raw(l && Math.round(l.t * 100), 17) / 100, was = l ? tidy(l.n) : '', look = {}; if (!(t >= 5 && t <= LONG)) throw Error('time')
+  const v = c.raw(l?.look?.frame && l.look.frame !== 'wedge' ? 2 : 1, 3); if (v !== 1 && v !== 2) throw Error('newer'); const mo = !!c.raw(l?.mo, 1), t = c.raw(l && Math.round(l.t * 100), 17) / 100, was = l ? tidy(l.n) : '', look = {}; if (!(t >= 5 && t <= LONG)) throw Error('time')
   let n = ''; for (let i = 0, e = c.raw(was.length, 4); i < e; i++) { const u = was.charCodeAt(i); n += String.fromCharCode(c.raw(u, c.raw(u > 127, 1) ? 16 : 7)) }
-  for (const [k, bits, all] of LOOK) look[k] = all[c.raw(Math.max(0, all.indexOf(l?.look?.[k])), bits)] || all[0]
+  for (const [k, bits, all] of LOOK) look[k] = k === 'frame' && v < 2 ? all[0] : all[c.raw(Math.max(0, all.indexOf(l?.look?.[k])), bits)] || all[0]
   const wide = 1.5 ** c.raw(l?.loose, 2), N = Math.floor(t * HZ) + 1, row = k => Array.from({ length: N }, (_, i) => l.tape[Math.min(i, l.tape.length / 4 - 1) * 4 + k] / 10), q = .5 * wide, up = .4 * wide // the number of samples follows from the time, so a small link cannot turn into a huge lap
   const [K0, V] = l ? moments([row(0), row(2)], N, 16, q, .47 * wide) : [], K = halves(c, K0, N, 16, 't'), [X, Z] = ground(c, K, V).map(v => curve(K, v.map(x => x * q), N)), [L0, H] = l ? moments([row(1)], N, 32, up, .3 * wide) : [], L = halves(c, L0, N, 32, 'v'), Y = curve(L, height(c, L, H && H[0]).map(x => x * up), N)
   return { mo, n: tidy(n), t, look, X, Y, Z, text: c.end() }

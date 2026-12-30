@@ -1,12 +1,18 @@
 // People, cars, trees and street furniture that every city map shares. Each one is a single shape, so hundreds cost one draw.
-import { THREE, INK, DARK, NIGHT, RAIN, poolGeo, poolMat, mat, box, cyl, inst } from './kit.js'
+import { THREE, INK, DARK, NIGHT, RAIN, LOW, poolGeo, poolMat, mat, box, cyl, inst } from './kit.js'
+import { has, shape } from './models.js'
 const bash = parts => { // several shapes glued into one: [shape, color, x, y, z, rx, ry, rz]
   const p = [], n = [], c = [], q = new THREE.Color(); for (const [g, col, x = 0, y = 0, z = 0, a = 0, b = 0, d = 0] of parts) { const h = g.clone().rotateX(a).rotateY(b).rotateZ(d).translate(x, y, z), f = h.index ? h.toNonIndexed() : h; p.push(...f.attributes.position.array); n.push(...f.attributes.normal.array); if (f.attributes.color) { c.push(...f.attributes.color.array); continue } q.set(col); for (let i = 0; i < f.attributes.position.count; i++) c.push(q.r, q.g, q.b) }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g
 }
+// a shape from Blender as one piece, or the old one: when there is none, and on low graphics
+const made = (name, old) => LOW || !has(name) ? old() : bash(shape(name).map(([col, g]) => {
+  if (col !== 'leaf') return [g, col === 'trunk' ? '#a08a72' : col]
+  const p = g.attributes.position, n = g.attributes.normal, c = [], q = new THREE.Color(), a = new THREE.Color('#5f6f5a'), b = new THREE.Color('#ffffff'); g.computeBoundingBox(); const { min, max } = g.boundingBox // leaves: dark underneath and inside, light on top
+  for (let i = 0; i < p.count; i++) { q.lerpColors(a, b, Math.max(0, Math.min(1, (p.getY(i) - min.y) / (max.y - min.y) * .75 + n.getY(i) * .3 + .08))); c.push(q.r, q.g, q.b) } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return [g, '#fff'] }))
 // copies sorted into squares of the city, so the ones behind you are skipped
 const POOL = new Map() // lamps that light up the ground: how far in front of the pole, how wide
-const scatter = (geo, m, list, cast = true, parent, S = 170) => { const p = DARK && POOL.get(geo); if (p) scatter(poolGeo, poolMat, list.map(([x, y, z, , , , r = 0]) => [x + Math.sin(r) * p[0], y + .06, z + Math.cos(r) * p[0], p[1], 1, p[1]]), false, parent, S).forEach(o => { o.renderOrder = 1; o.receiveShadow = false })
+const scatter = (geo, m, list, cast = true, parent, S = 170) => { if (Array.isArray(geo)) return geo.flatMap((g, k) => scatter(g, m, list.filter((_, i) => i % geo.length === k), cast, parent, S)); const p = DARK && POOL.get(geo); if (p) scatter(poolGeo, poolMat, list.map(([x, y, z, , , , r = 0]) => [x + Math.sin(r) * p[0], y + .06, z + Math.cos(r) * p[0], p[1], 1, p[1]]), false, parent, S).forEach(o => { o.renderOrder = 1; o.receiveShadow = false })
    const o = new Map(); for (const t of list) { const k = Math.floor(t[0] / S) + ',' + Math.floor(t[2] / S); o.has(k) ? o.get(k).push(t) : o.set(k, [t]) } return [...o.values()].map(l => { const i = inst(geo, m, l, cast, parent); i.frustumCulled = true; return i }) }
 const LIT = [['#fff3cf', 5], ['#fff6d8', 5], ['#fff8e0', 2.5], ['#fffbe0', 5], ['#d3202a', 3], ['#ff2f2f', 4], ['#ff3b30', 5], ['#ff9d2e', 2.5], ['#ff9b2f', 3], ['#fff7d8', 4], ['#26333f', 7, '#ffd9a0']].map(([c, n, to = c]) => { const v = c => { const q = new THREE.Color(c); return `vec3(${[q.r, q.g, q.b].map(x => x.toFixed(4))})` }; return `if (distance(vColor.rgb, ${v(c)}) < .006) totalEmissiveRadiance += ${v(to)} * ${(n * (NIGHT || RAIN ? 1 : .55) * (to === c ? 1 : .16)).toFixed(2)};` }).join('\n')
 const lit = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + LIT) } // these exact colors are lamps, so after dark they shine
@@ -31,7 +37,7 @@ const limb = (a, b, h) => new THREE.CylinderGeometry(a, b, h, 6, 1, true), body 
 const down = s => [[limb(.055, .045, .34), '#fff', s * .25, 1.28, 0, 0, 0, s * .16], [limb(.04, .035, .32), SKIN, s * .285, .97, .03, -.12]], up = s => [[limb(.045, .055, .32), '#fff', s * .3, 1.56, 0, 0, 0, s * -.65], [limb(.035, .04, .32), SKIN, s * .37, 1.83, 0, 0, 0, s * .1]]
 const STAND = body([...down(-1), ...down(1)]), CHEER = body([...up(-1), ...up(1)]), WAVE = body([...down(-1), ...up(1)])
 // list of [x, y, z, turn, shirt]; pose 0 standing, 1 arms up, 2 waving, 3 walking
-const poses = [STAND, CHEER, WAVE, STAND], folk = (list, pose = 0, parent, cast = true) => scatter(poses[pose], tint(pose === 3), list.map(([x, y, z, a, c], i) => { const k = .92 + (i * 7 % 10) / 62; return [x, y, z, k, k, k, a, c || SHIRTS[i * 5 % SHIRTS.length]] }), cast, parent)
+const poses = ['stand', 'cheer', 'wave', 'stand'].map((k, i) => made('folk-' + k, () => [STAND, CHEER, WAVE, STAND][i])); if (!LOW && has('folk-film')) poses[1] = [poses[1], made('folk-film'), made('folk-bell')]; const folk = (list, pose = 0, parent, cast = true) => scatter(poses[pose], tint(pose === 3), list.map(([x, y, z, a, c], i) => { const k = .92 + (i * 7 % 10) / 62; return [x, y, z, k, k, k, a, c || SHIRTS[i * 5 % SHIRTS.length]] }), cast, parent)
 const SHIRTS = ['#e8e4da', '#3a4a6b', '#c8443a', '#2f3036', '#5f8f7a', '#d9a441', '#7a8fb0', '#b5566f', '#8a8d93', '#f2f2ef', '#4d6b52', '#e07b4a']
 
 // ---------- cars: a side view pulled sideways, narrower toward the roof
@@ -44,12 +50,16 @@ const SEDAN = car(0, .92, 2.3, [-1.75, -1.02, .2, 1.05], 1.42), SUV = car(0, 1.0
 const PICKUP = [...car(0, 1.04, 2.7, [-.5, -.32, .75, 1.35], 1.72, .4), [box(1.6, .06, 1.9), '#30333a', 0, 1.06, -1.62]], CAB = [...SEDAN.map(p => p[1] === '#fff' ? [p[0], '#f3b51e', ...p.slice(2)] : p), [box(.8, .2, .28), '#fff8e0', 0, 1.56, -.4], ...[-1, 1].map(s => [box(.03, .14, 1.7), '#24262c', s * .93, .72, -.1])]
 const BUS = [[box(2.55, 2.35, 11.9), '#eef1f3', 0, 1.68], [box(2.45, .22, 11.7), '#dfe4e8', 0, 2.96], [box(2.2, .3, 3.2), '#cfd6db', 0, 3.2, -2.2], [box(1.9, .24, 2), '#cfd6db', 0, 3.16, 2.8], [box(2.58, .95, 11.2), G, 0, 2.18, -.1], ...[-4.6, -3.05, -1.5, .05, 1.6, 3.15].flatMap(z => [-1, 1].map(s => [box(.05, .95, .08), '#eef1f3', s * 1.29, 2.18, z])), [box(2.3, 1.35, .08), G, 0, 2, 5.94], [box(1.9, .28, .1), '#14161a', 0, 2.83, 5.95], [box(1.5, .16, .12), '#ff9d2e', 0, 2.83, 5.96], [box(2.59, .2, 11.92), '#0a5ba8', 0, 1.3], [box(2.59, .1, 11.94), '#c60c30', 0, 1.1], [box(2.5, .3, 11.6), '#2a2d34', 0, .45], ...[4.55, .1].map(z => [box(.05, 2, 1.15), '#2a3440', -1.29, 1.6, z]), ...tires(1.18, 3.75, .48), ...lights(.98, .8, 5.95, 5.95)]
 const VAN = [[pull([[-2.85, .5], [-2.85, 2.5], [-2.7, 2.6], [1.1, 2.6], [1.95, 1.6], [2.75, 1.32], [2.85, .5]], 2.05, 1.5, .05), '#fff'], [box(1.9, .25, 5.5), '#23262d', 0, .42], [pull([[1.22, 2.42], [1.98, 1.5], [1.2, 1.5], [.72, 1.5], [.72, 2.42]], 2.07, 1.5, .05), G], [box(2.02, .1, 4), '#d8dce0', 0, 1.25, -.7], ...tires(.94, 1.85, .4), ...lights(.76, .92, 2.82, 2.86), ...plates(2.87)]
-const CARS = [SEDAN, SUV, HATCH, PICKUP].map(bash), TAXI = bash(CAB), BUSES = bash(BUS), VANS = bash(VAN), PAINT = ['#f0f1f2', '#c9ced3', '#8d949c', '#2a2d33', '#17181c', '#7d1f24', '#1f3a68', '#43627a', '#e4e0d6', '#36513f', '#c23b2f', '#5a5f68']
+const CARS = [['sedan', SEDAN], ['suv', SUV], ['hatch', HATCH], ['pickup', PICKUP]].map(([k, old]) => made('car-' + k, () => bash(old))), TAXI = made('car-taxi', () => bash(CAB)), BUSES = made('car-bus', () => bash(BUS)), VANS = made('car-van', () => bash(VAN)), PAINT = ['#f0f1f2', '#c9ced3', '#8d949c', '#2a2d33', '#17181c', '#7d1f24', '#1f3a68', '#43627a', '#e4e0d6', '#36513f', '#c23b2f', '#5a5f68']
 
 // ---------- trees: lumps of leaves, dark underneath
 const crown = (blobs, dark, light) => { const a = new THREE.Color(dark), b = new THREE.Color(light), q = new THREE.Color(); return bash(blobs.map(([x, y, z, r, s = .85], k) => { const g = new THREE.IcosahedronGeometry(r, 1).scale(1, s, 1), p = g.attributes.position, c = []; for (let i = 0; i < p.count; i++) { const h = Math.sin(p.getX(i) * 9.1 + k) * Math.sin(p.getZ(i) * 8.3 + k * 2) * .11 + 1; p.setXYZ(i, p.getX(i) * h, p.getY(i) * h, p.getZ(i) * h); q.lerpColors(a, b, Math.max(0, Math.min(1, (p.getY(i) + y - 2.6) / 3.4 + .1 * (h - 1) * 9))); c.push(q.r, q.g, q.b) } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return [g, '#fff', x, y, z] })) }
 const LEAF = crown([[0, 4.7, 0, 1.55], [.95, 4, .6, 1.2], [-.95, 4.1, -.4, 1.2], [.1, 3.95, -1, 1.15]], '#5f6f5a', '#ffffff'), TRUNK = bash([[cyl(.1, .17, 3.4, 6), '#5d4a3c', 0, 1.7], [cyl(.05, .09, 1.6, 5), '#5d4a3c', .45, 3.2, .1, 0, 0, -.6], [cyl(.05, .09, 1.6, 5), '#5d4a3c', -.4, 3.2, -.15, 0, 0, .6]]), GREENS = ['#7fae55', '#94bd5c', '#6c9c52', '#a4bf5e', '#86b268', '#5f9150', '#c9b552']
-const tree = (list, parent, cast = true) => { const o = list.map(([x, y, z, k = 1, a = 0], i) => [x, y, z, k, k, k, a, GREENS[(i * 5 + (i / 7 | 0)) % GREENS.length]]); return [scatter(LEAF, plain(), o, cast, parent), scatter(TRUNK, plain(), o.map(t => [...t.slice(0, 7), '#fff']), cast, parent)] }
+const TREES = !LOW && has('tree-round') && ['tree-round', 'tree-vase', 'tree-small'].map(k => made(k))
+const tree = (list, parent, cast = true) => { const o = list.map(([x, y, z, k = 1, a = 0], i) => [x, y, z, k, k, k, a, GREENS[(i * 5 + (i / 7 | 0)) % GREENS.length]]); if (TREES) return scatter(TREES, plain(), o, cast, parent); return [scatter(LEAF, plain(), o, cast, parent), scatter(TRUNK, plain(), o.map(t => [...t.slice(0, 7), '#fff']), cast, parent)] }
+
+// the little stone towers at the ends of the river bridges
+const HOUSE = made('bridgehouse', () => bash([[box(5, 7, 5), '#e3d5c0', 0, 3.4], [box(5.6, .5, 5.6), '#f3e9da', 0, 7], [new THREE.ConeGeometry(4.2, 3, 4), '#5f8f86', 0, 8.6, 0, 0, .785], [box(5.1, 1.7, 3.4), '#4d6480', 0, 4.8], [box(3.4, 1.7, 5.1), '#4d6480', 0, 4.8]]))
 
 // ---------- street furniture
 const IRON = '#22262d', PROPS = {
@@ -67,4 +77,4 @@ const IRON = '#22262d', PROPS = {
   meter: bash([[cyl(.035, .035, 1.1, 5), '#7d8389', 0, .55], [box(.16, .3, .12), '#4a4f56', 0, 1.24]])
 }
 POOL.set(PROPS.lamp, [0, 15]); POOL.set(PROPS.cobra, [2.4, 21])
-export { bash, plain, scatter, ball, tint, clock, folk, poses, SHIRTS, CARS, TAXI, BUSES, VANS, PAINT, LEAF, TRUNK, GREENS, tree, PROPS }
+export { bash, plain, scatter, ball, tint, clock, folk, poses, SHIRTS, CARS, TAXI, BUSES, VANS, PAINT, LEAF, TRUNK, GREENS, tree, HOUSE, PROPS }

@@ -1,10 +1,11 @@
 // The real downtown Chicago at true size, built from loop.json (city open data, see make-loop.js). x is east, z is south, in meters from State and Madison.
-import { THREE, $, V, clamp, wrap, smooth, COLORS, INK, HALF, NOISE, renderer, scene, sun, sky, LIGHT, paint, words, mat, mesh, box, cyl, ribbon, inst, track } from './kit.js'
+import { THREE, $, V, clamp, wrap, smooth, COLORS, INK, HALF, NOISE, renderer, scene, sun, sky, LIGHT, paint, words, mat, mesh, box, cyl, ribbon, inst, track, LOW } from './kit.js'
+import { has } from './models.js'
 import { Walls, sign, sunAt } from './facade.js'
 import { plan, raise, dress } from './buildings.js'
 import { sides, bed, structure, station, coach } from './elevated.js'
 import { landmarks, mirror } from './downtown.js'
-import { bash, plain, scatter, ball, clock, folk, tint, CARS, TAXI, BUSES, VANS, PAINT, tree, PROPS } from './things.js'
+import { bash, plain, scatter, ball, clock, folk, tint, CARS, TAXI, BUSES, VANS, PAINT, tree, HOUSE, PROPS } from './things.js'
 import { alleys } from './alley.js'
 const city = await (await fetch('./loop.json')).json()
 let seed = 11; const dice = (a = 0, b = 1) => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return a + ((t ^ t >>> 14) >>> 0) / 4294967296 * (b - a) }, one = a => a[dice(0, a.length) | 0] // same city every time
@@ -163,12 +164,12 @@ const trains = inst(coach(bash), plain(), Array(24).fill([0, 0, 0])), dummy = ne
 const rust = '#a2453c'
 for (const [name, x0, z0, x1, z1] of city.g) { if (name === 'MICHIGAN' || near((x0 + x1) / 2, (z0 + z1) / 2) > 520 || /LAKE SHORE/.test(name)) continue; const L = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / L, uz = (z1 - z0) / L, on = name === 'DEARBORN', w = on ? HALF + 1.6 : (OWN[name] || 14) / 2 + .8, n = Math.round(L / 7)
   for (const s of [-1, 1]) for (let k = 0; k < n; k++) { const p = (j, y) => { const d = -4 + (L + 8) * j / n; return [x0 + ux * d - uz * w * s, y, z0 + uz * d + ux * w * s] }, top = j => 1.5 + 2.6 * Math.abs(2 * j / n - 1) ** 1.5; bar(...p(k, -.7), ...p(k + 1, -.7), .5, 1.5, rust); bar(...p(k, top(k)), ...p(k + 1, top(k + 1)), .4, .45, rust); bar(...p(k, 0), ...p(k, top(k)).map((v, i) => i === 2 ? v + .01 : v), .3, .3, rust); bar(...p(k, 0), ...p(k + 1, top(k + 1)), .22, .22, rust) }
-  if (near(x0, z0) < 300) for (const [x, z, s] of [[x0, z0, -1], [x1, z1, 1]]) { const X = x - uz * (w + 4) + ux * s * 5, Z = z + ux * (w + 4) + uz * s * 5; if (near(X, Z) > 15) { mesh(bash([[box(5, 7, 5), '#e3d5c0', 0, 3.4], [box(5.6, .5, 5.6), '#f3e9da', 0, 7], [cone(4.2, 3, 4), '#5f8f86', 0, 8.6, 0, 0, .785], [box(5.1, 1.7, 3.4), '#4d6480', 0, 4.8], [box(3.4, 1.7, 5.1), '#4d6480', 0, 4.8]]), plain(), X, 0, Z) } } }
+  if (near(x0, z0) < 300) for (const [x, z, s] of [[x0, z0, -1], [x1, z1, 1]]) { const X = x - uz * (w + 4) + ux * s * 5, Z = z + ux * (w + 4) + uz * s * 5; if (near(X, Z) > 15) { mesh(HOUSE, plain(), X, 0, Z).rotation.y = Math.atan2(ux, uz) } } }
 for (const [a, b, s0] of [[b0 - 6, GAPS[0][0], 1], [GAPS[0][1] + 1, b1 + 6, -1]]) { const on = i => i >= a && i < b; for (const s of [-1, 1]) { // Michigan Avenue, open for boats
     const o = i => s * (lim[i] + .3), H = i => 1.2 + 2.2 * smooth(Math.min(i - a, b - i) / 14); ribbon(P, Rt, o, o, -1.7, .2, mat(rust), on, true, true); ribbon(P, Rt, i => s * (lim[i] + .2), i => s * (lim[i] + .8), H, H, mat(rust), on, true, true); ribbon(P, Rt, o, o, i => H(i) - .4, H, mat(rust), on, true, true)
     for (let i = a; i < b - 4; i += 5) { bar(...at3(i, o(i), 0), ...at3(i + .01, o(i) + .01, H(i)), .28, .28, rust); bar(...at3(i, o(i), 0), ...at3(i + 5, o(i + 5), H(i + 5)), .2, .2, rust); if (i % 10 < 5) bar(...at3(i, -lim[i], -1.5), ...at3(i, lim[i], -1.5), .5, .5, rust) } }
   ribbon(P, Rt, i => -lim[i], i => lim[i], -1.2, -1.2, mat('#7d352e'), on, true, true); const e = s0 > 0 ? b : a - 1; for (const s of [-1, 1]) mesh(box(.5, .5, .5), new THREE.MeshBasicMaterial({ color: '#ff3b3b' }), ...at3(e, s * lim[at(e)], 1.4)) }
-for (const [i, s] of [[b0 - 8, -1], [b0 - 8, 1], [b1 + 8, -1], [b1 + 8, 1]]) { const [x, , z] = at3(i, s * 15); if (legal(x, z)) { const m = mesh(bash([[box(7, 11, 7), '#e8dcc7', 0, 5.4], [box(8, .7, 8), '#f7efe0', 0, 11], [box(6, 2.4, 6), '#e8dcc7', 0, 12.4], [cone(5.2, 3.4, 4), '#8d9aa6', 0, 15.2, 0, 0, .785], [box(7.1, 3, 3), '#4d6480', 0, 6.4], [box(3, 3, 7.1), '#4d6480', 0, 6.4], [box(7.3, .5, 7.3), '#f7efe0', 0, 3]]), plain(), x, 0, z); m.rotation.y = head[i] } }
+for (const [i, s] of [[b0 - 8, -1], [b0 - 8, 1], [b1 + 8, -1], [b1 + 8, 1]]) { const [x, , z] = at3(i, s * 15); if (legal(x, z)) { const own = !LOW && has('bridgehouse'), m = mesh(own ? HOUSE : bash([[box(7, 11, 7), '#e8dcc7', 0, 5.4], [box(8, .7, 8), '#f7efe0', 0, 11], [box(6, 2.4, 6), '#e8dcc7', 0, 12.4], [cone(5.2, 3.4, 4), '#8d9aa6', 0, 15.2, 0, 0, .785], [box(7.1, 3, 3), '#4d6480', 0, 6.4], [box(3, 3, 7.1), '#4d6480', 0, 6.4], [box(7.3, .5, 7.3), '#f7efe0', 0, 3]]), plain(), x, 0, z); if (own) m.scale.setScalar(1.4); m.rotation.y = head[i] } }
 
 // ---------- Lower Wacker
 { const wall = paint(512, 256, (g, w, h) => { g.fillStyle = '#8d8794'; g.fillRect(0, 0, w, h); g.fillStyle = '#7b7584'; for (let x = 0; x < 4; x++) { g.fillRect(x * 128, 0, 4, h); g.fillRect(x * 128 + 30, 60, 70, 110) } g.fillStyle = '#ffc928'; g.fillRect(0, h - 40, w, 10); g.fillStyle = 'rgba(40,36,60,.35)'; for (let i = 0; i < 12; i++) g.fillRect(dice(0, w), 0, dice(3, 9), dice(40, 190)) }, true)
